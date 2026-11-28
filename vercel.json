@@ -26,5 +26,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/arcade",
+      "destination": "/",
+      "permanent": true
+    }
   ]
 }
