@@ -264,17 +264,13 @@ to{opacity:1;text-shadow:0 0 10px var(--c1),0 0 20px var(--c1);}}
 /* --- scene: the real artwork, animated --- */
 /* the stage always covers the hero, keeping the 2400x1340 artwork's proportions so clip coordinates stay exact */
 .pfh-stage{position:absolute;left:50%;top:50%;width:max(100%,calc(100vh * 1.791));aspect-ratio:2400/1340;transform:translate(-50%,-50%)}
-.pfh-scene{position:absolute;inset:0;transform-origin:30% 80%;animation:pfh-pfh-sway 7s ease-in-out infinite;will-change:transform}
+.pfh-scene{position:absolute;inset:0;transform-origin:30% 80%;animation:pfh-sway 7s ease-in-out infinite;will-change:transform}
 @keyframes pfh-sway{0%,100%{transform:translateY(0) rotate(0deg) scale(1.03)}50%{transform:translateY(-8px) rotate(-.4deg) scale(1.035)}}
-.pfh-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;animation:pfh-pfh-push 40s ease-in-out infinite alternate}
+.pfh-art{position:absolute;inset:0;animation:pfh-push 40s ease-in-out infinite alternate;will-change:transform}
+.pfh-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 @keyframes pfh-push{to{transform:scale(1.05) translateX(-1%)}}
-/* flag & water clones with animated displacement (coordinates are % of the artwork) */
-.pfh-flag{filter:url(#flagWave);clip-path:inset(6% 45% 59% 31.5%);
-  -webkit-mask:linear-gradient(to right,transparent 0 33%,#000 40%);mask:linear-gradient(to right,transparent 0 33%,#000 40%)}
-.pfh-flag2{filter:url(#flagWave2);clip-path:inset(51% 41% 40.5% 50.2%)}
-.pfh-water{filter:url(#waterWave);
-  clip-path:polygon(0 66%,9% 64%,10% 88%,22% 87%,45% 82%,46% 66%,100% 64%,100% 100%,0 100%);
-  -webkit-mask:linear-gradient(to bottom,transparent 61%,#000 68%);mask:linear-gradient(to bottom,transparent 61%,#000 68%)}
+/* live layers drawn over the artwork: waving flags, spinning rotors (positions are % of the 2400x1340 art) */
+.pfh-live{position:absolute;pointer-events:none;display:block;will-change:transform}
 #pfh-spray{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
 /* darken toward the right where the copy lives */
@@ -287,7 +283,7 @@ to{opacity:1;text-shadow:0 0 10px var(--c1),0 0 20px var(--c1);}}
 .pfh-fog{position:absolute;inset:-10%;z-index:3;pointer-events:none;mix-blend-mode:screen;opacity:.55;
   background:radial-gradient(30% 18% at 20% 70%,rgba(200,200,220,.18),transparent 70%),radial-gradient(25% 15% at 60% 60%,rgba(200,200,220,.12),transparent 70%),
              radial-gradient(40% 30% at 85% 30%,rgba(155,48,255,.28),transparent 70%),radial-gradient(35% 25% at 70% 95%,rgba(124,255,46,.12),transparent 70%);
-  animation:pfh-pfh-fog 30s linear infinite alternate}
+  animation:pfh-fog 30s linear infinite alternate}
 @keyframes pfh-fog{to{transform:translateX(6%) translateY(-2%)}}
 .pfh-scan{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.12;
   background:repeating-linear-gradient(0deg,rgba(255,255,255,.18) 0 1px,transparent 1px 3px)}
@@ -295,11 +291,6 @@ to{opacity:1;text-shadow:0 0 10px var(--c1),0 0 20px var(--c1);}}
 #pfh-blast{position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:screen}
 
 /* helicopter crossing */
-.pfh-heli{position:absolute;z-index:3;top:22%;left:-8%;width:70px;opacity:.85;animation:pfh-pfh-heli 26s linear infinite}
-.pfh-heli .pfh-rot{transform-origin:35px 9px;animation:pfh-pfh-rot .12s linear infinite}
-.pfh-heli .pfh-blink{animation:pfh-pfh-blink 1s steps(1) infinite}
-@keyframes pfh-heli{0%{transform:translate(0,0)}100%{transform:translate(120vw,6vh)}}
-@keyframes pfh-rot{50%{transform:scaleX(.15)}}
 @keyframes pfh-blink{50%{opacity:0}}
 
 /* ================= HUD ================= */
@@ -310,10 +301,10 @@ to{opacity:1;text-shadow:0 0 10px var(--c1),0 0 20px var(--c1);}}
 .pfh-feed{top:100px;right:44px;padding:12px 16px;min-width:220px;background:rgba(5,4,9,.82);
   border:1px solid rgba(124,255,46,.45);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
 .pfh-feed b{color:var(--gn);font-weight:700}.pfh-feed p{color:var(--mute);margin-top:6px;line-height:1.5}
-.pfh-feed i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 10px #ff3b3b;margin-right:8px;animation:pfh-pfh-blink 1.2s steps(1) infinite}
+.pfh-feed i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 10px #ff3b3b;margin-right:8px;animation:pfh-blink 1.2s steps(1) infinite}
 .pfh-coords{bottom:40px;left:48px;color:var(--mute)}
 .pfh-coords span{color:var(--gn)}
-.pfh-reticle{position:absolute;z-index:5;left:28%;top:56%;width:110px;height:110px;margin:-55px;pointer-events:none;opacity:.55;animation:pfh-pfh-track 9s ease-in-out infinite}
+.pfh-reticle{position:absolute;z-index:5;left:28%;top:56%;width:110px;height:110px;margin:-55px;pointer-events:none;opacity:.55;animation:pfh-track 9s ease-in-out infinite}
 @keyframes pfh-track{50%{transform:translate(12px,-6px)}}
 .pfh-reticle:before,.pfh-reticle:after{content:"";position:absolute;inset:0;border:1px solid var(--gn);border-radius:50%}
 .pfh-reticle:after{inset:30%;border-color:var(--pu2)}
@@ -364,7 +355,7 @@ to{opacity:1;text-shadow:0 0 10px var(--c1),0 0 20px var(--c1);}}
   padding:16px 30px;background:var(--gn);box-shadow:0 0 28px -4px var(--gn);cursor:pointer;border:0;
   clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:transform .2s,box-shadow .2s}
 .pfh-btn:hover{transform:translateY(-2px);box-shadow:0 0 44px 0 var(--gn)}
-.pfh-btn:after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:pfh-pfh-shine 3.2s ease-in-out infinite}
+.pfh-btn:after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:pfh-shine 3.2s ease-in-out infinite}
 @keyframes pfh-shine{60%,100%{left:140%}}
 .pfh-btn.pfh-pu{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px var(--pu),0 0 26px -6px var(--pu)}
 .pfh-btn.pfh-pu:hover{background:rgba(155,48,255,.18)}
@@ -376,7 +367,7 @@ to{opacity:1;text-shadow:0 0 10px var(--c1),0 0 20px var(--c1);}}
 /* ticker */
 .pfh-ticker{position:absolute;z-index:9;left:0;right:0;bottom:0;height:38px;display:flex;align-items:center;overflow:hidden;
   background:linear-gradient(90deg,rgba(155,48,255,.25),rgba(124,255,46,.15));border-top:1px solid rgba(255,255,255,.1);font:600 13px 'Chakra Petch';letter-spacing:.2em}
-.pfh-ticker div{display:flex;gap:48px;white-space:nowrap;animation:pfh-pfh-tick 40s linear infinite;padding-left:48px}
+.pfh-ticker div{display:flex;gap:48px;white-space:nowrap;animation:pfh-tick 40s linear infinite;padding-left:48px}
 .pfh-ticker b{color:var(--gn)} .pfh-ticker u{color:var(--pu2);text-decoration:none}
 @keyframes pfh-tick{to{transform:translateX(-50%)}}
 
@@ -549,14 +540,10 @@ body{background:#050409}
 <!-- HERO: animated Strait of Hormuz scene -->
 
 <section id="pf-hero" aria-label="Project Freedom — Strait of Hormuz">
-  <div class="pfh-stage"><div class="pfh-scene" id="pfh-scene">
+  <div class="pfh-stage"><div class="pfh-scene" id="pfh-scene"><div class="pfh-art">
     <img src="/assets/pf/strait-hero.webp" srcset="/assets/pf/strait-hero-mobile.webp 1200w, /assets/pf/strait-hero.webp 2400w" sizes="(max-width:900px) 1200px, 2400px" alt="Project Freedom warship 77 sailing through the Strait of Hormuz"/>
     <canvas id="pfh-spray"></canvas>
-  </div></div>
-
-  <svg class="pfh-heli" viewBox="0 0 70 30"><g fill="#0b0b10"><rect class="pfh-rot" x="2" y="7" width="66" height="2" rx="1"/><rect x="33" y="8" width="3" height="5"/>
-    <path d="M18 14c4-3 18-3 22 0l6 5H20c-4 0-6-2-2-5z"/><path d="M45 15h18l3-4h2l-2 7H46z"/><rect x="22" y="21" width="20" height="1.5"/></g>
-    <circle class="pfh-blink" cx="20" cy="17" r="1.4" fill="#ff3b3b"/></svg>
+  </div></div></div>
 
   <div class="pfh-fade"></div><div class="pfh-fog"></div><div id="pfh-blast"></div><div class="pfh-scan"></div><div class="pfh-vignette"></div>
 
@@ -944,6 +931,7 @@ function copyCA(){
 </script>
 
 <div id="vc" style="position:fixed;bottom:18px;right:22px;font-family:'Orbitron',sans-serif;font-size:11px;color:rgba(255,255,255,0.15);letter-spacing:3px;z-index:9999;user-select:none;pointer-events:none;"><span id="vn">—</span></div>
+<script src="/hero-life.js" defer></script>
 <script>(function(){
 // ticker
 const items=['<b>$FREEDOM</b> LIVE ON SOLANA','6 GAMES · ONE TOKEN','<u>BUILT BY THE TRENCHES</u> FOR THE TRENCHES','FREE PLAY IN <b>ALL 6 GAMES</b>','MINT &amp; FREEZE AUTHORITY <b>REVOKED</b>','STRAIT OF HORMUZ · <u>MISSION ACTIVE</u>'];
