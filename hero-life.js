@@ -27,7 +27,8 @@
     c.className = 'pfh-live'; c.setAttribute('aria-hidden', 'true');
     c.style.left = x / AW * 100 + '%'; c.style.top = y / AH * 100 + '%';
     c.style.width = w / AW * 100 + '%'; c.style.height = h / AH * 100 + '%';
-    art.appendChild(c); return c;
+    // under the smoke/fire canvas, so explosions and haze still pass over the flags and rotors
+    art.insertBefore(c, document.getElementById('pfh-spray')); return c;
   }
   function sstep(a, b, v) { var t = Math.min(Math.max((v - a) / (b - a), 0), 1); return t * t * (3 - 2 * t); }
 
