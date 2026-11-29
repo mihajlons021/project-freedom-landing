@@ -71,19 +71,46 @@
     }).catch(function () {});
   }
 
-  // Old wallets that only inject window.solana (no Wallet Standard): wrap them in the same shape
-  function legacy() {
-    var p = (window.phantom && window.phantom.solana) || window.solflare || window.solana;
-    if (!p || !p.connect || wallets.some(function (w) { return /phantom|solflare/i.test(w.name) && (p.isPhantom || p.isSolflare); })) return null;
+  // Wallets that only inject a provider object (no Wallet Standard): wrap each one in the same shape.
+  // Most of these also register through Wallet Standard; a wallet already found that way is not listed twice.
+  var INJECTED = [
+    ['Phantom', function () { return window.phantom && window.phantom.solana; }],
+    ['Solflare', function () { return window.solflare; }],
+    ['Backpack', function () { return window.backpack; }],
+    ['Trust Wallet', function () { return (window.trustwallet && window.trustwallet.solana) || (window.trustWallet && window.trustWallet.solana); }],
+    ['Binance Wallet', function () { return window.binancew3w && window.binancew3w.solana; }],
+    ['OKX Wallet', function () { return window.okxwallet && window.okxwallet.solana; }],
+    ['Coinbase Wallet', function () { return window.coinbaseSolana; }],
+    ['Bitget Wallet', function () { return window.bitkeep && window.bitkeep.solana; }],
+    ['Exodus', function () { return window.exodus && window.exodus.solana; }],
+    ['Solana wallet', function () { return window.solana; }]
+  ];
+  var wrapped = [];
+  function wrap(name, p) {
     var acct = function () { return p.publicKey ? { address: p.publicKey.toString(), publicKey: p.publicKey.toBytes ? p.publicKey.toBytes() : b58dec(p.publicKey.toString()) } : null; };
     var f = {};
-    f[CONNECT] = { connect: function (o) { return p.connect(o && o.silent ? { onlyIfTrusted: true } : undefined).then(function () { var a = acct(); return { accounts: a ? [a] : [] }; }); } };
-    f[DISCONNECT] = { disconnect: function () { return p.disconnect(); } };
-    f[SAS] = { signAndSendTransaction: function (i) { return p.signAndSendTransaction(i._tx).then(function (r) { return [{ signature: b58dec(r.signature) }]; }); } };
-    f[SM] = { signMessage: function (i) { return p.signMessage(i.message, 'utf8').then(function (r) { return [{ signature: r.signature, signedMessage: i.message }]; }); } };
-    return { name: p.isPhantom ? 'Phantom' : p.isSolflare ? 'Solflare' : 'Solana wallet', icon: '', chains: [CHAIN], features: f, accounts: [], _legacy: true };
+    f[CONNECT] = { connect: function (o) { return Promise.resolve(p.connect(o && o.silent ? { onlyIfTrusted: true } : undefined)).then(function () { var a = acct(); return { accounts: a ? [a] : [] }; }); } };
+    f[DISCONNECT] = { disconnect: function () { return p.disconnect ? p.disconnect() : Promise.resolve(); } };
+    if (p.signAndSendTransaction) f[SAS] = { signAndSendTransaction: function (i) { return p.signAndSendTransaction(i._tx).then(function (r) { var s = r.signature || r; return [{ signature: typeof s === 'string' ? b58dec(s) : s }]; }); } };
+    if (p.signMessage) f[SM] = { signMessage: function (i) { return p.signMessage(i.message, 'utf8').then(function (r) { return [{ signature: r.signature || r, signedMessage: i.message }]; }); } };
+    return { name: name, icon: '', chains: [CHAIN], features: f, accounts: [], _legacy: p };
   }
-  function all() { var l = legacy(); return l ? wallets.concat([l]) : wallets.slice(); }
+  function legacy() {
+    var seen = [], out = [], have = wallets.map(function (w) { return w.name.toLowerCase().split(' ')[0]; });
+    INJECTED.forEach(function (c) {
+      var p; try { p = c[1](); } catch (_) {}
+      if (!p || typeof p.connect !== 'function' || seen.indexOf(p) >= 0) return;
+      seen.push(p);
+      var name = c[0] === 'Solana wallet' ? (p.isPhantom ? 'Phantom' : p.isSolflare ? 'Solflare' : p.isTrust || p.isTrustWallet ? 'Trust Wallet' : p.isExodus ? 'Exodus' : 'Solana wallet') : c[0];
+      if (have.indexOf(name.toLowerCase().split(' ')[0]) >= 0) return;           // already listed via Wallet Standard
+      if (out.some(function (w) { return w.name === name; })) return;
+      var w = wrapped.filter(function (x) { return x._legacy === p; })[0] || wrap(name, p);
+      if (wrapped.indexOf(w) < 0) wrapped.push(w);
+      out.push(w);
+    });
+    return out;
+  }
+  function all() { return wallets.concat(legacy()); }
 
   // ---------- state ----------
   var cur = null, acc = null, offEvents = null, subs = [];
@@ -160,8 +187,14 @@
   var STORES = [
     ['Phantom', 'https://phantom.app/ul/browse/', 'https://phantom.com/download'],
     ['Solflare', 'https://solflare.com/ul/v1/browse/', 'https://solflare.com/download'],
-    ['Backpack', 'https://backpack.app/ul/v1/browse/', 'https://backpack.app/downloads']
+    ['Backpack', 'https://backpack.app/ul/v1/browse/', 'https://backpack.app/downloads'],
+    ['Trust Wallet', null, 'https://trustwallet.com/download']
   ];
+  // Trust Wallet's documented dApp-browser link (coin_id 501 = Solana); Phantom, Solflare, Backpack use /browse/<url>?ref=
+  function openLink(s) {
+    if (s[1]) return browseLink(s[1]);
+    return 'https://link.trustwallet.com/open_url?coin_id=501&url=' + encodeURIComponent(location.href);
+  }
   function render(err) {
     if (!panel || host.style.display === 'none') return;
     panel.textContent = '';
@@ -185,11 +218,12 @@
     if (!list.length || mobile) {
       if (list.length) panel.appendChild(el('div', 'k', ios ? 'Or open in a wallet app' : 'Other wallet apps'));
       STORES.forEach(function (s) {
-        var a = el('a', 'w'); a.href = mobile ? browseLink(s[1]) : s[2]; a.target = mobile ? '_self' : '_blank'; a.rel = 'noopener';
+        var a = el('a', 'w'); a.href = mobile ? openLink(s) : s[2]; a.target = mobile ? '_self' : '_blank'; a.rel = 'noopener';
         a.appendChild(el('i', '', '↗')); a.appendChild(el('span', '', (mobile ? 'Open in ' : 'Get ') + s[0])); a.appendChild(el('small', 'o', mobile ? 'App' : 'Install'));
         panel.appendChild(a);
       });
     }
+    if (mobile && !list.length) panel.appendChild(el('p', 'n', 'Binance, OKX, Bitget or another wallet app? Open this page in that app’s built-in browser and tap Connect again.'));
     panel.appendChild(el('div', 'e', typeof err === 'string' ? err : ''));
     panel.appendChild(el('p', 'n', 'Project Freedom never sees your keys. Your wallet asks you to approve every action.'));
     var first = panel.querySelector('.w') || x; if (!err) first.focus({ preventScroll: true });
