@@ -24,6 +24,7 @@
 <meta name="twitter:description" content="Project Freedom ($FREEDOM): six multiplayer games on Solana. Play free now with no wallet and no signup: Texas Hold'em, Battleship, Ludo, Associations, Football Manager and Freedom Bets."/>
 <meta name="twitter:image" content="https://www.projectfreedom.fun/og-image.jpg"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Project Freedom","url":"https://www.projectfreedom.fun/","sameAs":["https://x.com/DGNProject","https://t.me/DGNprojectfreedom"]}</script>
+<link rel="preload" as="image" href="/assets/pf/strait-hero.webp" imagesrcset="/assets/pf/strait-hero-mobile.webp 1200w, /assets/pf/strait-hero.webp 2400w" imagesizes="(max-width:900px) 1200px, 2400px" fetchpriority="high"/>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet"/>
 <style>
 :root{--pu:#a855f7;--pu2:#c084fc;--gn:#4ade80;--gn2:#22c55e;}
@@ -549,7 +550,7 @@ body{background:#050409}
 
 <section id="pf-hero" aria-label="Project Freedom — Strait of Hormuz">
   <div class="pfh-stage"><div class="pfh-scene" id="pfh-scene">
-    <img src="/assets/pf/strait-hero.jpg" srcset="/assets/pf/strait-hero-mobile.jpg 1200w, /assets/pf/strait-hero.jpg 2400w" sizes="(max-width:900px) 1200px, 2400px" alt="Project Freedom warship 77 sailing through the Strait of Hormuz"/>
+    <img src="/assets/pf/strait-hero.webp" srcset="/assets/pf/strait-hero-mobile.webp 1200w, /assets/pf/strait-hero.webp 2400w" sizes="(max-width:900px) 1200px, 2400px" alt="Project Freedom warship 77 sailing through the Strait of Hormuz"/>
     <canvas id="pfh-spray"></canvas>
   </div></div>
 
@@ -565,7 +566,7 @@ body{background:#050409}
   <div class="pfh-hud pfh-coords">LAT <span>26°34'N</span> · LON <span>56°15'E</span> · HDG <span id="pfh-hdg">092</span>° · SPD <span id="pfh-spd">18.4</span> KN</div>
 
   <div class="pfh-nav">
-    <div class="pfh-brand"><img src="/assets/pf/skull.jpg" alt=""/>PROJECT <b>FREEDOM</b></div>
+    <div class="pfh-brand"><img src="/assets/pf/skull.webp" alt=""/>PROJECT <b>FREEDOM</b></div>
     <div class="pfh-sp"></div>
     <div class="games-dd" id="gamesDd">
       <button class="games-dd-btn" onclick="toggleDD()">🎮 Online Games &nbsp;▾</button>
@@ -603,10 +604,10 @@ body{background:#050409}
 <!-- ===== BELOW HERO (war-room HUD) ===== -->
 <main id="pfs">
 <div class="pfs-stats pfs-rv">
-  <div><b>6</b><span>Live games</span></div>
-  <div><b>66</b><span>Football clubs</span></div>
+  <div><b data-count="6">6</b><span>Live games</span></div>
+  <div><b data-count="66">66</b><span>Football clubs</span></div>
+  <div><b data-count="1257">1,257</b><span>Football players</span></div>
   <div><b class="g">$FREEDOM</b><span>Token · Solana</span></div>
-  <div><b>∞</b><span>Possibilities</span></div>
 </div>
 
 <section class="pfs-sec" id="games">
@@ -722,17 +723,17 @@ body{background:#050409}
 
 <script>(function(){
 var G=[
- {c:'OP-01',n:'BATTLESHIP WAR',m:'Naval strategy',ac:'pu',img:'/assets/pf/games/battleship.jpg',url:'https://battleship.projectfreedom.fun/',
+ {c:'OP-01',n:'BATTLESHIP WAR',m:'Naval strategy',ac:'pu',img:'/assets/pf/games/battleship.webp',url:'https://battleship.projectfreedom.fun/',
   tag:'Hide your fleet. Hunt theirs.',d:'Place five ships on a 10×10 grid and hunt the enemy fleet. Take on the AI admiral for free, or challenge a friend online.',b:[['free','Free vs AI'],['','1v1 online'],['paused','Wagers paused']]},
- {c:'OP-02',n:"TEXAS HOLD'EM",m:'Poker tournament',ac:'gn',img:'/assets/pf/games/texas-holdem.jpg',url:'https://poker.projectfreedom.fun/',
+ {c:'OP-02',n:"TEXAS HOLD'EM",m:'Poker tournament',ac:'gn',img:'/assets/pf/games/texas-holdem.webp',url:'https://poker.projectfreedom.fun/',
   tag:'No mercy. Pure skill.',d:'Sit down with up to five opponents and outlast them all. Last player standing takes the table.',b:[['free','Free vs bots'],['','2–6 players'],['paused','Tournaments paused']]},
- {c:'OP-03',n:'FREEDOM LUDO',m:'Board classic',ac:'pu',img:'/assets/pf/games/freedom-ludo.jpg',url:'https://ludo.projectfreedom.fun/',
+ {c:'OP-03',n:'FREEDOM LUDO',m:'Board classic',ac:'pu',img:'/assets/pf/games/freedom-ludo.webp',url:'https://ludo.projectfreedom.fun/',
   tag:'Roll. Rush. Rule.',d:'Race your four pieces home, capture rivals and send them back to base. Classic rules, fast rounds.',b:[['free','Free play'],['','2–4 players'],['paused','Wagers paused']]},
- {c:'OP-04',n:'FOOTBALL MANAGER',m:'Career mode',ac:'gn',img:'/assets/pf/games/football-fantasy.jpg',url:'https://fantasy.projectfreedom.fun/',
+ {c:'OP-04',n:'FOOTBALL MANAGER',m:'Career mode',ac:'gn',img:'/assets/pf/games/football-fantasy.webp',url:'https://fantasy.projectfreedom.fun/',
   tag:'Own the club. Win the league.',d:'Pick one of 66 clubs, manage 1,257 players, set your tactics and follow every match live, minute by minute.',b:[['free','Free career'],['','Single player']]},
- {c:'OP-05',n:'ASSOCIATIONS',m:'Word duel',ac:'pu',img:'/assets/pf/games/associations.jpg',url:'https://associations.projectfreedom.fun/',
+ {c:'OP-05',n:'ASSOCIATIONS',m:'Word duel',ac:'pu',img:'/assets/pf/games/associations.webp',url:'https://associations.projectfreedom.fun/',
   tag:'Think fast. Connect the dots.',d:'Find the link between the clues before the 30-second clock runs out. Quick rounds, sharp minds.',b:[['free','Free rooms'],['','1v1'],['paused','Wagers paused']]},
- {c:'OP-06',n:'FREEDOM BETS',m:'Peer-to-peer',ac:'gn',img:'/assets/pf/games/freedom-bets.jpg',url:'https://bets.projectfreedom.fun/',
+ {c:'OP-06',n:'FREEDOM BETS',m:'Peer-to-peer',ac:'gn',img:'/assets/pf/games/freedom-bets.webp',url:'https://bets.projectfreedom.fun/',
   tag:'Call it. Prove it.',d:'Make a call on any outcome and let another player take the other side. Free bets are open, just for fun.',b:[['free','Free bets'],['','P2P'],['paused','Wagers paused']]}
 ];
 var root=document.getElementById('gamesgrid'),stage=document.getElementById('msStage'),tabs=document.getElementById('msTabs'),pager=document.getElementById('msPager');
@@ -861,7 +862,7 @@ go(0,false);
   </div>
   <div class="pfs-big pfs-rv">
     <div><b>1B</b><span>Fixed supply</span></div><div><b>0</b><span>Mint authority</span></div>
-    <div><b class="g">6</b><span>Free games</span></div><div><b>0</b><span>Freeze authority</span></div>
+    <div><b class="g" data-count="6">6</b><span>Free games</span></div><div><b>0</b><span>Freeze authority</span></div>
   </div>
 </section>
 
@@ -1056,6 +1057,15 @@ let blastOn=0;wake();
         c.style.setProperty('--ry',(x*8)+'deg');c.style.setProperty('--rx',(-y*8)+'deg')});
       c.addEventListener('mouseleave',function(){c.style.setProperty('--ry','0deg');c.style.setProperty('--rx','0deg')});
     });
+  }
+  // count-up numbers when they scroll into view (final values are already in the HTML)
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+    var fmt=function(n){return n.toLocaleString('en-US')};
+    var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);
+      var el=e.target,to=+el.dataset.count,t0=performance.now(),d=1400;el.style.fontVariantNumeric='tabular-nums';
+      (function f(now){var k=Math.min(1,(now-t0)/d),v=Math.round(to*(1-Math.pow(2,-10*k)));el.textContent=fmt(k<1?v:to);if(k<1)requestAnimationFrame(f)})(t0);
+      setTimeout(function(){el.textContent=fmt(to)},d+200);})},{threshold:.6});
+    document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el)});
   }
   // copy contract address
   var b=document.getElementById('pfsCopy');
