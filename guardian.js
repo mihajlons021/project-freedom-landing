@@ -1,48 +1,56 @@
-/* DegenSafe guardian: a purple and a green triangle (the DegenSafe mark split in two) orbit the soldier's head in 3D,
-   passing behind and in front of him. Hover, click, Enter/Space or scrolling it into view on touch makes him
-   throw the four protection cards out of his hand; they fly toward the viewer and land in the grid.
+/* DegenSafe guardian: the DegenSafe mark (an inverted triangle, purple on the left, green on the right) spins as one piece
+   around a vertical axis through the middle of the soldier's head. The half that swings toward the viewer is drawn in front
+   of him, the other half behind his head. Hover, click, Enter/Space, or scrolling it into view on touch makes him throw the
+   four protection cards out of his hand; they fly toward the viewer and land in the grid.
    The cards are normal HTML, so they stay readable for screen readers and search engines whatever the animation does. */
 (function () {
   var gd = document.getElementById('guardian'); if (!gd) return;
-  var stage = gd.querySelector('.gd-stage'), soldier = gd.querySelector('.gd-soldier'), cards = [].slice.call(gd.querySelectorAll('.gd-card'));
+  var stage = gd.querySelector('.gd-stage'), cards = [].slice.call(gd.querySelectorAll('.gd-card'));
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;   // cards simply stay visible
   gd.classList.add('js');
 
-  // ---------- orbiting triangles ----------
-  function tri(color, id) {
-    var d = document.createElement('div'); d.className = 'gd-tri'; d.setAttribute('aria-hidden', 'true');
-    d.innerHTML = '<svg viewBox="-10 -10 120 110"><defs><filter id="' + id + '" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs>' +
-      '<polygon points="0,0 100,0 50,88" fill="none" stroke="' + color + '" stroke-width="16" stroke-linejoin="miter" opacity=".55" filter="url(#' + id + ')"/>' +
-      '<polygon points="0,0 100,0 50,88" fill="none" stroke="' + color + '" stroke-width="9" stroke-linejoin="miter"/>' +
-      '<polygon points="0,0 100,0 50,88" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="miter" opacity=".55"/></svg>';
+  // ---------- the emblem: two halves of one triangle, both hinged on the head axis ----------
+  // each half is its own element so it can sit in front of or behind the soldier as it turns
+  function half(side, color, id) {
+    var d = document.createElement('div'); d.className = 'gd-half'; d.setAttribute('aria-hidden', 'true');
+    // left half: from the apex-top centre to the top-left corner, down to the bottom point; right half mirrored
+    var pts = side === 'l' ? '50,0 0,0 50,88' : '0,0 50,0 0,88';
+    var vb = side === 'l' ? '-8 -8 58 104' : '0 -8 58 104';
+    d.innerHTML = '<svg viewBox="' + vb + '" preserveAspectRatio="none"><defs><filter id="' + id + '" x="-60%" y="-30%" width="220%" height="160%"><feGaussianBlur stdDeviation="4.5"/></filter></defs>' +
+      '<polyline points="' + pts + '" fill="none" stroke="' + color + '" stroke-width="13" stroke-linejoin="miter" opacity=".6" filter="url(#' + id + ')"/>' +
+      '<polyline points="' + pts + '" fill="none" stroke="' + color + '" stroke-width="7" stroke-linejoin="miter"/>' +
+      '<polyline points="' + pts + '" fill="none" stroke="#fff" stroke-width="1.3" stroke-linejoin="miter" opacity=".5"/></svg>';
+    d.style.transformOrigin = side === 'l' ? '100% 50%' : '0% 50%';
     stage.appendChild(d); return d;
   }
-  var T = [tri('#9b30ff', 'gdBlurP'), tri('#7CFF2E', 'gdBlurG')];
-  var ang = 0, boost = 0, raf = 0, on = false, last = 0;
-  // centre the orbit on the head: final art gives data-head="x,y" (% of the stage), the placeholder uses its .gd-head group
-  var head = null;
-  function placeHead() {
-    var sr = stage.getBoundingClientRect(), dh = stage.getAttribute('data-head'), x, y;
-    if (dh) { var p = dh.split(','); x = sr.width * p[0] / 100; y = sr.height * p[1] / 100; }
-    else { var h = gd.querySelector('.gd-head'); if (!h) return; var r = h.getBoundingClientRect(); x = r.left - sr.left + r.width / 2; y = r.top - sr.top + r.height * .45; }
-    head = { x: x, y: y };
-    T.forEach(function (t) { t.style.left = x + 'px'; t.style.top = y + 'px'; });
+  var L = half('l', '#9b30ff', 'gdBlurP'), R = half('r', '#7CFF2E', 'gdBlurG');
+  var ang = 0, boost = 0, raf = 0, on = false, last = 0, placed = false;
+
+  // data-head="x,y": centre of the head in % of the stage; the emblem is centred there
+  function place() {
+    var W = stage.clientWidth, H = stage.clientHeight, p = (stage.getAttribute('data-head') || '50,30').split(',');
+    var cx = W * p[0] / 100, cy = H * p[1] / 100, w = W * .29, h = w * 96 / 58;   // each half: 29% of the stage wide
+    [L, R].forEach(function (e, i) {
+      e.style.width = w + 'px'; e.style.height = h + 'px';
+      e.style.left = (i ? cx : cx - w) + 'px'; e.style.top = (cy - h * .43) + 'px';
+    });
+    placed = true;
   }
-  addEventListener('resize', function () { head = null; });
+  addEventListener('resize', function () { placed = false; wake(); });
+
   function frame(now) {
     raf = 0; if (!on || document.hidden) return;
+    if (!placed) place();
     var dt = last ? Math.min(now - last, 50) : 16; last = now;
-    boost *= .965;
-    ang += dt * (.0011 + boost * .006);
-    var W = stage.clientWidth, R = W * .30, RZ = W * .40;
-    if (!head) placeHead();
-    for (var i = 0; i < 2; i++) {
-      var a = ang + i * Math.PI, x = Math.cos(a) * R, z = Math.sin(a) * RZ, y = Math.sin(a) * W * .045 + Math.sin(ang * 1.7 + i) * W * .012;
-      var spin = (a * 57.3 * 1.2) % 360, s = 1 + boost * .25;
-      T[i].style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,' + z.toFixed(1) + 'px) rotateY(' + spin.toFixed(1) + 'deg) rotateZ(' + (Math.sin(a) * 12).toFixed(1) + 'deg) scale(' + s.toFixed(3) + ')';
-      T[i].style.zIndex = z > 0 ? 3 : 1;                       // in front of / behind the soldier
-      T[i].style.opacity = (.62 + .38 * (z / RZ + 1) / 2).toFixed(3);
-    }
+    boost *= .97;
+    ang += dt * (.0016 + boost * .012);                       // ~0.25 turn per second, faster after a throw
+    var s = Math.sin(ang), c = Math.cos(ang), tilt = Math.sin(now * .0007) * 4, sc = 1 + boost * .08;
+    var t = 'rotateZ(' + tilt.toFixed(2) + 'deg) rotateY(' + (ang * 57.2958 % 360).toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
+    L.style.transform = t; R.style.transform = t;
+    // rotateY(+a) brings points left of the axis toward the viewer when sin(a) > 0
+    L.style.zIndex = s > 0 ? 3 : 1; R.style.zIndex = s > 0 ? 1 : 3;
+    var lit = (.72 + .28 * Math.abs(c)).toFixed(3);            // a little dimmer when edge-on
+    L.style.opacity = s > 0 ? 1 : lit * .85; R.style.opacity = s > 0 ? lit * .85 : 1;
     raf = requestAnimationFrame(frame);
   }
   function wake() { if (!raf && on) { last = 0; raf = requestAnimationFrame(frame); } }
@@ -50,11 +58,9 @@
   // ---------- the throw ----------
   var thrown = false, busy = false;
   function handPoint() {
-    // placeholder art: the hand is the last path of .gd-arm; final art: data-hand="x,y" in % of the stage
+    // data-hand="x,y": the open palm in the throw image, in % of the stage
     var dh = stage.getAttribute('data-hand'), sr = stage.getBoundingClientRect();
     if (dh) { var p = dh.split(','); return { x: sr.left + sr.width * p[0] / 100, y: sr.top + sr.height * p[1] / 100 }; }
-    var h = gd.querySelector('.gd-arm path:last-child');
-    if (h) { var r = h.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
     return { x: sr.left + sr.width * .7, y: sr.top + sr.height * .4 };
   }
   function burst(p) {
