@@ -7,7 +7,7 @@
    The cards are normal HTML, readable for screen readers and search engines whatever the animation does. */
 (function () {
   var gd = document.getElementById('guardian'); if (!gd) return;
-  var stage = gd.querySelector('.gd-stage'), soldier = gd.querySelector('.gd-soldier'), cardsBox = gd.querySelector('.gd-cards');
+  var stage = gd.querySelector('.gd-stage'), soldier = gd.querySelector('.gd-soldier');
   var cards = [].slice.call(gd.querySelectorAll('.gd-card'));
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;   // cards simply stay visible
   gd.classList.add('js');
@@ -97,9 +97,8 @@
   function throwCube() {
     if (busy) return; busy = true;
     var gr = gd.getBoundingClientRect(), from = stagePt('data-cube', '16.5,91'), palm = stagePt('data-hand', '29,62');
-    // where it opens: middle of the card grid, a little toward the soldier
-    var cr = cardsBox.getBoundingClientRect(), to = [cr.left - gr.left + cr.width * .42, cr.top - gr.top + cr.height * .45];
-    if (cr.top > stage.getBoundingClientRect().bottom - 40) to = [cr.left - gr.left + cr.width * .5, cr.top - gr.top + Math.min(cr.height * .2, 180)];
+    // it bursts right in front of him (chest height), toward the viewer; on phones a bit lower, above the cards
+    var to = stagePt('data-burst', matchMedia('(max-width:900px)').matches ? '50,78' : '50,52');
     gd.classList.add('throw'); boost = 1; wake();
     var T = function (p, s) { return 'translate3d(' + p[0] + 'px,' + p[1] + 'px,0) scale(' + s + ')'; };
     var mid = [(palm[0] + to[0]) / 2, Math.min(palm[1], to[1]) - stage.clientHeight * .12];
