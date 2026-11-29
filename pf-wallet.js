@@ -270,4 +270,5 @@
   };
   window.PFWallet = PF;
   try { window.dispatchEvent(new CustomEvent('pfwallet:ready')); } catch (_) {}
+  PF.restore();   // silently reconnect the wallet used last time (no popup; wallets only allow this for sites already approved)
 })();
