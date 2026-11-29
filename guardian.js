@@ -157,10 +157,11 @@
 
   // ======================= rim light follows the mark =======================
   // purple half sits on screen-left while cos(angle) > 0; as it turns, the colours slide across the uniform
-  var lastT = -1;
+  var lastT = -1, lastAt = 0;
   function mix(a, b, t) { return 'rgb(' + Math.round(a[0] + (b[0] - a[0]) * t) + ',' + Math.round(a[1] + (b[1] - a[1]) * t) + ',' + Math.round(a[2] + (b[2] - a[2]) * t) + ')'; }
   function tint() {
-    var t = Math.round((1 - Math.cos(ang)) / 2 * 50) / 50;      // 0 = purple left / green right, 1 = swapped
+    var now = performance.now(); if (now - lastAt < 90) return; lastAt = now;   // colours drift slowly: ~11 updates a second is plenty
+    var t = Math.round((1 - Math.cos(ang)) / 2 * 30) / 30;      // 0 = purple left / green right, 1 = swapped
     if (t === lastT) return; lastT = t;
     soldier.style.setProperty('--tl', mix(PU, GN, t)); soldier.style.setProperty('--tr', mix(GN, PU, t));
   }
