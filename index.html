@@ -547,7 +547,7 @@ body{background:#050409}
 .gd-soldier{position:absolute;left:50%;bottom:0;width:86%;translate:-50% 0;z-index:2;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,.9,.25,1.15);animation:gd-idle 4.5s ease-in-out infinite}
 @keyframes gd-idle{50%{translate:-50% -6px}}
 .gd-soldier img{display:block;width:100%;height:auto;transition:opacity .12s}
-.gd-throw{position:absolute;left:0;top:0;opacity:0;transform-origin:50% 21.7%;transform:translateY(-1.7%) scale(.9)}
+.gd-throw{position:absolute;left:0;top:0;width:100%;opacity:0;transform-origin:50% 21.7%;transform:translateY(-1.7%) scale(.9)}
 .gd.throw .gd-idle{opacity:0}.gd.throw .gd-throw{opacity:1}
 .gd.throw .gd-soldier{transform:translateZ(50px) scale(1.04)}
 .gd-half{position:absolute;pointer-events:none;will-change:transform;backface-visibility:visible}
@@ -617,6 +617,21 @@ body{background:#050409}
   .gd-card:nth-child(n){grid-column:1;grid-row:auto}
 }
 @media(prefers-reduced-motion:reduce){.gd.js .gd-card{opacity:1}}
+
+/* rim light follows the spinning mark: the photo is shown in neutral grey and re-coloured by a gradient
+   (blend mode "color" keeps the photo's light and shade, takes only the hue). --tl / --tr are set from the mark's angle. */
+.gd-pose{position:relative;isolation:isolate;transition:opacity .12s}
+.gd-pose.gd-throw{position:absolute}
+.gd-pose img{filter:grayscale(1) contrast(1.08)}
+.gd-tint{position:absolute;inset:0;pointer-events:none;mix-blend-mode:color;
+  background:radial-gradient(ellipse 5.5% 3.6% at var(--l1) var(--ly),var(--tl,#9b30ff) 0 50%,transparent 100%),
+    radial-gradient(ellipse 5.5% 3.6% at var(--l2) var(--ly),var(--tr,#7CFF2E) 0 50%,transparent 100%),
+    linear-gradient(90deg,var(--tl,#9b30ff) 0%,var(--tl,#9b30ff) 18%,transparent 44%,transparent 56%,var(--tr,#7CFF2E) 82%,var(--tr,#7CFF2E) 100%);
+  -webkit-mask:var(--m) center / 100% 100% no-repeat;mask:var(--m) center / 100% 100% no-repeat}
+/* the mask lenses are nearly white in the photo: multiply them with the current side colours */
+.gd-lens{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;
+  background:radial-gradient(ellipse 5.5% 3.4% at var(--l1) var(--ly),var(--tl,#9b30ff) 0 45%,#fff 100%),radial-gradient(ellipse 5.5% 3.4% at var(--l2) var(--ly),var(--tr,#7CFF2E) 0 45%,#fff 100%);
+  background-blend-mode:multiply;-webkit-mask:var(--m) center / 100% 100% no-repeat;mask:var(--m) center / 100% 100% no-repeat}
 </style>
 </head>
 <body>
@@ -931,8 +946,8 @@ go(0,false);
     <div class="gd-stage" data-head="50,30.5" data-hand="29,62" data-cube="16.5,91" tabindex="0" role="button" aria-controls="gd-cards" aria-expanded="false" aria-label="DegenSafe guardian: show the launch protections">
       <div class="gd-dots" aria-hidden="true"></div><div class="gd-glow" aria-hidden="true"></div>
       <div class="gd-soldier" aria-hidden="true">
-        <img class="gd-idle" src="/assets/pf/guardian-idle.webp" alt="" width="900" height="1125" loading="lazy" decoding="async"/>
-        <img class="gd-throw" src="/assets/pf/guardian-throw.webp" alt="" width="900" height="1125" loading="lazy" decoding="async"/>
+        <div class="gd-pose gd-idle"><img src="/assets/pf/guardian-idle.webp" alt="" width="900" height="1125" loading="lazy" decoding="async"/><i class="gd-tint" style="--m:url(/assets/pf/guardian-idle.webp);--l1:39.7%;--l2:58%;--ly:20.2%"></i><i class="gd-lens" style="--m:url(/assets/pf/guardian-idle.webp);--l1:39.7%;--l2:58%;--ly:20.2%"></i></div>
+        <div class="gd-pose gd-throw"><img src="/assets/pf/guardian-throw.webp" alt="" width="900" height="1125" loading="lazy" decoding="async"/><i class="gd-tint" style="--m:url(/assets/pf/guardian-throw.webp);--l1:42.6%;--l2:56.9%;--ly:21.4%"></i><i class="gd-lens" style="--m:url(/assets/pf/guardian-throw.webp);--l1:42.6%;--l2:56.9%;--ly:21.4%"></i></div>
       </div>
       <div class="gd-hint" aria-hidden="true"><i></i><span>Hover the guardian</span></div>
     </div>

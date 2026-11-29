@@ -155,12 +155,23 @@
     }, 1500);
   }
 
+  // ======================= rim light follows the mark =======================
+  // purple half sits on screen-left while cos(angle) > 0; as it turns, the colours slide across the uniform
+  var lastT = -1;
+  function mix(a, b, t) { return 'rgb(' + Math.round(a[0] + (b[0] - a[0]) * t) + ',' + Math.round(a[1] + (b[1] - a[1]) * t) + ',' + Math.round(a[2] + (b[2] - a[2]) * t) + ')'; }
+  function tint() {
+    var t = Math.round((1 - Math.cos(ang)) / 2 * 50) / 50;      // 0 = purple left / green right, 1 = swapped
+    if (t === lastT) return; lastT = t;
+    soldier.style.setProperty('--tl', mix(PU, GN, t)); soldier.style.setProperty('--tr', mix(GN, PU, t));
+  }
+
   // ======================= loop & triggers =======================
   function frame(now) {
     raf = 0; if (!on || document.hidden) return;
     var dt = last ? Math.min(now - last, 50) : 16; last = now;
     boost *= .975; ang += dt * (.00075 + boost * .004);          // ~one turn every 8 s, quicker right after a throw
     drawFog(now, dt);
+    tint();
     raf = requestAnimationFrame(frame);
   }
   function wake() { if (!raf && on) { last = 0; raf = requestAnimationFrame(frame); } }
