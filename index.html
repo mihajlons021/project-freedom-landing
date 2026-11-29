@@ -632,6 +632,19 @@ body{background:#050409}
 .gd-lens{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;
   background:radial-gradient(ellipse 5.5% 3.4% at var(--l1) var(--ly),var(--tl,#9b30ff) 0 45%,#fff 100%),radial-gradient(ellipse 5.5% 3.4% at var(--l2) var(--ly),var(--tr,#7CFF2E) 0 45%,#fff 100%);
   background-blend-mode:multiply;-webkit-mask:var(--m) center / 100% 100% no-repeat;mask:var(--m) center / 100% 100% no-repeat}
+
+/* ===== phones: top bar fits, all six games visible, game art not zoomed ===== */
+@media (max-width:560px){
+  .pfh-nav{left:10px;right:10px;top:12px;gap:8px;padding:6px 6px 6px 8px}
+  .pfh-brand{font-size:11px;letter-spacing:.16em;gap:8px;min-width:0;white-space:nowrap}
+  .pfh-brand img{width:32px;height:32px}
+  .games-dd-btn{padding:9px 12px;min-height:40px;font-size:.8rem}
+  .games-dd-btn .dd-long{display:none}
+  .games-dd-menu a{padding:13px 16px;font-size:.95rem}
+}
+@media (max-width:360px){.pfh-brand{font-size:10px;letter-spacing:.1em}}
+@media (max-width:900px){#pf-hero .games-dd-menu{left:auto;right:0;min-width:220px}}
+
 </style>
 </head>
 <body>
@@ -657,7 +670,7 @@ body{background:#050409}
     <div class="pfh-brand"><img src="/assets/pf/skull.webp" alt=""/>PROJECT <b>FREEDOM</b></div>
     <div class="pfh-sp"></div>
     <div class="games-dd" id="gamesDd">
-      <button class="games-dd-btn" onclick="toggleDD()">🎮 Online Games &nbsp;▾</button>
+      <button class="games-dd-btn" onclick="toggleDD()" aria-haspopup="true">🎮 <span class="dd-long">Online </span>Games &nbsp;▾</button>
       <div class="games-dd-menu" id="gamesDdMenu">
         <a href="https://battleship.projectfreedom.fun/">🚢 Battleship War</a>
         <a href="https://fantasy.projectfreedom.fun/">⚽ Football Fantasy</a>
@@ -783,6 +796,26 @@ body{background:#050409}
 @media (prefers-reduced-motion:reduce){
   .ms-lock i{animation:none}.ms-beam{display:none}
   .ms-tab::before,.ms-tab .n,.ms-tab .a{transition:none}
+}
+
+@media (max-width:900px){
+  .ms{display:flex;flex-direction:column}
+  /* the list of games comes first, as a 2 x 3 grid: every game visible, nothing to swipe */
+  .ms-rail{order:-1;border-top:0;border-bottom:1px solid rgba(255,255,255,.07)}
+  .ms-rail-h{display:flex;padding:14px 14px 10px}
+  .ms-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;scroll-snap-type:none}
+  .ms-tab{grid-template-columns:auto minmax(0,1fr);gap:10px;padding:12px;min-height:54px;border-right:0;border-top:1px solid rgba(255,255,255,.05)}
+  .ms-tab:nth-child(odd){border-right:1px solid rgba(255,255,255,.05)}
+  .ms-tab .t b{font-size:14px;white-space:normal;line-height:1.05}
+  .ms-tab .n{font-size:17px}
+  /* selected game: art at a natural 4:3 frame on top, text underneath instead of over it */
+  .ms-stage{height:auto;min-height:0}
+  .ms-stage::before{content:"";display:block;aspect-ratio:4/3}
+  .ms-layer,.ms-scan{top:0;left:0;right:0;bottom:auto;aspect-ratio:4/3;height:auto}
+  .ms-shade{inset:0 0 auto 0;aspect-ratio:4/3;background:linear-gradient(0deg,rgba(7,6,13,1) 0,rgba(7,6,13,0) 38%)}
+  .ms-big,.ms-k3,.ms-k4,.ms-lock,.ms-pager{display:none}
+  .ms-info{position:relative;left:auto;right:auto;bottom:auto;margin-top:-34px;padding:0 16px 22px}
+  .ms-title{font-size:clamp(36px,11vw,52px)}
 }
 </style>
 
