@@ -371,6 +371,7 @@ to{opacity:1;text-shadow:0 0 10px var(--c1),0 0 20px var(--c1);}}
 .pfh-ticker b{color:var(--gn)} .pfh-ticker u{color:var(--pu2);text-decoration:none}
 @keyframes pfh-tick{to{transform:translateX(-50%)}}
 
+@media(max-width:1500px),(max-height:860px){.pfh-feed{display:none}}
 @media(max-width:900px){
   .pfh-stage{width:230vw;top:50px;transform:translate(-25%,0)}
   .pfh-copy .pfh-ttl{font-size:64px}.pfh-powered{display:none}.pfh-cta{margin-top:18px}.pfh-btn{padding:14px 22px}
@@ -484,8 +485,8 @@ body{background:#050409}
 .pfs-feat p{font:500 15px/1.45 'Rajdhani',sans-serif;color:var(--mute);margin:0}
 .pfs-feat p b{color:var(--gn);font-weight:700}
 .pfs-vlink{display:inline-block;margin-top:12px;font:600 12px 'Chakra Petch',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gn)!important;border-bottom:1px dotted rgba(124,255,46,.5)}
-.pfs-paused{border-color:rgba(255,194,74,.35)}
-.pfs-paused h3{color:#ffd27a}
+.pfs-upg{border-color:rgba(192,132,252,.4)}
+.pfs-upg h3{color:#d8b4fe}
 .pfs-locked{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin:26px 0 0;font:600 12px 'Chakra Petch',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
 .pfs-locked a{padding:9px 14px;border:1px solid rgba(124,255,46,.4);color:#fff !important;background:rgba(124,255,46,.06)}
 .pfs-locked a:hover{background:rgba(124,255,46,.15)}
@@ -682,13 +683,14 @@ body{background:#050409}
     </div>
     <a class="pfh-nbtn" href="https://dexscreener.com/solana/DGNPSiTrX5xnKcpVKBaXUsWBZbFuA2cJcb7fUJmoAJrd" target="_blank" rel="noopener">DEXscreener</a>
     <a class="pfh-nbtn" href="https://t.me/DGNprojectfreedom" target="_blank" rel="noopener">Telegram</a>
+    <a class="pfh-nbtn" href="https://x.com/DGNProject" target="_blank" rel="noopener" aria-label="Project Freedom on X">𝕏</a>
     <div class="ca-chip pfh-ca" id="caChip" onclick="copyCA()" title="Click to copy contract address">
       <span class="ca-label">CA</span><span class="ca-addr" id="caAddr">DGNPs...AJrd</span><span class="ca-copy" id="caCopy">⧉</span>
     </div>
   </div>
 
   <div class="pfh-copy">
-    <div class="pfh-status"><i></i>Free play open · token matches paused</div>
+    <div class="pfh-status"><i></i>Free play open · 6 games live</div>
     <div class="pfh-pre">PROJECT</div>
     <h1 class="pfh-ttl"><span class="pfh-sr">Project </span>FREEDOM</h1>
     <div class="pfh-strait">STRAIT OF HORMUZ</div>
@@ -696,7 +698,6 @@ body{background:#050409}
     <p class="pfh-sub">No wallet, no signup. Token matches are paused while we upgrade the escrow.</p>
     <div class="pfh-cta"><a class="pfh-btn" href="#gamesgrid">▶ Play free now</a><a class="pfh-btn pfh-pu" href="https://dexscreener.com/solana/DGNPSiTrX5xnKcpVKBaXUsWBZbFuA2cJcb7fUJmoAJrd" target="_blank" rel="noopener">Buy $FREEDOM</a></div>
     <div class="pfh-proof"><a href="https://solscan.io/token/DGNPSiTrX5xnKcpVKBaXUsWBZbFuA2cJcb7fUJmoAJrd" target="_blank" rel="noopener">✓ Mint authority revoked</a><a href="https://solscan.io/token/DGNPSiTrX5xnKcpVKBaXUsWBZbFuA2cJcb7fUJmoAJrd" target="_blank" rel="noopener">✓ Freeze authority revoked</a><a href="#security">How to verify ▸</a></div>
-    <div class="pfh-powered">POWERED BY <strong><span>DEGEN</span><span>SAFE.FUN</span></strong></div>
   </div>
 
   <div class="pfh-ticker"><div id="pfh-tk"></div></div>
@@ -706,14 +707,13 @@ body{background:#050409}
 <main id="pfs">
 <div class="pfs-stats pfs-rv">
   <div><b data-count="6">6</b><span>Live games</span></div>
-  <div><b data-count="66">66</b><span>Football clubs</span></div>
-  <div><b data-count="1257">1,257</b><span>Football players</span></div>
+  <div><b>FREE</b><span>No wallet needed</span></div>
+  <div><b>1B</b><span>Fixed supply</span></div>
   <div><b class="g">$FREEDOM</b><span>Token · Solana</span></div>
 </div>
 
 <section class="pfs-sec" id="games">
-  <div class="pfs-head pfs-rv"><div class="pfs-kick">// SELECT YOUR MISSION</div><h2>CHOOSE YOUR <em>ARENA</em></h2>
-    <p class="pfs-note">⏸ Token wagers are paused for maintenance. All games are open for free play.</p></div>
+  <div class="pfs-head pfs-rv"><div class="pfs-kick">// SELECT YOUR MISSION</div><h2>CHOOSE YOUR <em>ARENA</em></h2></div>
 <style id="ms-css">
 /* ===== MISSION SELECT: game picker ===== */
 .ms{--ms-ac:#9b30ff;--ms-cta:#c084fc;position:relative;display:grid;grid-template-columns:340px minmax(0,1fr);gap:0;min-height:600px;margin-top:34px;
@@ -765,7 +765,7 @@ body{background:#050409}
 .ms-badges{display:flex;flex-wrap:wrap;gap:8px}
 .ms-badges span{font:600 11px 'Chakra Petch',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.45);color:#fff}
 .ms-badges span.free{border-color:rgba(124,255,46,.6);color:#b9ff8f}
-.ms-badges span.paused{border-color:rgba(255,194,74,.5);color:#ffd27a}
+.ms-badges span.soon{border-color:rgba(192,132,252,.45);color:#d8b4fe}
 .ms-cta{justify-self:start;display:inline-flex;align-items:center;gap:12px;margin-top:6px;padding:15px 26px;min-height:48px;background:var(--ms-cta);color:#06070a !important;
   font:700 14px 'Chakra Petch',sans-serif;letter-spacing:.2em;text-transform:uppercase;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));transition:filter .2s,transform .2s}
 .ms-cta:hover{filter:brightness(1.12);transform:translateX(3px)}
@@ -845,17 +845,17 @@ body{background:#050409}
 <script>(function(){
 var G=[
  {c:'OP-01',n:'BATTLESHIP WAR',m:'Naval strategy',ac:'pu',img:'/assets/pf/games/battleship.webp',url:'https://battleship.projectfreedom.fun/',
-  tag:'Hide your fleet. Hunt theirs.',d:'Place five ships on a 10×10 grid and hunt the enemy fleet. Take on the AI admiral for free, or challenge a friend online.',b:[['free','Free vs AI'],['','1v1 online'],['paused','Wagers paused']]},
+  tag:'Hide your fleet. Hunt theirs.',d:'Place five ships on a 10×10 grid and hunt the enemy fleet. Take on the AI admiral for free, or challenge a friend online.',b:[['free','Free vs AI'],['','1v1 online'],['soon','Token mode: upgrading']]},
  {c:'OP-02',n:"TEXAS HOLD'EM",m:'Poker tournament',ac:'gn',img:'/assets/pf/games/texas-holdem.webp',url:'https://poker.projectfreedom.fun/',
-  tag:'No mercy. Pure skill.',d:'Sit down with up to five opponents and outlast them all. Last player standing takes the table.',b:[['free','Free vs bots'],['','2–6 players'],['paused','Tournaments paused']]},
+  tag:'No mercy. Pure skill.',d:'Sit down with up to five opponents and outlast them all. Last player standing takes the table.',b:[['free','Free vs bots'],['','2–6 players'],['soon','Token mode: upgrading']]},
  {c:'OP-03',n:'FREEDOM LUDO',m:'Board classic',ac:'pu',img:'/assets/pf/games/freedom-ludo.webp',url:'https://ludo.projectfreedom.fun/',
-  tag:'Roll. Rush. Rule.',d:'Race your four pieces home, capture rivals and send them back to base. Classic rules, fast rounds.',b:[['free','Free play'],['','2–4 players'],['paused','Wagers paused']]},
+  tag:'Roll. Rush. Rule.',d:'Race your four pieces home, capture rivals and send them back to base. Classic rules, fast rounds.',b:[['free','Free play'],['','2–4 players'],['soon','Token mode: upgrading']]},
  {c:'OP-04',n:'FOOTBALL MANAGER',m:'Career mode',ac:'gn',img:'/assets/pf/games/football-fantasy.webp',url:'https://fantasy.projectfreedom.fun/',
   tag:'Own the club. Win the league.',d:'Pick one of 66 clubs, manage 1,257 players, set your tactics and follow every match live, minute by minute.',b:[['free','Free career'],['','Single player']]},
  {c:'OP-05',n:'ASSOCIATIONS',m:'Word duel',ac:'pu',img:'/assets/pf/games/associations.webp',url:'https://associations.projectfreedom.fun/',
-  tag:'Think fast. Connect the dots.',d:'Find the link between the clues before the 30-second clock runs out. Quick rounds, sharp minds.',b:[['free','Free rooms'],['','1v1'],['paused','Wagers paused']]},
+  tag:'Think fast. Connect the dots.',d:'Find the link between the clues before the 30-second clock runs out. Quick rounds, sharp minds.',b:[['free','Free rooms'],['','1v1'],['soon','Token mode: upgrading']]},
  {c:'OP-06',n:'FREEDOM BETS',m:'Peer-to-peer',ac:'gn',img:'/assets/pf/games/freedom-bets.webp',url:'https://bets.projectfreedom.fun/',
-  tag:'Call it. Prove it.',d:'Make a call on any outcome and let another player take the other side. Free bets are open, just for fun.',b:[['free','Free bets'],['','P2P'],['paused','Wagers paused']]}
+  tag:'Call it. Prove it.',d:'Make a call on any outcome and let another player take the other side. Free bets are open, just for fun.',b:[['free','Free bets'],['','P2P'],['soon','Token mode: upgrading']]}
 ];
 var root=document.getElementById('gamesgrid'),stage=document.getElementById('msStage'),tabs=document.getElementById('msTabs'),pager=document.getElementById('msPager');
 if(!root)return;
@@ -1002,8 +1002,8 @@ go(0,false);
   <div class="pfs-feats">
       <div class="pfs-feat pfs-rv" style="--d:0ms"><div class="pfs-ic">✅</div><h3>MINT AUTHORITY REVOKED</h3><p>Nobody can create new $FREEDOM. The supply is fixed at <b>1,000,000,000</b>.</p><a class="pfs-vlink" href="https://solscan.io/token/DGNPSiTrX5xnKcpVKBaXUsWBZbFuA2cJcb7fUJmoAJrd" target="_blank" rel="noopener">Check on Solscan ↗</a></div>
       <div class="pfs-feat pfs-rv" style="--d:90ms"><div class="pfs-ic">✅</div><h3>FREEZE AUTHORITY REVOKED</h3><p>No wallet holding $FREEDOM can be frozen by anyone, including us.</p><a class="pfs-vlink" href="https://solscan.io/token/DGNPSiTrX5xnKcpVKBaXUsWBZbFuA2cJcb7fUJmoAJrd" target="_blank" rel="noopener">Check on Solscan ↗</a></div>
-      <div class="pfs-feat pfs-rv pfs-paused" style="--d:180ms"><div class="pfs-ic">⏸️</div><h3>TOKEN MATCHES PAUSED</h3><p>We are rebuilding the escrow with signed results and on-chain locks. <b>Free play stays open</b> in every game.</p></div>
-      <div class="pfs-feat pfs-rv pfs-paused" style="--d:270ms"><div class="pfs-ic">⏸️</div><h3>DAILY BURN PAUSED</h3><p>The burn returns with the new escrow. Every burn will link to its transaction.</p></div>
+      <div class="pfs-feat pfs-rv" style="--d:180ms"><div class="pfs-ic">👥</div><h3>PUBLIC HOLDER LIST</h3><p>Every wallet holding $FREEDOM and its share of the supply is public on Solana.</p><a class="pfs-vlink" href="https://solscan.io/token/DGNPSiTrX5xnKcpVKBaXUsWBZbFuA2cJcb7fUJmoAJrd#holders" target="_blank" rel="noopener">See holders on Solscan ↗</a></div>
+      <div class="pfs-feat pfs-rv pfs-upg" style="--d:270ms"><div class="pfs-ic">🔧</div><h3>ESCROW UPGRADE</h3><p>Token matches and the daily burn come back together with the new escrow. Every payout and every burn will link to its transaction.</p></div>
   </div>
   <div class="pfs-big pfs-rv">
     <div><b>1B</b><span>Fixed supply</span></div><div><b>0</b><span>Mint authority</span></div>

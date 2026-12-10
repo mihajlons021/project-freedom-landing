@@ -182,6 +182,7 @@
 
   var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (fine) stage.addEventListener('mouseenter', throwCube);
+  else { var hs = stage.querySelector('.gd-hint span'); if (hs) hs.textContent = 'Tap the guardian'; }
   stage.addEventListener('click', throwCube);
   stage.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); throwCube(); } });
   var autoT = 0;
