@@ -1,4 +1,4 @@
-/* Project Freedom hub button: one floating launcher shared by every game.
+/* Project Freedom hub: a HOME button (straight back to projectfreedom.fun) plus the games launcher, shared by every game.
    Include with <script src="https://www.projectfreedom.fun/pf-hub.js" defer data-pos="br"></script>
    data-pos: br (default) | bl | tr | tl.  data-x / data-y: extra offset in px. Renders in a shadow root, so game CSS can't touch it. */
 (function () {
@@ -39,10 +39,17 @@
     'a.cur{background:rgba(124,255,46,.08)}a.cur .n{color:#7CFF2E}a.cur .go{opacity:1;transform:none;color:#9a9ab4}' +
     '.f{display:block;text-align:center;margin-top:6px;padding:11px;border-radius:10px;background:#7CFF2E;color:#06070a;font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;grid-template-columns:none}' +
     '.f:hover{background:#9bff5c}' +
+    '.r{display:flex;align-items:center;gap:8px;flex-direction:' + (h === 'right' ? 'row' : 'row-reverse') + ';}' +
+    '.home{height:50px;display:inline-flex;align-items:center;gap:8px;padding:0 16px 0 13px;border-radius:14px;border:1px solid rgba(124,255,46,.55);background:rgba(7,6,13,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#7CFF2E;font:700 13px "Chakra Petch","Segoe UI",system-ui,sans-serif;letter-spacing:.14em;text-decoration:none;box-shadow:0 6px 22px rgba(0,0,0,.5);transition:transform .2s,box-shadow .3s;grid-template-columns:none;min-height:0}' +
+    '.home:hover{transform:translateY(-2px);background:rgba(7,6,13,.86);box-shadow:0 0 18px rgba(124,255,46,.45),0 6px 22px rgba(0,0,0,.5)}.home:focus-visible{outline:2px solid #7CFF2E;outline-offset:3px;background:rgba(7,6,13,.86)}' +
+    '.home svg{width:18px;height:18px;flex:none}' +
+    '@media (max-width:420px){.home{padding:0 12px 0 11px;letter-spacing:.1em}}' +
     '@media (prefers-reduced-motion:reduce){.b{animation:none}.p{transition:none}}' +
     '</style>' +
+    '<div class="r"><a class="home" href="' + HUB + '" aria-label="Home: leave the game and go to Project Freedom">' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg>HOME</a>' +
     '<button class="b" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Project Freedom games menu">' +
-    '<img src="' + HUB + 'assets/pf/skull.jpg" alt="" width="40" height="40"></button>' +
+    '<img src="' + HUB + 'assets/pf/skull.jpg" alt="" width="40" height="40"></button></div>' +
     '<nav class="p" aria-label="Project Freedom games"><div class="h"><span>Project Freedom</span><b>Free play</b></div>' +
     GAMES.map(function (g, i) {
       var cur = g[0] === here;
