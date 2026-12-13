@@ -7,7 +7,7 @@
   var pos = (me && me.dataset.pos) || 'br', ox = +((me && me.dataset.x) || 0), oy = +((me && me.dataset.y) || 0);
   var HUB = 'https://www.projectfreedom.fun/';
   var GAMES = [
-    ['rugrunner', 'Rug Runner', 'Arcade runner · NEW'],
+    ['rugrunner', 'Rug Runner', 'Arcade runner · NEW', 'https://freedom-rug-runner.vercel.app/'],   // own address until its subdomain has DNS
     ['battleship', 'Battleship War', 'Naval strategy'],
     ['poker', "Texas Hold'em", 'Poker tournament'],
     ['ludo', 'Freedom Ludo', 'Board classic'],
@@ -15,7 +15,7 @@
     ['associations', 'Associations', 'Word duel'],
     ['bets', 'Freedom Bets', 'Peer-to-peer'],
   ];
-  var here = location.hostname.split('.')[0];
+  var here = location.hostname === 'freedom-rug-runner.vercel.app' ? 'rugrunner' : location.hostname.split('.')[0];
   var v = pos[0] === 't' ? 'top' : 'bottom', h = pos[1] === 'l' ? 'left' : 'right';
   var host = document.createElement('div'); host.setAttribute('data-pf-hub', '');
   host.style.cssText = 'position:fixed;z-index:2147483000;' + v + ':calc(' + (16 + oy) + 'px + env(safe-area-inset-' + v + ',0px));' + h + ':calc(' + (16 + ox) + 'px + env(safe-area-inset-' + h + ',0px))';
@@ -54,7 +54,7 @@
     '<nav class="p" aria-label="Project Freedom games"><div class="h"><span>Project Freedom</span><b>Free play</b></div>' +
     GAMES.map(function (g, i) {
       var cur = g[0] === here;
-      return '<a href="https://' + g[0] + '.projectfreedom.fun/"' + (cur ? ' class="cur" aria-current="page"' : '') + '><span class="n">0' + (i + 1) + '</span><span class="t"><b>' + g[1] + '</b><small>' + (cur ? 'You are here' : g[2]) + '</small></span><span class="go">' + (cur ? '●' : '▶') + '</span></a>';
+      return '<a href="' + (g[3] || 'https://' + g[0] + '.projectfreedom.fun/') + '"' + (cur ? ' class="cur" aria-current="page"' : '') + '><span class="n">0' + (i + 1) + '</span><span class="t"><b>' + g[1] + '</b><small>' + (cur ? 'You are here' : g[2]) + '</small></span><span class="go">' + (cur ? '●' : '▶') + '</span></a>';
     }).join('') +
     '<a class="f" href="' + HUB + '">All games ▸</a></nav>';
   var btn = root.querySelector('.b'), panel = root.querySelector('.p');
