@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Project Freedom — Strait of Hormuz</title>
-<meta name="description" content="Project Freedom ($FREEDOM): six multiplayer games on Solana. Play free now with no wallet and no signup: Texas Hold'em, Battleship, Ludo, Associations, Football Manager and Freedom Bets."/>
+<meta name="description" content="Project Freedom ($FREEDOM): seven games on Solana. Play free now with no wallet and no signup: Rug Runner, Texas Hold'em, Battleship, Ludo, Associations, Football Manager and Freedom Bets."/>
 <link rel="canonical" href="https://www.projectfreedom.fun/"/>
 <meta name="theme-color" content="#05050e"/>
 <link rel="icon" href="/favicon.ico" sizes="any"/>
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Project Freedom"/>
 <meta property="og:title" content="Project Freedom — Strait of Hormuz"/>
-<meta property="og:description" content="Project Freedom ($FREEDOM): six multiplayer games on Solana. Play free now with no wallet and no signup: Texas Hold'em, Battleship, Ludo, Associations, Football Manager and Freedom Bets."/>
+<meta property="og:description" content="Project Freedom ($FREEDOM): seven games on Solana. Play free now with no wallet and no signup: Rug Runner, Texas Hold'em, Battleship, Ludo, Associations, Football Manager and Freedom Bets."/>
 <meta property="og:url" content="https://www.projectfreedom.fun/"/>
 <meta property="og:image" content="https://www.projectfreedom.fun/og-image.jpg"/>
 <meta property="og:image:width" content="1200"/>
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:site" content="@DGNProject"/>
 <meta name="twitter:title" content="Project Freedom — Strait of Hormuz"/>
-<meta name="twitter:description" content="Project Freedom ($FREEDOM): six multiplayer games on Solana. Play free now with no wallet and no signup: Texas Hold'em, Battleship, Ludo, Associations, Football Manager and Freedom Bets."/>
+<meta name="twitter:description" content="Project Freedom ($FREEDOM): seven games on Solana. Play free now with no wallet and no signup: Rug Runner, Texas Hold'em, Battleship, Ludo, Associations, Football Manager and Freedom Bets."/>
 <meta name="twitter:image" content="https://www.projectfreedom.fun/og-image.jpg"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Project Freedom","url":"https://www.projectfreedom.fun/","sameAs":["https://x.com/DGNProject","https://t.me/DGNprojectfreedom"]}</script>
 <link rel="preload" as="image" href="/assets/pf/strait-hero.webp" imagesrcset="/assets/pf/strait-hero-mobile.webp 1200w, /assets/pf/strait-hero.webp 2400w" imagesizes="(max-width:900px) 1200px, 2400px" fetchpriority="high"/>
@@ -511,16 +511,61 @@ body{background:#050409}
 .pfs-links a{font:700 12px 'Chakra Petch',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:11px 16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);transition:.2s}
 .pfs-links a:hover{border-color:var(--pu2);background:rgba(155,48,255,.12)}
 
-/* footer */
-#pfs-foot{position:relative;z-index:2;margin-top:90px;padding:46px 20px 30px;text-align:center;border-top:2px solid transparent;background:
-  linear-gradient(#050409,#050409) padding-box,linear-gradient(90deg,#9b30ff,#7CFF2E) border-box}
-.pfs-fpow{font:700 12px 'Chakra Petch',sans-serif;letter-spacing:.4em;color:rgba(230,230,240,.55)}
-.pfs-flogo{display:inline-block;margin:6px 0;font:400 clamp(40px,7vw,86px)/1 'Anton',sans-serif;letter-spacing:.03em;text-decoration:none}
-.pfs-fslog{font:600 13px 'Chakra Petch',sans-serif;letter-spacing:.24em;color:rgba(230,230,240,.7)}
-.pfs-flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin:22px 0 16px}
-.pfs-flinks a{font:600 13px 'Chakra Petch',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(230,230,240,.7);text-decoration:none}
-.pfs-flinks a:hover{color:#7CFF2E}
-.pfs-copy{font:500 11px 'Chakra Petch',sans-serif;letter-spacing:.2em;color:rgba(230,230,240,.35)}
+/* footer: Rug Runner look (lime / neon green / purple, chunky 3D type, lightning, BOSS shiba) */
+#pfs-foot{position:relative;z-index:2;margin-top:0;padding:56px 20px 0;overflow:hidden;text-align:center;border-top:3px solid transparent;background:
+  radial-gradient(60% 80% at 50% 0%,rgba(124,255,46,.16),transparent 70%) padding-box,
+  radial-gradient(50% 70% at 85% 100%,rgba(155,48,255,.35),transparent 70%) padding-box,
+  linear-gradient(180deg,#14052a,#07020f 70%) padding-box,linear-gradient(90deg,#9B30FF,#C8FF3D,#7CFF2E,#9B30FF) border-box}
+#pfs-foot .rf-wrap{position:relative;z-index:2;max-width:1180px;margin:0 auto;display:flex;align-items:flex-end;justify-content:center;gap:24px}
+#pfs-foot .rf-main{flex:1;max-width:760px;padding-bottom:30px}
+.pfs-fpow{font:700 13px 'Chakra Petch',sans-serif;letter-spacing:.45em;color:#c9a7ff}
+.rf-logo{display:inline-flex;align-items:baseline;margin:10px 0 6px;font:400 clamp(46px,8.4vw,108px)/1 'Anton',sans-serif;letter-spacing:.01em;text-decoration:none;transform:skewX(-8deg);
+  -webkit-text-stroke:3px #000;paint-order:stroke fill;filter:drop-shadow(0 0 22px rgba(124,255,46,.35))}
+.rf-logo span{text-shadow:0 2px 0 #000,0 4px 0 #2a0b4d,0 6px 0 #3d1170,0 8px 0 #9B30FF,0 14px 18px rgba(0,0,0,.6)}
+.rf-w{color:#fff}.rf-l{color:#C8FF3D}.rf-d{color:#7CFF2E;font-size:.62em;margin-left:.04em}
+.rf-logo:hover{filter:drop-shadow(0 0 30px rgba(200,255,61,.6))}
+.rf-claims{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0 18px}
+.rf-claims span{font:700 13px 'Chakra Petch',sans-serif;letter-spacing:.16em;color:#0b0005;background:#C8FF3D;padding:8px 14px;border-radius:999px;border:2px solid #000;box-shadow:0 4px 0 #9B30FF}
+.rf-cta{display:inline-block;margin:4px 0 22px;padding:15px 26px;min-height:44px;border-radius:14px;font:800 15px 'Chakra Petch',sans-serif;letter-spacing:.12em;color:#fff;text-decoration:none;
+  background:linear-gradient(180deg,#a64bff,#6a12c9);border:2px solid #000;box-shadow:0 5px 0 #2a0b4d,0 0 26px rgba(155,48,255,.6);transition:transform .15s,box-shadow .15s}
+.rf-cta:hover{transform:translateY(-2px);box-shadow:0 7px 0 #2a0b4d,0 0 36px rgba(200,255,61,.55)}
+.rf-cta:focus-visible,.rf-logo:focus-visible{outline:3px solid #C8FF3D;outline-offset:4px}
+.pfs-fslog{font:700 13px 'Chakra Petch',sans-serif;letter-spacing:.24em;color:#ffd23f}
+.pfs-flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin:20px 0 14px}
+.pfs-flinks a{font:600 13px 'Chakra Petch',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(235,230,250,.8);text-decoration:none;padding:6px 0}
+.pfs-flinks a:hover{color:#C8FF3D}
+.pfs-copy{font:500 11px 'Chakra Petch',sans-serif;letter-spacing:.2em;color:rgba(230,230,240,.55)}
+.rf-shiba{width:clamp(200px,24vw,330px);height:auto;display:block;filter:drop-shadow(0 0 28px rgba(124,255,46,.35)) drop-shadow(0 12px 18px rgba(0,0,0,.6));animation:rf-bob 3.4s ease-in-out infinite}
+@keyframes rf-bob{50%{transform:translateY(-8px)}}
+.rf-bolt{position:absolute;z-index:1;top:-20px;left:4%;width:90px;height:300px;fill:#C8FF3D;opacity:.16;filter:drop-shadow(0 0 14px #7CFF2E);animation:rf-flash 5s steps(1) infinite}
+.rf-bolt2{left:auto;right:30%;top:40px;width:60px;height:200px;animation-delay:2.3s;transform:scaleX(-1)}
+@keyframes rf-flash{0%,100%{opacity:.14}46%{opacity:.14}47%{opacity:.75}49%{opacity:.2}50%{opacity:.6}52%{opacity:.14}}
+.rf-candles{position:absolute;inset:0;z-index:0;pointer-events:none}
+.rf-candles i{position:absolute;bottom:-20px;width:14px;background:#7CFF2E;opacity:.12;border-radius:2px;box-shadow:0 0 14px #7CFF2E;animation:rf-rise 9s linear infinite}
+.rf-candles i::before{content:"";position:absolute;left:6px;top:-18px;width:2px;height:120%;background:#7CFF2E}
+.rf-candles i:nth-child(1){left:6%;height:70px}.rf-candles i:nth-child(2){left:16%;height:110px;animation-delay:-3s}.rf-candles i:nth-child(3){left:29%;height:60px;animation-delay:-6s}
+.rf-candles i:nth-child(4){left:58%;height:90px;animation-delay:-1.5s}.rf-candles i:nth-child(5){left:71%;height:130px;animation-delay:-4.5s}.rf-candles i:nth-child(6){left:88%;height:80px;animation-delay:-7s}.rf-candles i:nth-child(7){left:46%;height:50px;animation-delay:-2s}
+@keyframes rf-rise{from{transform:translateY(0)}to{transform:translateY(-520px)}}
+@media(max-width:760px){.rf-logo{-webkit-text-stroke:2px #000}.rf-logo span{text-shadow:0 2px 0 #000,0 4px 0 #9B30FF,0 8px 12px rgba(0,0,0,.6)}#pfs-foot .rf-wrap{flex-direction:column;align-items:center}#pfs-foot .rf-main{padding-bottom:6px}.rf-shiba{width:210px}.rf-bolt2{display:none}}
+@media(prefers-reduced-motion:reduce){.rf-shiba,.rf-bolt,.rf-candles i{animation:none}}
+/* Rug Runner top runners */
+.rr-top{position:relative;z-index:2;margin-top:90px;padding:46px 20px;background:linear-gradient(180deg,transparent,rgba(20,5,42,.9))}
+.rr-top-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:start}
+.rr-top-head{display:flex;flex-direction:column;gap:14px}
+.rr-top-head img{width:100%;max-width:520px;height:auto;border-radius:16px;border:2px solid #9B30FF;box-shadow:0 0 30px rgba(124,255,46,.25)}
+.rr-kick{font:700 12px 'Chakra Petch',sans-serif;letter-spacing:.3em;color:#ffd23f}
+.rr-top h2{margin:6px 0 8px;font:400 clamp(30px,4.4vw,50px)/1.05 'Anton',sans-serif;color:#fff;-webkit-text-stroke:1.5px #000;paint-order:stroke fill;text-shadow:0 3px 0 #9B30FF}
+.rr-top h2 span{color:#C8FF3D}
+.rr-top p{font:500 17px/1.45 'Rajdhani',sans-serif;color:rgba(235,230,250,.85);margin:0 0 14px}
+.rr-top p b{color:#C8FF3D}
+.rr-play{display:inline-block;padding:14px 24px;min-height:44px;border-radius:14px;background:#C8FF3D;color:#0b0005;font:800 15px 'Chakra Petch',sans-serif;letter-spacing:.12em;text-decoration:none;border:2px solid #000;box-shadow:0 5px 0 #4a7a00,0 0 24px rgba(200,255,61,.45)}
+.rr-play:hover{transform:translateY(-2px)}.rr-play:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.rr-list{list-style:none;margin:0;padding:14px;background:rgba(7,2,15,.85);border:2px solid #9B30FF;border-radius:18px;box-shadow:0 0 30px rgba(155,48,255,.3)}
+.rr-list li{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;font:700 17px 'Chakra Petch',sans-serif;color:#fff}
+.rr-list li:nth-child(odd){background:rgba(255,255,255,.05)}
+.rr-list .rk{width:34px;text-align:center}.rr-list .nm{flex:1;font-family:ui-monospace,Consolas,monospace}.rr-list .sc{color:#ffd23f}
+.rr-list .rr-empty{justify-content:center;color:#c9a7ff;font-weight:600}
+@media(max-width:860px){.rr-top-in{grid-template-columns:1fr}}
 
 @media(max-width:980px){.pfs-games{grid-template-columns:repeat(2,1fr)}.pfs-feats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){
@@ -634,7 +679,7 @@ body{background:#050409}
   background:radial-gradient(ellipse 5.5% 3.4% at var(--l1) var(--ly),var(--tl,#9b30ff) 0 45%,#fff 100%),radial-gradient(ellipse 5.5% 3.4% at var(--l2) var(--ly),var(--tr,#7CFF2E) 0 45%,#fff 100%);
   background-blend-mode:multiply;-webkit-mask:var(--m) center / 100% 100% no-repeat;mask:var(--m) center / 100% 100% no-repeat}
 
-/* ===== phones: top bar fits, all six games visible, game art not zoomed ===== */
+/* ===== phones: top bar fits, all seven games visible, game art not zoomed ===== */
 @media (max-width:560px){
   .pfh-nav{left:10px;right:10px;top:12px;gap:8px;padding:6px 6px 6px 8px}
   .pfh-brand{font-size:11px;letter-spacing:.16em;gap:8px;min-width:0;white-space:nowrap}
@@ -673,6 +718,7 @@ body{background:#050409}
     <div class="games-dd" id="gamesDd">
       <button class="games-dd-btn" onclick="toggleDD()" aria-haspopup="true">🎮 <span class="dd-long">Online </span>Games &nbsp;▾</button>
       <div class="games-dd-menu" id="gamesDdMenu">
+        <a href="https://rugrunner.projectfreedom.fun/">🏃 Rug Runner <b style="color:#C8FF3D">NEW</b></a>
         <a href="https://battleship.projectfreedom.fun/">🚢 Battleship War</a>
         <a href="https://fantasy.projectfreedom.fun/">⚽ Football Fantasy</a>
         <a href="https://bets.projectfreedom.fun/">🎲 Freedom Bets</a>
@@ -690,11 +736,11 @@ body{background:#050409}
   </div>
 
   <div class="pfh-copy">
-    <div class="pfh-status"><i></i>Free play open · 6 games live</div>
+    <div class="pfh-status"><i></i>Free play open · 7 games live · NEW: Rug Runner</div>
     <div class="pfh-pre">PROJECT</div>
     <h1 class="pfh-ttl"><span class="pfh-sr">Project </span>FREEDOM</h1>
     <div class="pfh-strait">STRAIT OF HORMUZ</div>
-    <p class="pfh-tag">SIX GAMES ON SOLANA. <em>PLAY FREE NOW.</em></p>
+    <p class="pfh-tag">SEVEN GAMES ON SOLANA. <em>PLAY FREE NOW.</em></p>
     <p class="pfh-sub">No wallet, no signup. Token matches are paused while we upgrade the escrow.</p>
     <div class="pfh-cta"><a class="pfh-btn" href="#gamesgrid">▶ Play free now</a><a class="pfh-btn pfh-pu" href="https://dexscreener.com/solana/DGNPSiTrX5xnKcpVKBaXUsWBZbFuA2cJcb7fUJmoAJrd" target="_blank" rel="noopener">Buy $FREEDOM</a></div>
     <div class="pfh-proof"><a href="https://solscan.io/token/DGNPSiTrX5xnKcpVKBaXUsWBZbFuA2cJcb7fUJmoAJrd" target="_blank" rel="noopener">✓ Mint authority revoked</a><a href="https://solscan.io/token/DGNPSiTrX5xnKcpVKBaXUsWBZbFuA2cJcb7fUJmoAJrd" target="_blank" rel="noopener">✓ Freeze authority revoked</a><a href="#security">How to verify ▸</a></div>
@@ -838,13 +884,15 @@ body{background:#050409}
       <div class="ms-tag ms-anim" id="msTag">Hide your fleet. Hunt theirs.</div>
       <p class="ms-desc ms-anim" id="msDesc"></p>
       <div class="ms-badges ms-anim" id="msBadges"></div>
-      <a class="ms-cta ms-anim" id="msCta" href="https://battleship.projectfreedom.fun/">▶ Play free</a>
+      <a class="ms-cta ms-anim" id="msCta" href="https://rugrunner.projectfreedom.fun/">▶ Play free</a>
     </div>
   </div>
 </div>
 
 <script>(function(){
 var G=[
+ {c:'OP-07',n:'RUG RUNNER',m:'Arcade runner · NEW',ac:'gn',img:'/assets/pf/games/rug-runner.webp',url:'https://rugrunner.projectfreedom.fun/',
+  tag:'Stomp the pills. Go BOSS.',d:'Run the burning city, stomp 10 Rug Pills, catch the lightning and turn BOSS. Reach the finish at 1000 m and climb the top runners table.',b:[['free','Free to play'],['','Top runners table'],['','Telegram /games']]},
  {c:'OP-01',n:'BATTLESHIP WAR',m:'Naval strategy',ac:'pu',img:'/assets/pf/games/battleship.webp',url:'https://battleship.projectfreedom.fun/',
   tag:'Hide your fleet. Hunt theirs.',d:'Place five ships on a 10×10 grid and hunt the enemy fleet. Take on the AI admiral for free, or challenge a friend online.',b:[['free','Free vs AI'],['','1v1 online'],['soon','Token mode: upgrading']]},
  {c:'OP-02',n:"TEXAS HOLD'EM",m:'Poker tournament',ac:'gn',img:'/assets/pf/games/texas-holdem.webp',url:'https://poker.projectfreedom.fun/',
@@ -1029,12 +1077,48 @@ go(0,false);
 </section>
 </main>
 
+<section id="toprunners" class="rr-top" aria-labelledby="rr-top-h">
+  <div class="rr-top-in">
+    <div class="rr-top-head">
+      <img src="/assets/pf/games/rug-runner.webp" alt="" width="320" height="180" loading="lazy"/>
+      <div>
+        <div class="rr-kick">NEW GAME · LIVE TABLE</div>
+        <h2 id="rr-top-h">🏆 RUG RUNNER <span>TOP RUNNERS</span></h2>
+        <p>Stomp the Rug Pills, go BOSS, reach the finish. Save your score with your wallet: a free signature, no tokens moved. In Telegram: <b>/games</b> and <b>/top</b>.</p>
+        <a class="rr-play" href="https://rugrunner.projectfreedom.fun/">▶ PLAY RUG RUNNER</a>
+      </div>
+    </div>
+    <ol class="rr-list" id="rrList"><li class="rr-empty">Loading the table…</li></ol>
+  </div>
+</section>
+<script>(function(){
+  var el=document.getElementById('rrList'); if(!el) return;
+  var esc=function(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  fetch('https://project-freedom-a004e-default-rtdb.firebaseio.com/leaderboards/rugrunner.json?orderBy=%22score%22&limitToLast=10',{cache:'no-store'})
+   .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(o){
+    var rows=Object.keys(o||{}).map(function(k){var v=o[k]||{};return{n:String(v.name||(k.slice(0,4)+'…'+k.slice(-4))).slice(0,20),s:+v.score||0}}).filter(function(r){return r.s>0}).sort(function(a,b){return b.s-a.s});
+    if(!rows.length){el.innerHTML='<li class="rr-empty">No scores yet. Be the first runner on the table!</li>';return}
+    var m=['🥇','🥈','🥉'];
+    el.innerHTML=rows.map(function(r,i){return '<li><span class="rk">'+(m[i]||i+1)+'</span><span class="nm">'+esc(r.n)+'</span><span class="sc">'+r.s.toLocaleString('en-US')+'</span></li>'}).join('');
+  }).catch(function(){el.innerHTML='<li class="rr-empty">The table is not reachable right now.</li>'});
+})();</script>
+
 <footer id="pfs-foot">
-  <div class="pfs-fpow">POWERED BY</div>
-  <a class="pfs-flogo" href="https://app.degensafe.fun" target="_blank" rel="noopener"><b class="p">DEGEN</b><b class="g">SAFE.FUN</b></a>
-  <div class="pfs-fslog">BUILT BY THE TRENCHES, FOR THE TRENCHES.</div>
-  <div class="pfs-flinks"><a href="https://t.me/DGNprojectfreedom">Telegram</a><a href="https://x.com/DGNProject">Twitter / X</a><a href="https://dexscreener.com/solana/DGNPSiTrX5xnKcpVKBaXUsWBZbFuA2cJcb7fUJmoAJrd">DEXscreener</a><a href="#games">Games</a><a href="https://app.degensafe.fun">DegenSafe</a></div>
-  <div class="pfs-copy">© 2026 PROJECT FREEDOM · ALL RIGHTS RESERVED</div>
+  <svg class="rf-bolt" viewBox="0 0 120 400" aria-hidden="true"><path d="M70 0 L20 190 L62 190 L30 400 L105 150 L60 150 L95 0 Z"/></svg>
+  <svg class="rf-bolt rf-bolt2" viewBox="0 0 120 400" aria-hidden="true"><path d="M70 0 L20 190 L62 190 L30 400 L105 150 L60 150 L95 0 Z"/></svg>
+  <div class="rf-candles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="rf-wrap">
+    <div class="rf-main">
+      <div class="pfs-fpow">POWERED BY</div>
+      <a class="rf-logo" href="https://app.degensafe.fun" target="_blank" rel="noopener" aria-label="DegenSafe.fun"><span class="rf-w">DEGEN</span><span class="rf-l">SAFE</span><span class="rf-d">.FUN</span></a>
+      <div class="rf-claims"><span>🛡️ ANTI-RUG</span><span>🎯 ANTI-SNIPER</span><span>⚖️ FAIR ENTRY</span></div>
+      <a class="rf-cta" href="https://app.degensafe.fun" target="_blank" rel="noopener">⚡ LAUNCH &amp; TRADE SAFE ON DEGENSAFE.FUN</a>
+      <div class="pfs-fslog">BUILT BY THE TRENCHES, FOR THE TRENCHES.</div>
+      <div class="pfs-flinks"><a href="https://t.me/DGNprojectfreedom">Telegram</a><a href="https://x.com/DGNProject">Twitter / X</a><a href="https://dexscreener.com/solana/DGNPSiTrX5xnKcpVKBaXUsWBZbFuA2cJcb7fUJmoAJrd">DEXscreener</a><a href="#games">Games</a><a href="https://rugrunner.projectfreedom.fun/">Rug Runner</a><a href="https://app.degensafe.fun">DegenSafe</a></div>
+      <div class="pfs-copy">© 2026 PROJECT FREEDOM · ALL RIGHTS RESERVED</div>
+    </div>
+    <img class="rf-shiba" src="/assets/pf/shiba-boss.webp" alt="Project Freedom shiba in the BOSS tracksuit" width="400" height="600" loading="lazy"/>
+  </div>
 </footer>
 
 
