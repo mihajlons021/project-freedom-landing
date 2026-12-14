@@ -7,7 +7,7 @@
   var pos = (me && me.dataset.pos) || 'br', ox = +((me && me.dataset.x) || 0), oy = +((me && me.dataset.y) || 0);
   var HUB = 'https://www.projectfreedom.fun/';
   var GAMES = [
-    ['rugrunner', 'Rug Runner', 'Arcade runner · NEW', 'https://freedom-rug-runner.vercel.app/'],   // own address until its subdomain has DNS
+    ['rugrunner', 'Rug Runner', 'Arcade runner · NEW'],
     ['battleship', 'Battleship War', 'Naval strategy'],
     ['poker', "Texas Hold'em", 'Poker tournament'],
     ['ludo', 'Freedom Ludo', 'Board classic'],
@@ -15,7 +15,7 @@
     ['associations', 'Associations', 'Word duel'],
     ['bets', 'Freedom Bets', 'Peer-to-peer'],
   ];
-  var here = location.hostname === 'freedom-rug-runner.vercel.app' ? 'rugrunner' : location.hostname.split('.')[0];
+  var here = location.hostname.split('.')[0];
   var v = pos[0] === 't' ? 'top' : 'bottom', h = pos[1] === 'l' ? 'left' : 'right';
   var host = document.createElement('div'); host.setAttribute('data-pf-hub', '');
   host.style.cssText = 'position:fixed;z-index:2147483000;' + v + ':calc(' + (16 + oy) + 'px + env(safe-area-inset-' + v + ',0px));' + h + ':calc(' + (16 + ox) + 'px + env(safe-area-inset-' + h + ',0px))';
