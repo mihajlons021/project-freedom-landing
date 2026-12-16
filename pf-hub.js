@@ -7,7 +7,8 @@
   var pos = (me && me.dataset.pos) || 'br', ox = +((me && me.dataset.x) || 0), oy = +((me && me.dataset.y) || 0);
   var HUB = 'https://www.projectfreedom.fun/';
   var GAMES = [
-    ['rugrunner', 'Rug Runner', 'Arcade runner · NEW'],
+    ['airbattle', 'Air Battle', 'Arcade shooter · NEW'],
+    ['rugrunner', 'Rug Runner', 'Arcade runner'],
     ['battleship', 'Battleship War', 'Naval strategy'],
     ['poker', "Texas Hold'em", 'Poker tournament'],
     ['ludo', 'Freedom Ludo', 'Board classic'],
