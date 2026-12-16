@@ -546,16 +546,38 @@ body{background:#050409}
 .rf-candles i:nth-child(1){left:6%;height:70px}.rf-candles i:nth-child(2){left:16%;height:110px;animation-delay:-3s}.rf-candles i:nth-child(3){left:29%;height:60px;animation-delay:-6s}
 .rf-candles i:nth-child(4){left:58%;height:90px;animation-delay:-1.5s}.rf-candles i:nth-child(5){left:71%;height:130px;animation-delay:-4.5s}.rf-candles i:nth-child(6){left:88%;height:80px;animation-delay:-7s}.rf-candles i:nth-child(7){left:46%;height:50px;animation-delay:-2s}
 @keyframes rf-rise{from{transform:translateY(0)}to{transform:translateY(-520px)}}
-@media(max-width:760px){.rf-logo{-webkit-text-stroke:2px #000}.rf-logo span{text-shadow:0 2px 0 #000,0 4px 0 #9B30FF,0 8px 12px rgba(0,0,0,.6)}#pfs-foot .rf-wrap{flex-direction:column;align-items:center}#pfs-foot .rf-main{padding-bottom:6px}.rf-shiba{width:210px}.rf-bolt2{display:none}}
+/* DegenSafe's new look: grey halftone cards, lime and purple (their own palette) */
+.ds{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:2px 0 12px;text-align:left}
+.ds-c{display:flex;flex-direction:column;gap:6px;padding:14px 14px 16px;border-radius:18px;color:#0b0b0c;text-decoration:none;background:radial-gradient(rgba(11,11,12,.2) 1px,transparent 1.4px) 100% 0/7px 7px,#cdcdd0;border:2px solid #0b0b0c;box-shadow:0 4px 0 #954fdd;transition:transform .15s,box-shadow .15s}
+.ds-c:nth-child(2){box-shadow:0 4px 0 #a1e562}
+.ds-c:hover{transform:translateY(-3px);box-shadow:0 7px 0 #a1e562}
+.ds-c:focus-visible{outline:3px solid #C8FF3D;outline-offset:4px}
+.ds-c svg{width:48px;height:42px;fill:none;stroke-width:4;stroke-linejoin:round}
+.ds-c .u{stroke:#954fdd}.ds-c .l{stroke:#a1e562}.ds-c .k{stroke:#0b0b0c;stroke-width:3;stroke-linecap:round}
+.ds-c b{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:400 22px/1.1 'Anton',sans-serif;letter-spacing:.02em}
+.ds-c em{font:700 11px/1 'Chakra Petch',sans-serif;letter-spacing:.06em;padding:5px 7px;border-radius:6px;background:#0b0b0c;color:#a1e562}
+.ds-c span{font:600 15px/1.35 'Rajdhani',sans-serif;background:#cdcdd0}
+.ds-note{margin:0 0 22px;font:500 13px/1.4 'Rajdhani',sans-serif;color:#b9aecb}
+@media(prefers-reduced-motion:reduce){.ds-c{transition:none}.ds-c:hover{transform:none}}
+@media(max-width:760px){.ds{grid-template-columns:1fr}.rf-logo{-webkit-text-stroke:2px #000}.rf-logo span{text-shadow:0 2px 0 #000,0 4px 0 #9B30FF,0 8px 12px rgba(0,0,0,.6)}#pfs-foot .rf-wrap{flex-direction:column;align-items:center}#pfs-foot .rf-main{padding-bottom:6px}.rf-shiba{width:210px}.rf-bolt2{display:none}}
 @media(prefers-reduced-motion:reduce){.rf-shiba,.rf-bolt,.rf-candles i{animation:none}}
 /* Rug Runner top runners */
 .rr-top{position:relative;z-index:2;margin-top:90px;padding:46px 20px;background:linear-gradient(180deg,transparent,rgba(20,5,42,.9))}
-.rr-top-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:start}
-.rr-top-head{display:flex;flex-direction:column;gap:14px}
-.rr-top-head img{width:100%;max-width:520px;height:auto;border-radius:16px;border:2px solid #9B30FF;box-shadow:0 0 30px rgba(124,255,46,.25)}
+.rr-top-in{max-width:1080px;margin:0 auto}
+.rr-duo{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.rr-card{display:flex;flex-direction:column;align-items:flex-start}
+.rr-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;border:2px solid #9B30FF;box-shadow:0 0 30px rgba(124,255,46,.25);margin-bottom:16px}
+.rr-air img{border-color:#C8FF3D;box-shadow:0 0 34px rgba(155,48,255,.5)}
+.rr-card .rr-play{margin-top:auto}
+.rr-top p.rr-honor{margin:0 0 10px;padding:8px 14px;border-radius:8px;background:#a1e562;color:#0b0b0c;font-weight:700}
+.rr-honor a{color:#0b0b0c;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.rr-honor a:focus-visible{outline:3px solid #0b0b0c;outline-offset:2px}
+.rr-table{margin-top:40px}
 .rr-kick{font:700 12px 'Chakra Petch',sans-serif;letter-spacing:.3em;color:#ffd23f}
-.rr-top h2{margin:6px 0 8px;font:400 clamp(30px,4.4vw,50px)/1.05 'Anton',sans-serif;color:#fff;-webkit-text-stroke:1.5px #000;paint-order:stroke fill;text-shadow:0 3px 0 #9B30FF}
-.rr-top h2 span{color:#C8FF3D}
+.rr-top h2,.rr-top h3{margin:6px 0 8px;font:400 clamp(30px,4.4vw,46px)/1.05 'Anton',sans-serif;color:#fff;-webkit-text-stroke:1.5px #000;paint-order:stroke fill;text-shadow:0 3px 0 #9B30FF}
+.rr-top h2.rr-title{margin:0 0 26px;font-size:clamp(36px,5.4vw,60px);text-align:center}
+.rr-top .rr-table h3{font-size:clamp(24px,3vw,32px);margin-bottom:14px}
+.rr-top h2 span,.rr-top h3 span{color:#C8FF3D}
 .rr-top p{font:500 17px/1.45 'Rajdhani',sans-serif;color:rgba(235,230,250,.85);margin:0 0 14px}
 .rr-top p b{color:#C8FF3D}
 .rr-play{display:inline-block;padding:14px 24px;min-height:44px;border-radius:14px;background:#C8FF3D;color:#0b0005;font:800 15px 'Chakra Petch',sans-serif;letter-spacing:.12em;text-decoration:none;border:2px solid #000;box-shadow:0 5px 0 #4a7a00,0 0 24px rgba(200,255,61,.45)}
@@ -565,7 +587,7 @@ body{background:#050409}
 .rr-list li:nth-child(odd){background:rgba(255,255,255,.05)}
 .rr-list .rk{width:34px;text-align:center}.rr-list .nm{flex:1;font-family:ui-monospace,Consolas,monospace}.rr-list .sc{color:#ffd23f}
 .rr-list .rr-empty{justify-content:center;color:#c9a7ff;font-weight:600}
-@media(max-width:860px){.rr-top-in{grid-template-columns:1fr}}
+@media(max-width:760px){.rr-duo{grid-template-columns:1fr;gap:44px}}
 
 @media(max-width:980px){.pfs-games{grid-template-columns:repeat(2,1fr)}.pfs-feats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){
@@ -1082,16 +1104,28 @@ go(0,false);
 
 <section id="toprunners" class="rr-top" aria-labelledby="rr-top-h">
   <div class="rr-top-in">
-    <div class="rr-top-head">
-      <img src="/assets/pf/games/rug-runner.webp" alt="" width="320" height="180" loading="lazy"/>
-      <div>
-        <div class="rr-kick">NEW GAME · LIVE TABLE</div>
-        <h2 id="rr-top-h">🏆 RUG RUNNER <span>TOP RUNNERS</span></h2>
+    <h2 id="rr-top-h" class="rr-title">THE NEWEST <span>GAMES</span></h2>
+    <div class="rr-duo">
+      <article class="rr-card">
+        <img src="/assets/pf/games/rug-runner.webp" alt="" width="640" height="360" loading="lazy"/>
+        <div class="rr-kick">LIVE TABLE</div>
+        <h3>RUG <span>RUNNER</span></h3>
         <p>Stomp the Rug Pills, go BOSS, reach the finish. Save your score with your wallet: a free signature, no tokens moved. In Telegram: <b>/games</b> and <b>/top</b>.</p>
         <a class="rr-play" href="https://rugrunner.projectfreedom.fun/">▶ PLAY RUG RUNNER</a>
-      </div>
+      </article>
+      <article class="rr-card rr-air">
+        <img src="/assets/pf/games/air-battle.webp" alt="" width="640" height="360" loading="lazy"/>
+        <div class="rr-kick">NEW GAME · OUT NOW</div>
+        <h3>AIR <span>BATTLE</span></h3>
+        <p class="rr-honor">In honor of the launch of the new <a href="https://app.degensafe.fun" target="_blank" rel="noopener">DegenSafe.fun</a></p>
+        <p>Five worlds, five bombers, one shiba pilot. Wipe out the demon squadrons and go BOSS in the F&#8209;22. No wallet, no signup.</p>
+        <a class="rr-play" href="https://airbattle.projectfreedom.fun/">▶ PLAY AIR BATTLE</a>
+      </article>
     </div>
-    <ol class="rr-list" id="rrList"><li class="rr-empty">Loading the table…</li></ol>
+    <div class="rr-table">
+      <h3>🏆 RUG RUNNER <span>TOP RUNNERS</span></h3>
+      <ol class="rr-list" id="rrList"><li class="rr-empty">Loading the table…</li></ol>
+    </div>
   </div>
 </section>
 <script>(function(){
@@ -1116,8 +1150,20 @@ go(0,false);
       <a class="rf-logo" href="https://app.degensafe.fun" target="_blank" rel="noopener" aria-label="DegenSafe.fun"><span class="rf-w">DEGEN</span><span class="rf-l">SAFE</span><span class="rf-d">.FUN</span></a>
       <div class="rf-claims"><span>🛡️ ANTI-RUG</span><span>🎯 ANTI-SNIPER</span><span>⚖️ FAIR ENTRY</span></div>
       <a class="rf-cta" href="https://app.degensafe.fun" target="_blank" rel="noopener">⚡ VISIT DEGENSAFE.FUN</a>
+      <div class="ds" role="group" aria-label="New on DegenSafe.fun">
+        <a class="ds-c" href="https://app.degensafe.fun/trendz" target="_blank" rel="noopener">
+          <svg viewBox="0 0 48 42" aria-hidden="true"><path class="u" d="M24 39 4 4h20"/><path class="l" d="M24 4h20L24 39"/><path class="k" d="M7 20h10l4-8 6 15 4-7h10"/></svg>
+          <b>TRENDZ</b><span>Spots ideas gaining momentum on X, TikTok, YouTube and Reddit.</span></a>
+        <a class="ds-c" href="https://app.degensafe.fun/create" target="_blank" rel="noopener">
+          <svg viewBox="0 0 48 42" aria-hidden="true"><path class="u" d="M24 39 4 4h20"/><path class="l" d="M24 4h20L24 39"/><path class="k" d="M15 22v-6M24 27V11M33 22v-6"/></svg>
+          <b>FAIRFLOW <em>COMING SOON</em></b><span>A launch model that releases supply as people buy, to reduce the edge of snipers and bundlers.</span></a>
+        <a class="ds-c" href="https://app.degensafe.fun/lc" target="_blank" rel="noopener">
+          <svg viewBox="0 0 48 42" aria-hidden="true"><path class="u" d="M24 39 4 4h20"/><path class="l" d="M24 4h20L24 39"/><circle class="k" cx="24" cy="17" r="8"/><path class="k" d="M24 13v8"/></svg>
+          <b>$LC</b><span>The native token of DegenSafe, on Solana.</span></a>
+      </div>
+      <p class="ds-note">TRENDZ, Fairflow and $LC belong to DegenSafe. The founder of Project Freedom holds $LC. Not financial advice.</p>
       <div class="pfs-fslog">BUILT BY THE TRENCHES, FOR THE TRENCHES.</div>
-      <div class="pfs-flinks"><a href="https://t.me/DGNprojectfreedom">Telegram</a><a href="https://x.com/DGNProject">Twitter / X</a><a href="https://dexscreener.com/solana/DGNPSiTrX5xnKcpVKBaXUsWBZbFuA2cJcb7fUJmoAJrd">DEXscreener</a><a href="#games">Games</a><a href="https://rugrunner.projectfreedom.fun/">Rug Runner</a><a href="https://app.degensafe.fun">DegenSafe</a></div>
+      <div class="pfs-flinks"><a href="https://t.me/DGNprojectfreedom">Telegram</a><a href="https://x.com/DGNProject">Twitter / X</a><a href="https://dexscreener.com/solana/DGNPSiTrX5xnKcpVKBaXUsWBZbFuA2cJcb7fUJmoAJrd">DEXscreener</a><a href="#games">Games</a><a href="https://airbattle.projectfreedom.fun/">Air Battle</a><a href="https://rugrunner.projectfreedom.fun/">Rug Runner</a><a href="https://app.degensafe.fun">DegenSafe</a></div>
       <div class="pfs-copy">© 2026 PROJECT FREEDOM · ALL RIGHTS RESERVED</div>
     </div>
     <img class="rf-shiba" src="/assets/pf/shiba-boss.webp" alt="Project Freedom shiba in the BOSS tracksuit" width="400" height="600" loading="lazy"/>
