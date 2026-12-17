@@ -65,6 +65,7 @@
       var cur = g[0] === here;
       return '<a href="' + (g[3] || 'https://' + g[0] + '.projectfreedom.fun/') + '"' + (cur ? ' class="cur" aria-current="page"' : '') + '><span class="n">0' + (i + 1) + '</span><span class="t"><b>' + g[1] + '</b><small>' + (cur ? 'You are here' : g[2]) + '</small></span><span class="go">' + (cur ? '●' : '▶') + '</span></a>';
     }).join('') +
+    '<a class="me" href="' + HUB + 'lounge"><span class="n" aria-hidden="true">🎬</span><span class="t"><b>Freedom Lounge</b><small>All our films in one cinema</small></span><span class="go">▸</span></a>' +
     '<a class="f" href="' + HUB + '">All games ▸</a></nav>';
   var btn = root.querySelector('.b'), panel = root.querySelector('.p');
   function set(on) { panel.classList.toggle('on', on); btn.setAttribute('aria-expanded', String(on)); if (on) { var a = [].filter.call(panel.querySelectorAll('a:not(.cur)'), function (x) { return x.offsetParent !== null; })[0]; a && a.focus({ preventScroll: true }); } }

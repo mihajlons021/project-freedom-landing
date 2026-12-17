@@ -750,6 +750,7 @@ body{background:#050409}
         <a href="https://ludo.projectfreedom.fun/">🎲 Freedom Ludo</a>
       </div>
     </div>
+    <a class="pfh-nbtn" href="/lounge">Lounge</a>
     <a class="pfh-nbtn" href="https://dexscreener.com/solana/DGNPSiTrX5xnKcpVKBaXUsWBZbFuA2cJcb7fUJmoAJrd" target="_blank" rel="noopener">DEXscreener</a>
     <a class="pfh-nbtn" href="https://t.me/DGNprojectfreedom" target="_blank" rel="noopener">Telegram</a>
     <a class="pfh-nbtn" href="https://x.com/DGNProject" target="_blank" rel="noopener" aria-label="Project Freedom on X">𝕏</a>
@@ -1045,6 +1046,24 @@ stage.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX
 go(0,false);
 })();</script>
 </section>
+
+<!-- ===== FREEDOM LOUNGE: entrance to /lounge ===== -->
+<style>
+#lounge{position:relative;display:block;overflow:hidden;width:100vw;margin-left:calc(50% - 50vw);height:clamp(640px,62vw,1000px);color:#fff;text-decoration:none;background:#05030a;isolation:isolate}
+#lounge img{position:absolute;left:0;top:0;width:100%;height:84%;object-fit:cover;object-position:50% 30%;z-index:-2;transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+#lounge:hover img{transform:scale(1.045)}
+#lounge:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#05030a 17%,rgba(5,3,10,.82) 32%,rgba(5,3,10,0) 52%),linear-gradient(180deg,#05030a,rgba(5,3,10,0) 18%)}
+#lounge>div{position:absolute;left:0;right:0;bottom:0;padding:0 20px 48px;text-align:center}
+#lounge h2{font:400 clamp(52px,7.4vw,118px)/.9 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}#lounge h2 em{font-style:normal;color:#7CFF2E}
+#lounge p{font:500 clamp(16px,1.4vw,20px)/1.45 "Chakra Petch",sans-serif;color:#ddd8ea;max-width:44ch;margin:16px auto 22px}
+#lounge b{display:inline-flex;align-items:center;min-height:56px;padding:0 32px;border-radius:14px;background:#7CFF2E;color:#07060d;font:700 18px/1 "Chakra Petch",sans-serif;box-shadow:0 0 44px rgba(124,255,46,.3);transition:box-shadow .3s}#lounge:hover b{box-shadow:0 0 80px rgba(124,255,46,.6)}
+#lounge:focus-visible{outline:3px solid #7CFF2E;outline-offset:-6px}
+@media(prefers-reduced-motion:reduce){#lounge img{transition:none}#lounge:hover img{transform:none}}
+</style>
+<a id="lounge" href="/lounge">
+  <img src="/assets/pf/lounge/teaser.webp" srcset="/assets/pf/lounge/teaser-m.webp 800w, /assets/pf/lounge/teaser.webp 1920w" sizes="(max-width:760px) 800px, 100vw" alt="A dark private cinema with leather seats, hanging screens and a wet floor, looking out over a fleet at sea" width="1920" height="1080" loading="lazy" decoding="async"/>
+  <div><h2>Freedom <em>Lounge</em></h2><p>All our films in one private cinema. The film you watch lights the whole room.</p><b>Take a seat</b></div>
+</a>
 
 <section class="pfs-sec" id="degensafe">
   <div class="pfs-head pfs-rv"><div class="pfs-kick">// LAUNCHED ON DEGENSAFE.FUN</div><h2>BUILT ON <em>ANTI-RUG RAILS</em></h2>

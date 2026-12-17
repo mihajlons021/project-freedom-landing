@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Freedom Lounge · Project Freedom</title>
+<meta name="description" content="Every Project Freedom film in one private cinema on the bridge of a carrier. Take a seat, pick a film, watch free. No signup."/>
+<link rel="canonical" href="https://www.projectfreedom.fun/lounge"/>
+<meta name="theme-color" content="#05030a"/>
+<link rel="icon" href="/favicon.ico" sizes="any"/><link rel="icon" type="image/png" href="/favicon.png"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<meta property="og:type" content="website"/><meta property="og:site_name" content="Project Freedom"/><meta property="og:title" content="Freedom Lounge"/>
+<meta property="og:description" content="Our films, one private cinema. The film you watch lights the room."/><meta property="og:url" content="https://www.projectfreedom.fun/lounge"/>
+<meta property="og:image" content="https://www.projectfreedom.fun/assets/pf/lounge/og.jpg"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/><meta name="twitter:site" content="@DGNProject"/><meta name="twitter:image" content="https://www.projectfreedom.fun/assets/pf/lounge/og.jpg"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet"/>
+<link rel="modulepreload" href="/assets/pf/lounge/three.module.min.js"/>
+<style>
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+:root{--gn:#7CFF2E;--pu:#9b30ff;--ink:#f4f2fa;--mute:#b9b3cc;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+html,body{height:100%;overflow:hidden;background:#05030a;color:var(--ink);font:500 16px/1.45 "Chakra Petch","Segoe UI",system-ui,sans-serif;overscroll-behavior:none}
+button,a.btn{font:700 15px/1 "Chakra Petch","Segoe UI",sans-serif;color:var(--ink);background:none;border:0;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--gn);outline-offset:3px}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;opacity:0;transition:opacity 1.6s}.ready #gl{opacity:1}
+#film{position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none}
+.layer{position:fixed;inset:0;pointer-events:none;transition:opacity .5s,visibility .5s}.layer>*{pointer-events:auto}
+[data-mode]:not([data-mode=door]) #door,[data-mode]:not([data-mode=lounge]) #lobby,[data-mode]:not([data-mode=watch]) #deck{opacity:0;visibility:hidden}
+/* door */
+#door{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:24px 20px calc(9vh + var(--sb));background:radial-gradient(90% 70% at 50% 38%,rgba(5,3,10,0) 20%,rgba(5,3,10,.9) 100%)}
+h1{font:400 clamp(66px,15.5vw,236px)/.84 Anton,Impact,sans-serif;text-transform:uppercase;text-shadow:0 8px 60px rgba(0,0,0,.8)}h1 span{display:block;color:var(--gn)}
+#door p{max-width:34ch;margin:20px 0 26px;font-size:clamp(16px,1.5vw,20px);color:#ddd8ea;text-shadow:0 2px 14px #000}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:0 34px;border-radius:14px;background:var(--gn)!important;color:#07060d!important;font-size:18px!important;box-shadow:0 0 44px rgba(124,255,46,.35);transition:transform .2s,box-shadow .2s}.go:hover{transform:translateY(-2px);box-shadow:0 0 70px rgba(124,255,46,.55)}
+#load{--p:0;width:170px;height:3px;margin-top:22px;border-radius:2px;background:linear-gradient(90deg,var(--gn) calc(var(--p)*100%),rgba(255,255,255,.18) 0);transition:opacity .5s}.ready #load{opacity:0}
+/* lobby */
+.top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:10px;padding:calc(16px + var(--st)) 20px 16px}
+.top .logo{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font-weight:700;margin-right:auto;min-height:48px}.top .logo img{width:42px;height:42px;border-radius:50%;box-shadow:0 0 0 2px var(--gn)}
+.chip{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;border-radius:12px;background:rgba(9,6,18,.66)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14)!important;transition:background .2s,border-color .2s}.chip:hover{background:rgba(40,26,70,.8)!important;border-color:rgba(255,255,255,.3)!important}
+.dot{width:14px;height:14px;border-radius:50%;background:linear-gradient(90deg,#9b30ff 50%,#7CFF2E 50%)}[data-light=red] .dot{background:linear-gradient(90deg,#ff1a2e 50%,#ff7a1a 50%)}[data-light=ice] .dot{background:linear-gradient(90deg,#2f8bff 50%,#9ff3ff 50%)}[data-light=off] .dot{background:#2b2735}[data-light=gold] .dot{background:linear-gradient(90deg,#ffa42b 50%,#ffe08a 50%)}
+.info{position:absolute;left:0;right:0;bottom:0;padding:90px 20px calc(30px + var(--sb));text-align:center;background:linear-gradient(0deg,rgba(5,3,10,.86) 18%,rgba(5,3,10,.5) 58%,transparent);pointer-events:none}.info>*{pointer-events:auto}
+@media(min-width:761px) and (min-height:521px){.info{right:auto;width:min(640px,56vw);text-align:left;padding:150px 60px 40px 36px;background:radial-gradient(120% 105% at 0 100%,rgba(5,3,10,.94) 22%,rgba(5,3,10,.6) 52%,transparent 74%)}.info .row{justify-content:flex-start}}
+#title{font:400 clamp(44px,5.6vw,88px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;animation:in .5s cubic-bezier(.2,.9,.3,1)}@keyframes in{from{opacity:0;transform:translateY(18px)}}
+#line{font-size:clamp(16px,1.35vw,19px);margin-top:8px;color:#e4dff0}#meta{font-size:14px;color:var(--mute);margin-top:4px}
+.row{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:18px}.row .chip{min-height:58px;font-size:16px}
+.ic{display:grid;place-items:center;width:58px;height:58px;border-radius:14px}.ic.chip{padding:0}.ic svg,.chip svg,.go svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.fill{fill:currentColor!important;stroke:none!important}
+/* watching */
+#deck .bar{position:absolute;left:50%;bottom:calc(22px + var(--sb));transform:translateX(-50%);width:min(760px,calc(100% - 28px));padding:10px 14px 12px;border-radius:18px;background:rgba(9,6,18,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12)}
+#deck .r{display:flex;align-items:center;gap:2px}#deck .r button{display:grid;place-items:center;width:46px;height:46px;border-radius:10px;flex:none}#deck .r button:hover{background:rgba(255,255,255,.1)}#deck svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+#w-title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 auto 0 8px}#w-time{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute);margin-right:6px;white-space:nowrap}
+#w-play{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:10px;background:var(--gn);color:#07060d;font-size:14px;white-space:nowrap}
+#vol{--p:100%;-webkit-appearance:none;appearance:none;width:96px;height:44px;flex:none;margin:0 6px 0 0;background:none;cursor:pointer;touch-action:none}#vol::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(90deg,#fff var(--p),rgba(255,255,255,.22) 0)}#vol::-moz-range-track{height:5px;border-radius:3px;background:linear-gradient(90deg,#fff var(--p),rgba(255,255,255,.22) 0)}#vol::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:#fff;margin-top:-6px}#vol::-moz-range-thumb{width:17px;height:17px;border:0;border-radius:50%;background:#fff}#vol:focus-visible{outline:2px solid var(--gn);outline-offset:2px;border-radius:8px}#vol[hidden]{display:none}
+#bar{--p:0%;-webkit-appearance:none;appearance:none;display:block;width:100%;height:24px;background:none;cursor:pointer}#bar::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--gn) var(--p),rgba(255,255,255,.22) 0)}#bar::-moz-range-track{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--gn) var(--p),rgba(255,255,255,.22) 0)}#bar::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:#fff;margin-top:-6px}#bar::-moz-range-thumb{width:17px;height:17px;border:0;border-radius:50%;background:#fff}
+#w-back{position:absolute;left:20px;top:calc(16px + var(--st))}.p-on{display:none}.paused .p-on{display:block}.paused .p-off{display:none}#w-mute .x{display:none}#w-mute[aria-pressed=true] .x{display:block}#w-mute[aria-pressed=true] .s{display:none}
+.still #deck>*{opacity:0;pointer-events:none}.still{cursor:none}.still #gl{cursor:none!important}#deck>*{transition:opacity .45s}
+#spin{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;border:4px solid rgba(255,255,255,.2);border-top-color:var(--gn);opacity:0!important;animation:sp 1s linear infinite;pointer-events:none!important}.wait #spin{opacity:1!important}@keyframes sp{to{transform:rotate(1turn)}}
+#next{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(360px,calc(100% - 40px));padding:24px;border-radius:20px;text-align:center;background:rgba(9,6,18,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.14)}#next b{display:block;font:400 40px/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:8px 0 18px}#next .go{min-height:50px;padding:0 24px;font-size:16px!important}#next .row{margin:0}
+/* programme */
+#prog{position:fixed;z-index:5;right:0;top:0;bottom:0;width:min(430px,100%);background:rgba(8,5,16,.93);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-left:1px solid rgba(255,255,255,.1);transform:translateX(102%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility .45s;overflow-y:auto;overscroll-behavior:contain;padding:calc(18px + var(--st)) 18px calc(28px + var(--sb))}#prog.on{transform:none;visibility:visible}
+#prog header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}#prog h2{font:400 40px/1 Anton,Impact,sans-serif;text-transform:uppercase}#count{color:var(--mute);font-size:14px;margin-bottom:12px}
+#list{list-style:none;padding:0}#list a{display:grid;grid-template-columns:78px 1fr;gap:14px;align-items:center;padding:9px;border-radius:14px;color:inherit;text-decoration:none}#list a:hover,#list .on a{background:rgba(255,255,255,.08)}#list img{width:78px;height:110px;object-fit:cover;border-radius:10px;display:block}#list b{display:block;font-size:18px;line-height:1.15}#list i{display:block;font-style:normal;font-size:14px;color:#cfc9de;margin:3px 0}#list small{font-size:13px;color:var(--mute)}#list .seen small::after{content:" · Seen";color:var(--gn)}
+#toast{position:fixed;z-index:9;left:50%;top:calc(82px + var(--st));transform:translate(-50%,-12px);max-width:calc(100% - 32px);padding:13px 20px;border-radius:12px;background:#f4f2fa;color:#0a0712;font-weight:600;opacity:0;pointer-events:none;transition:.3s;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
+body:not([data-mode=lounge]) [data-pf-hub],body:has(#prog.on) [data-pf-hub]{visibility:hidden}
+@media(max-width:760px){.top{padding-left:14px;padding-right:14px}.top .logo span{display:none}.info{padding-bottom:calc(22px + var(--sb))}#title{font-size:clamp(38px,12vw,64px)}#prev,#nxt{display:none}.row .go{flex:1;max-width:230px;padding:0 18px}#share{order:3}#deck .r button{width:44px}#vol:not([hidden])~#w-title{visibility:hidden;flex:1;width:0}#vol{width:84px}#deck .r:has(#w-play:not([hidden])) #w-title{display:none}#deck .r:has(#w-play:not([hidden])) #vol{width:auto;flex:1 1 50px;min-width:40px;max-width:84px;margin-right:auto}#w-play{padding:0 12px;flex:none}#w-play span{display:none}#deck .r:has(#w-play:not([hidden])) #w-full{display:none}#w-title{font-size:15px}#w-full{display:none}#w-time{display:none}.row{padding-right:64px}}
+@media(max-height:520px){.info{padding:40px 20px 12px}#title{font-size:34px}#line{display:none}.row{margin-top:8px}.row .chip,.row .go,.ic{min-height:46px;height:46px}h1{font-size:72px}#door{padding-bottom:16px}#door p{margin:8px 0 10px}}
+/* no WebGL */
+.plain #gl{display:none}.plain{background:#05030a url(/assets/pf/lounge/og.jpg) center/cover}.plain[data-mode=watch] #film{width:auto;height:calc(100% - 130px);aspect-ratio:9/16;left:50%;bottom:auto;top:10px;transform:translateX(-50%);opacity:1;border-radius:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.eq{display:flex;align-items:flex-end;gap:3px;height:16px}.eq i{width:3px;height:100%;border-radius:2px;background:#7CFF2E;transform:scaleY(.4);transform-origin:bottom;animation:eq 1.36s ease-in-out infinite alternate}.eq i:nth-child(2){animation-duration:.94s}.eq i:nth-child(3){animation-duration:1.16s}.eq i:nth-child(4){animation-duration:.78s}
+@keyframes eq{to{transform:scaleY(1)}}#tune[aria-pressed=false] .eq i{animation:none;transform:scaleY(.16);background:#a8a2b8}#tune{min-width:48px;justify-content:center}
+@media(prefers-reduced-motion:reduce){.eq i{animation:none;transform:scaleY(.7)}}
+</style>
+</head>
+<body data-mode="door" class="paused">
+<canvas id="gl" aria-hidden="true"></canvas>
+<video id="film" playsinline preload="metadata" tabindex="-1"></video>
+
+<main>
+<section id="door" class="layer">
+  <h1>Freedom<span>Lounge</span></h1>
+  <p>Nine short films. One private cinema on the bridge of our carrier. Every film lights the room in its own colours.</p>
+  <button id="enter" class="go" type="button">Take a seat</button>
+  <div id="load" aria-hidden="true"></div>
+</section>
+
+<section id="lobby" class="layer" aria-label="Choose a film">
+  <div class="top">
+    <a class="logo" href="/"><img src="/assets/pf/skull.webp" alt="" width="42" height="42"/><span>Project Freedom</span></a>
+    <button id="tune" class="chip" type="button" aria-pressed="true" aria-label="Room music" title="Room music"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+    <button id="lights" class="chip" type="button" aria-label="Change the lights"><i class="dot"></i><span id="l-name">Storm</span></button>
+    <button id="b-list" class="chip" type="button" aria-expanded="false" aria-controls="prog">All films</button>
+  </div>
+  <div class="info">
+    <h2 id="title" aria-live="polite"></h2><p id="line"></p><p id="meta"></p>
+    <div class="row">
+      <button id="prev" class="chip ic" type="button" aria-label="Previous film"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button id="watch" class="go" type="button"><svg viewBox="0 0 24 24"><path class="fill" d="M7 4.5v15l13-7.5z"/></svg>Watch</button>
+      <a id="play" class="btn chip" href="/" hidden>Play the game</a>
+      <button id="share" class="chip ic" type="button" aria-label="Share this film"><svg viewBox="0 0 24 24"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 13v6h14v-6"/></svg></button>
+      <button id="nxt" class="chip ic" type="button" aria-label="Next film"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section id="deck" class="layer" aria-label="Film player">
+  <button id="w-back" class="chip" type="button"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Lounge</button>
+  <div id="spin"></div>
+  <div class="bar">
+    <input id="bar" type="range" min="0" max="1000" value="0" step="1" aria-label="Position in the film"/>
+    <div class="r">
+      <button id="w-pause" type="button" aria-label="Play or pause"><svg viewBox="0 0 24 24"><path class="p-on fill" d="M7 4.5v15l13-7.5z"/><path class="p-off" d="M8.5 5v14M15.5 5v14" stroke-width="3.4"/></svg></button>
+      <button id="w-mute" type="button" aria-pressed="false" aria-label="Sound off"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5z"/><path class="s" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5m0-5l-5 5"/></svg></button>
+      <input id="vol" type="range" min="0" max="100" value="100" step="1" aria-label="Film volume"/>
+      <span id="w-title"></span><span id="w-time"></span>
+      <a id="w-play" class="btn" href="/" hidden aria-label="Play the game">Play<span>&nbsp;the game</span></a>
+      <button id="w-share" type="button" aria-label="Share this film"><svg viewBox="0 0 24 24"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 13v6h14v-6"/></svg></button>
+      <button id="w-next" type="button" aria-label="Next film"><svg viewBox="0 0 24 24"><path d="M5 5v14l10-7zM19 5v14"/></svg></button>
+      <button id="w-full" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+  </div>
+  <div id="next" hidden><span>Next film in <span id="next-n">5</span></span><b id="next-t"></b><div class="row"><button id="next-go" class="go" type="button">Watch now</button><button id="next-no" class="chip" type="button" style="min-height:50px">Stay here</button></div></div>
+</section>
+</main>
+
+<aside id="prog" aria-label="All films"><header><h2>All films</h2><button id="prog-x" class="chip ic" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><p id="count"></p><ul id="list"></ul></aside>
+<div id="toast" role="status"></div>
+<noscript><style>#enter,#load{display:none}</style><p style="position:fixed;bottom:10px;left:0;right:0;text-align:center">The lounge needs JavaScript. The films are also on our X profile, @DGNProject.</p></noscript>
+<script type="module" src="/lounge.js?v=1"></script>
+<script src="/pf-hub.js" defer data-pos="br"></script>
+</body>
+</html>
