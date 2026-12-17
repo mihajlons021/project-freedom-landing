@@ -1,5 +1,7 @@
 /* Project Freedom hub: a HOME button (straight back to projectfreedom.fun) plus the games launcher, shared by every game.
    Include with <script src="https://www.projectfreedom.fun/pf-hub.js" defer data-pos="br"></script>
+   On phones, tablets and low landscape screens it is ONE 50px button (HOME is the first row of its menu), so games only
+   have to keep one corner of about 70px free. Wider screens also show the HOME button next to it.
    data-pos: br (default) | bl | tr | tl.  data-x / data-y: extra offset in px. Renders in a shadow root, so game CSS can't touch it. */
 (function () {
   if (window.__pfHub) return; window.__pfHub = 1;
@@ -16,6 +18,7 @@
     ['associations', 'Associations', 'Word duel'],
     ['bets', 'Freedom Bets', 'Peer-to-peer'],
   ];
+  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg>';
   var here = location.hostname.split('.')[0];
   var v = pos[0] === 't' ? 'top' : 'bottom', h = pos[1] === 'l' ? 'left' : 'right';
   var host = document.createElement('div'); host.setAttribute('data-pf-hub', '');
@@ -44,22 +47,27 @@
     '.r{display:flex;align-items:center;gap:8px;flex-direction:' + (h === 'right' ? 'row' : 'row-reverse') + ';}' +
     '.home{height:50px;display:inline-flex;align-items:center;gap:8px;padding:0 16px 0 13px;border-radius:14px;border:1px solid rgba(124,255,46,.55);background:rgba(7,6,13,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#7CFF2E;font:700 13px "Chakra Petch","Segoe UI",system-ui,sans-serif;letter-spacing:.14em;text-decoration:none;box-shadow:0 6px 22px rgba(0,0,0,.5);transition:transform .2s,box-shadow .3s;grid-template-columns:none;min-height:0}' +
     '.home:hover{transform:translateY(-2px);background:rgba(7,6,13,.86);box-shadow:0 0 18px rgba(124,255,46,.45),0 6px 22px rgba(0,0,0,.5)}.home:focus-visible{outline:2px solid #7CFF2E;outline-offset:3px;background:rgba(7,6,13,.86)}' +
-    '.home svg{width:18px;height:18px;flex:none}' +
-    '.home svg{width:20px;height:20px}@media (max-width:480px){.home{width:50px;padding:0;justify-content:center}.home .ht{display:none}}' +
+    '.home svg{width:20px;height:20px;flex:none}.b .cap{display:none}.mh{display:none}' +
+    '.p{max-height:calc(100vh - 92px);max-height:calc(100dvh - 92px);overflow-y:auto;overscroll-behavior:contain}' +
+    '@media (max-width:900px),(max-height:500px){.r .home{display:none}.b{align-content:center;gap:1px}.b img{width:29px;height:29px;border-radius:8px}' +
+    '.b .cap{display:block;color:#7CFF2E;font-size:10px;font-weight:700;letter-spacing:.06em;line-height:1.1}' +
+    '.mh{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin-bottom:4px;background:#7CFF2E;color:#06070a;font-weight:700;font-size:13px;letter-spacing:.14em}' +
+    '.mh:hover,.mh:focus-visible{background:#9bff5c}.mh svg{width:19px;height:19px}.f{display:none}}' +
     '@media (prefers-reduced-motion:reduce){.b{animation:none}.p{transition:none}}' +
     '</style>' +
     '<div class="r"><a class="home" href="' + HUB + '" aria-label="Home: leave the game and go to Project Freedom">' +
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg><span class="ht">HOME</span></a>' +
-    '<button class="b" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Project Freedom games menu">' +
-    '<img src="' + HUB + 'assets/pf/skull.jpg" alt="" width="40" height="40"></button></div>' +
+    ICON + '<span class="ht">HOME</span></a>' +
+    '<button class="b" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Home and Project Freedom games menu">' +
+    '<img src="' + HUB + 'assets/pf/skull.jpg" alt="" width="40" height="40"><span class="cap" aria-hidden="true">HOME</span></button></div>' +
     '<nav class="p" aria-label="Project Freedom games"><div class="h"><span>Project Freedom</span><b>Free play</b></div>' +
+    '<a class="mh" href="' + HUB + '">' + ICON + '<span>HOME</span></a>' +
     GAMES.map(function (g, i) {
       var cur = g[0] === here;
       return '<a href="' + (g[3] || 'https://' + g[0] + '.projectfreedom.fun/') + '"' + (cur ? ' class="cur" aria-current="page"' : '') + '><span class="n">0' + (i + 1) + '</span><span class="t"><b>' + g[1] + '</b><small>' + (cur ? 'You are here' : g[2]) + '</small></span><span class="go">' + (cur ? '●' : '▶') + '</span></a>';
     }).join('') +
     '<a class="f" href="' + HUB + '">All games ▸</a></nav>';
   var btn = root.querySelector('.b'), panel = root.querySelector('.p');
-  function set(on) { panel.classList.toggle('on', on); btn.setAttribute('aria-expanded', String(on)); if (on) { var a = panel.querySelector('a:not(.cur)'); a && a.focus({ preventScroll: true }); } }
+  function set(on) { panel.classList.toggle('on', on); btn.setAttribute('aria-expanded', String(on)); if (on) { var a = [].filter.call(panel.querySelectorAll('a:not(.cur)'), function (x) { return x.offsetParent !== null; })[0]; a && a.focus({ preventScroll: true }); } }
   btn.addEventListener('click', function (e) { e.stopPropagation(); set(!panel.classList.contains('on')); });
   document.addEventListener('click', function (e) { if (!host.contains(e.target)) set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('on')) { set(false); btn.focus(); } });
