@@ -528,6 +528,88 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
  .dev{transform:none}
  .jet,.rjet{display:none}
 }
+
+/* ===== v5: license fan deck ===== */
+.deck{position:relative;aspect-ratio:1280/760;margin:4px 11% 58px;touch-action:pan-y;cursor:grab}
+.deck:active{cursor:grabbing}
+.deck img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:12px;transform-origin:50% 180%;will-change:transform;box-shadow:0 24px 40px -22px #000;user-select:none;-webkit-user-drag:none}
+.deck .foil{position:absolute;inset:0;z-index:200;border-radius:12px;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.24) 45%,rgba(183,148,255,.2) 50%,transparent 60%);background-size:250% 100%;animation:foil 4.5s ease-in-out infinite;mix-blend-mode:screen}
+/* ===== v5: cockpit gauges ===== */
+.gauges{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px;margin-top:6px}
+.gauge{position:relative;text-align:center;padding:12px 6px 10px;border-radius:18px;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.06),rgba(0,0,0,.25));border:1px solid rgba(255,197,61,.22)}
+.gauge svg{display:block;width:100%;max-width:120px;margin:0 auto;overflow:visible}
+.gauge .trk{fill:none;stroke:rgba(255,255,255,.09);stroke-width:9;stroke-linecap:round}
+.gauge .val{fill:none;stroke:var(--c1);stroke-width:9;stroke-linecap:round;filter:drop-shadow(0 0 6px var(--c1))}
+.gauge .ndl{stroke:#fff;stroke-width:3;stroke-linecap:round;transform-origin:60px 60px}
+.gauge .hub{fill:#120726;stroke:var(--c1);stroke-width:3}
+.gauge .tick{stroke:rgba(255,255,255,.35);stroke-width:2}
+.gauge b{display:block;margin-top:-2px;font:900 1.15rem/1 var(--d);color:var(--gold)}
+.gauge span{display:block;margin-top:6px;font:700 13px/1.25 var(--b)}
+.gauge small{display:block;margin-top:3px;font:500 12px/1.3 var(--b);color:var(--mut)}
+@media (max-width:680px){.gauges{grid-template-columns:1fr 1fr}.deck{margin:4px 2% 14px}}
+
+/* ===== v5: boarding pass ===== */
+.pass{position:relative;display:grid;grid-template-columns:1.25fr repeat(4,1fr);border-radius:22px;background:#f4eee2;color:#15102a;box-shadow:0 40px 80px -30px #000,0 0 0 1px rgba(255,255,255,.4) inset;overflow:visible}
+.pass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 90% at 0 0,rgba(42,171,238,.08),transparent 60%),repeating-linear-gradient(0deg,rgba(21,16,42,.025) 0 2px,transparent 2px 4px)}
+.pmain{position:relative;padding:22px 22px 20px;border-radius:22px 0 0 22px;overflow:hidden}
+.pmain .ph{display:flex;align-items:center;gap:10px;margin:-22px -22px 16px;padding:14px 22px;background:linear-gradient(90deg,#1a8fd6,#2AABEE);color:#fff;font:800 13px var(--d);letter-spacing:.06em}
+.pmain .ph svg{width:20px;height:20px}
+.pmain dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.pmain dt{font:700 11px var(--b);letter-spacing:.14em;color:#6b6582;text-transform:uppercase}
+.pmain dd{font:800 15px/1.2 var(--d);color:#15102a;word-break:break-word}
+.pmain .bc{height:46px;margin-top:18px;border-radius:4px;background:repeating-linear-gradient(90deg,#15102a 0 2px,transparent 2px 4px,#15102a 4px 7px,transparent 7px 9px,#15102a 9px 10px,transparent 10px 14px)}
+.pmain .seal{position:absolute;right:14px;bottom:62px;width:74px;height:74px;border-radius:50%;box-shadow:0 6px 14px rgba(0,0,0,.35);rotate:-8deg}
+.stub{position:relative;min-height:330px;border-left:2px dashed rgba(21,16,42,.28)}
+.stub::before,.stub::after{content:"";position:absolute;left:-12px;width:22px;height:22px;border-radius:50%;background:var(--bg);z-index:3}
+.stub::before{top:-11px}.stub::after{bottom:-11px}
+.stub .under{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;padding:18px;text-align:center}
+.stub .under .stamp2{padding:6px 12px;border:4px solid #12a35a;border-radius:8px;color:#12a35a;font:900 1.4rem var(--d);letter-spacing:.06em;rotate:-12deg;opacity:0}
+.stub .under small{font:700 12px var(--b);color:#6b6582;opacity:0}
+.stub .front{position:absolute;inset:0;display:flex;flex-direction:column;padding:18px 16px 14px;background:#f4eee2;touch-action:pan-y;z-index:2}
+.stub:last-child .front{border-radius:0 22px 22px 0}
+.stub .sn{font:700 12px var(--b);letter-spacing:.16em;color:#6b6582}
+.stub .pic{height:96px;display:grid;place-items:center;margin:8px 0 6px}
+.stub .pic img,.stub .pic svg{max-height:96px;width:auto;filter:drop-shadow(0 8px 10px rgba(21,16,42,.25))}
+.stub .pic svg{width:86px;height:95px}
+.stub h3{color:#15102a;font-size:1.05rem}
+.stub p{font-size:14px;line-height:1.4;color:#4a4560;margin-top:6px;flex:1}
+.stub .sact{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.stub .tear{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border-radius:10px;cursor:pointer;font:800 11px var(--b);letter-spacing:.12em;color:#2a6fb0;background:rgba(42,171,238,.12)}
+.stub .tear svg{width:14px;height:14px}
+.repass{display:none;margin:16px auto 0;min-height:44px;padding:0 16px;border-radius:12px;cursor:pointer;font:700 14px var(--b);color:var(--tg2);background:rgba(42,171,238,.1);border:1px solid rgba(95,208,255,.3)}
+.repass.on{display:flex;align-items:center}
+@media (max-width:1100px){.pass{grid-template-columns:1fr 1fr}.pmain{grid-column:span 2;border-radius:22px 22px 0 0}.stub{border-left:0;border-top:2px dashed rgba(21,16,42,.28);min-height:300px}.stub:nth-child(odd){border-left:2px dashed rgba(21,16,42,.28)}.stub::before,.stub::after{display:none}.stub:last-child .front{border-radius:0 0 22px 0}.stub:nth-child(4) .front{border-radius:0 0 0 22px}}
+@media (max-width:680px){.pass{grid-template-columns:1fr}.pmain{grid-column:auto}.stub{min-height:0;border-left:0!important}.stub .front{position:relative;display:grid;grid-template-columns:76px 1fr;column-gap:12px;align-items:start}.stub .pic{grid-row:span 3;height:76px;margin:0}.stub .pic img,.stub .pic svg{max-height:76px}.stub .sn{grid-column:2}.stub .sact{grid-column:1/3}.stub:last-child .front{border-radius:0 0 22px 22px}.stub:nth-child(4) .front{border-radius:0}}
+/* ===== v5: squadron tactical plot ===== */
+.squads{--sqc:#ff7a2e}
+.plotwrap{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:stretch}
+.plotwrap>*{min-width:0}
+.plot{position:relative;align-self:start;width:100%;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--sqc) 26%,#0a0618) 0,#070312 72%);border:1px solid color-mix(in srgb,var(--sqc) 50%,transparent);transition:background .6s,border-color .6s}
+.plot .gr{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:40px 40px}
+.plot .rg{position:absolute;left:50%;top:55%;border-radius:50%;border:1px solid rgba(255,255,255,.12);translate:-50% -50%}
+.plot .sw{position:absolute;left:50%;top:55%;width:150%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:conic-gradient(from 0deg,color-mix(in srgb,var(--sqc) 40%,transparent),transparent 18%);animation:rot 6s linear infinite;opacity:.45;will-change:transform}
+.plot .co{position:absolute;font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:rgba(255,255,255,.55)}
+.plot .pj{position:absolute;width:12%;translate:-50% -50%;pointer-events:none}
+.plot .pj img{width:100%;height:auto}
+.plot .fm{position:absolute;left:16px;bottom:14px;font:800 13px var(--d);color:#fff;letter-spacing:.04em}
+.plot .fm small{display:block;font:600 12px var(--b);color:var(--mut);letter-spacing:0;margin-top:3px}
+.sqlist{display:grid;gap:10px}
+.sqb{display:grid;grid-template-columns:54px 1fr;align-items:center;gap:12px;min-height:66px;padding:6px 14px 6px 8px;border-radius:16px;cursor:pointer;text-align:left;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);transition:background .2s,border-color .2s}
+.sqb svg.em{width:50px;height:55px;filter:none}
+.sqb b{font:800 15px var(--d)}
+.sqb span{font:600 13px var(--b);color:var(--mut)}
+.sqb[aria-pressed=true]{background:color-mix(in srgb,var(--c1) 18%,transparent);border-color:var(--c1)}
+.sqb:hover{border-color:color-mix(in srgb,var(--c1) 70%,transparent)}
+.sqinfo{margin-top:14px;color:var(--mut);font-size:15px}
+.flap{display:flex;gap:6px;align-items:flex-end;margin-top:14px;flex-wrap:wrap}
+.flap .u{display:flex;gap:3px;align-items:flex-end}
+.flap .u i{font:700 12px var(--b);font-style:normal;color:var(--gold);margin:0 4px 4px 2px}
+.flap .d{display:grid;place-items:center;width:30px;height:42px;border-radius:7px;background:linear-gradient(#20143f 50%,#1a1035 50%);box-shadow:inset 0 -1px 0 rgba(255,255,255,.08),0 6px 12px -6px #000;font:800 22px var(--d);color:#fff;font-variant-numeric:tabular-nums}
+.flap .d.fl{animation:flp .32s cubic-bezier(.3,1.4,.5,1)}
+@keyframes flp{from{transform:rotateX(80deg);opacity:.2}}
+.flapl{margin-top:16px;font:700 12px var(--b);letter-spacing:.12em;color:var(--gold)}
+@media (max-width:1100px){.plotwrap{grid-template-columns:1fr}}
+@media (max-width:680px){.plot{aspect-ratio:4/3}.plot .co{display:none}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -617,24 +699,29 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
 <div class="wrap">
 
 <section id="start">
- <div class="sh rv"><span class="tag">Your first minute</span><h2>Board in <em>four steps</em></h2><p>Each step is one message. Do them in order and you're part of the crew.</p></div>
- <div class="steps" id="steps">
-  <svg class="route" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path id="routeP" d="M0 40 C 120 0, 220 0, 333 30 S 550 60, 666 30 S 880 0, 1000 30"/></svg>
-  <img class="rjet" id="rjet" src="/assets/tg/art/jet2.webp" alt="" aria-hidden="true" width="360" height="360"/>
-  <div class="step glass spot rv"><span class="ring"></span><div class="no">01</div><div class="pic"><img src="/assets/tg/stk/f01_1.webp" alt="" width="256" height="256"/></div><h3>Say hi</h3><p>Write your first message. Your pilot career and your flight hours start right here.</p><div class="bot"><span class="say">Just say hi 👋</span><span class="cl">CLEARED</span></div></div>
-  <div class="step glass spot rv"><span class="ring"></span><div class="no">02</div><div class="pic"><img src="/assets/tg/hello-jp.webp" alt="" width="512" height="512"/></div><h3>Wave your flag</h3><p>The shiba waves your country's flag and pins it on the Squad Board.</p><div class="bot"><button class="k"><i>/</i>hello</button><span class="cl">CLEARED</span></div></div>
-  <div class="step glass spot rv"><span class="ring"></span><div class="no">03</div><div class="pic" id="stepBadge"></div><h3>Pick a squadron</h3><p>Four teams. Every hour you fly counts for yours.</p><div class="bot"><button class="k"><i>/</i>squadron</button><span class="cl">CLEARED</span></div></div>
-  <div class="step glass spot rv"><span class="ring"></span><div class="no">04</div><div class="pic"><img src="/assets/tg/art/baby.webp" alt="" width="320" height="448"/></div><h3>Adopt a shiba</h3><p>Your own Baby Shiba, raised in your private chat with the bot.</p><div class="bot"><button class="k"><i>/</i>shiba</button><span class="cl">CLEARED</span></div></div>
+ <div class="sh rv"><span class="tag">Your first minute</span><h2>Your boarding <em>pass</em></h2><p>Four stubs, four messages. Tear each one off as you do it and you're part of the crew.</p></div>
+ <div class="pass rv" id="pass">
+  <div class="pmain">
+   <div class="ph"><svg aria-hidden="true"><use href="#pl"/></svg>BOARDING PASS · BOSS AIR FORCE</div>
+   <dl><div><dt>Passenger</dt><dd>You</dd></div><div><dt>Class</dt><dd>Cadet</dd></div><div><dt>From</dt><dd>Anywhere</dd></div><div><dt>To</dt><dd>Project Freedom</dd></div><div><dt>Gate</dt><dd>Telegram</dd></div><div><dt>Boarding</dt><dd>Now</dd></div></dl>
+   <img class="seal" src="/assets/tg/art/badge.webp" alt="" width="720" height="720" loading="lazy" decoding="async"/>
+   <div class="bc" aria-hidden="true"></div>
+  </div>
+  <div class="stub"><div class="under"><span class="stamp2">CLEARED</span><small>Checked in · step 1</small></div><div class="front"><span class="sn">STEP 01</span><div class="pic"><img src="/assets/tg/stk/f01_1.webp" alt="" width="256" height="256" loading="lazy" decoding="async"/></div><h3>Say hi</h3><p>Write your first message. Your flight hours start right here.</p><div class="sact"><b style="font:800 14px var(--b)">Just say hi 👋</b><button class="tear" type="button" aria-label="Tear off step 1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>TEAR</button></div></div></div>
+  <div class="stub"><div class="under"><span class="stamp2">CLEARED</span><small>Flag on the board · step 2</small></div><div class="front"><span class="sn">STEP 02</span><div class="pic"><img src="/assets/tg/hello-jp.webp" alt="" width="512" height="512" loading="lazy" decoding="async"/></div><h3>Wave your flag</h3><p>The shiba waves your country's flag and pins it on the Squad Board.</p><div class="sact"><button class="k"><i>/</i>hello</button><button class="tear" type="button" aria-label="Tear off step 2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>TEAR</button></div></div></div>
+  <div class="stub"><div class="under"><span class="stamp2">CLEARED</span><small>Squadron joined · step 3</small></div><div class="front"><span class="sn">STEP 03</span><div class="pic" id="stepBadge"></div><h3>Pick a squadron</h3><p>Four teams. Every hour you fly counts for yours.</p><div class="sact"><button class="k"><i>/</i>squadron</button><button class="tear" type="button" aria-label="Tear off step 3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>TEAR</button></div></div></div>
+  <div class="stub"><div class="under"><span class="stamp2">CLEARED</span><small>Shiba adopted · step 4</small></div><div class="front"><span class="sn">STEP 04</span><div class="pic"><img src="/assets/tg/art/baby.webp" alt="" width="320" height="448" loading="lazy" decoding="async"/></div><h3>Adopt a shiba</h3><p>Your own Baby Shiba, raised in your private chat with the bot.</p><div class="sact"><button class="k"><i>/</i>shiba</button><button class="tear" type="button" aria-label="Tear off step 4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>TEAR</button></div></div></div>
  </div>
+ <button class="repass" id="repass" type="button">Print a new pass</button>
 </section>
 
 <section id="airforce">
  <div class="sh rv"><span class="tag">BOSS Air Force</span><h2>From cadet <em>to BOSS</em></h2><p>Chat, play and help other pilots to log flight hours. Hours give you a rank, and every rank has its own pilot license.</p></div>
  <div class="bento">
   <div class="glass pad c7 rv">
-   <div class="licbox"><img id="licA" src="/assets/tg/lic/4.webp" width="760" height="451" alt="Pilot license card for the selected rank"/><img id="licB" src="/assets/tg/lic/5.webp" width="760" height="451" alt="" style="opacity:0"/></div>
+   <div class="deck" id="deck" role="img" aria-label="Pilot license cards for all 9 ranks, fanned out"><span class="foil" aria-hidden="true"></span></div>
    <div class="rk">
-    <div class="now"><span>Drag through the 9 ranks</span><b id="rankName">Squadron Leader · 600 h</b></div>
+    <div class="now"><span>Drag the rail or swipe the cards</span><b id="rankName">Squadron Leader · 600 h</b></div>
     <div class="rail" id="rail" role="slider" tabindex="0" aria-label="Pilot rank" aria-valuemin="1" aria-valuemax="9" aria-valuenow="5" aria-valuetext="Squadron Leader">
      <div class="tr"><div class="fill" id="rfill"></div></div>
      <div class="th" id="rthumb"><svg aria-hidden="true"><use href="#pl"/></svg></div>
@@ -643,22 +730,26 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
    <div class="keys"><button class="k"><i>/</i>license</button><button class="k"><i>/</i>rank</button><button class="k"><i>/</i>hangar</button><span class="hint">26 badges, 5 secret</span><button class="k"><i>/</i>pilots</button></div>
   </div>
   <div class="glass hours c5 rv" id="hours">
-   <h3>Fuel for your career</h3>
-   <p class="sub">Every way to log flight hours, and how much each one gives.</p>
-   <div class="hrow" style="--c1:#2AABEE;--c2:#1a6fd6"><span class="ic"><svg><use href="#i-chat"/></svg></span><div><b>Chat</b><span>At most once a minute</span></div><div class="v">+1 h</div><div class="bar" style="--w:8%"><i></i></div></div>
-   <div class="hrow" style="--c1:#FF3D8B;--c2:#c41f6a"><span class="ic"><svg><use href="#i-sun"/></svg></span><div><b>First message of the day</b><span>Grows with your streak</span></div><div class="v">bonus</div><div class="bar" style="--w:30%"><i></i></div></div>
-   <div class="hrow" style="--c1:#B794FF;--c2:#7B2FF7"><span class="ic"><svg><use href="#i-brain"/></svg></span><div><b>Daily quiz</b><span>For the right answer</span></div><div class="v">+10 h</div><div class="bar" style="--w:50%"><i></i></div></div>
-   <div class="hrow" style="--c1:#FFC53D;--c2:#e07b00"><span class="ic"><svg><use href="#i-pad"/></svg></span><div><b>Win in /games</b><span>10 for a new best run</span></div><div class="v">+20 h<small>up to 100 a day</small></div><div class="bar" style="--w:100%"><i></i></div></div>
-   <div class="hrow" style="--c1:#39d98a;--c2:#159a5a"><span class="ic"><svg><use href="#i-wing"/></svg></span><div><b>Wingman</b><span>Reply to a pilot, you both get hours</span></div><div class="v">+2–5 h</div><div class="bar" style="--w:25%"><i></i></div></div>
-   <div class="hrow" style="--c1:#ff9b2e;--c2:#c2410c"><span class="ic"><svg><use href="#i-fuel"/></svg></span><div><b>Fuel tank</b><span>7 days in a row fill one. It saves your streak on a missed day.</span><div class="tank"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i></div></div><div class="v">⛽</div></div>
+   <h3>The cockpit</h3>
+   <p class="sub">Every way to log flight hours. The needle shows how much each one gives.</p>
+   <div class="gauges" id="gauges"></div>
   </div>
-  <div class="glass squads c12 rv">
-   <div class="sqtop">
-    <div><h3>Four squadrons. One trophy a week.</h3><p>Your hours count for your team. The Squadron of the Week is announced Sunday at midnight, Serbia time, and its pilots get the 🎖 Squad Win badge.</p></div>
-    <div class="cd"><svg><use href="#i-trophy"/></svg><div><small>NEXT SQUADRON OF THE WEEK</small><b id="cd">--</b></div></div>
+  <div class="glass squads c12 rv" id="squads">
+   <div class="plotwrap">
+    <div class="plot" id="plot" aria-hidden="true">
+     <div class="gr"></div><div class="sw"></div><div class="rg" style="width:30%;aspect-ratio:1"></div><div class="rg" style="width:58%;aspect-ratio:1"></div><div class="rg" style="width:86%;aspect-ratio:1"></div>
+     <span class="co" style="left:16px;top:14px">N 26°34′ · E 56°15′</span><span class="co" style="right:16px;top:14px">STRAIT OF HORMUZ</span>
+     <div class="fm" id="fm"></div>
+    </div>
+    <div>
+     <h3 style="font-size:clamp(1.3rem,2.4vw,1.7rem)">Four squadrons. One trophy a week.</h3>
+     <div class="sqlist" id="sqlist" role="group" aria-label="Squadrons"></div>
+     <p class="sqinfo">Every flight hour you log also counts for your squadron, up to 300 a week per pilot. You can switch once a week.</p>
+     <div class="flapl">NEXT SQUADRON OF THE WEEK · SUNDAY MIDNIGHT, SERBIA TIME</div>
+     <div class="flap" id="cd" aria-live="off"></div>
+     <div class="keys"><button class="k"><i>/</i>squadron</button><span class="hint">winners get the 🎖 Squad Win badge</span></div>
+    </div>
    </div>
-   <div class="badges" id="badges"></div>
-   <div class="keys"><button class="k"><i>/</i>squadron</button><span class="hint">tap a squadron to copy the command</span></div>
   </div>
  </div>
 </section>
@@ -731,12 +822,12 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
 <section id="create">
  <div class="sh rv"><span class="tag">Say it with a shiba</span><h2>Stickers, GIFs, <em>memes</em></h2><p>Five official sticker packs, a shelf of shiba GIFs, a meme maker and your flag waved by the shiba.</p></div>
  <div class="wall rv">
-  <img class="gif" src="/assets/tg/gif/comfy.webp" width="320" height="320" alt="Shiba GIF: Comfy HODL" loading="lazy"/>
-  <img class="gif" src="/assets/tg/gif/deck.webp" width="320" height="320" alt="Shiba GIF: All hands on deck" loading="lazy"/>
-  <img src="/assets/tg/hello-jp.webp" width="512" height="512" alt="The shiba waving the flag of Japan" loading="lazy"/>
-  <img class="gif" src="/assets/tg/gif/cook.webp" width="320" height="320" alt="Shiba GIF: Devs are cooking" loading="lazy"/>
-  <img class="gif" src="/assets/tg/gif/jet.webp" width="320" height="320" alt="Shiba GIF: Freedom Airlines" loading="lazy"/>
-  <img class="gif" src="/assets/tg/gif/popcorn.webp" width="320" height="320" alt="Shiba GIF: Popcorn time" loading="lazy"/>
+  <img class="gif" src="/assets/tg/gif/comfy.webp" width="320" height="320" alt="Shiba GIF: Comfy HODL" loading="lazy" decoding="async"/>
+  <img class="gif" src="/assets/tg/gif/deck.webp" width="320" height="320" alt="Shiba GIF: All hands on deck" loading="lazy" decoding="async"/>
+  <img src="/assets/tg/hello-jp.webp" width="512" height="512" alt="The shiba waving the flag of Japan" loading="lazy" decoding="async"/>
+  <img class="gif" src="/assets/tg/gif/cook.webp" width="320" height="320" alt="Shiba GIF: Devs are cooking" loading="lazy" decoding="async"/>
+  <img class="gif" src="/assets/tg/gif/jet.webp" width="320" height="320" alt="Shiba GIF: Freedom Airlines" loading="lazy" decoding="async"/>
+  <img class="gif" src="/assets/tg/gif/popcorn.webp" width="320" height="320" alt="Shiba GIF: Popcorn time" loading="lazy" decoding="async"/>
  </div>
  <div class="wall s2 rv" id="stk"></div>
  <div class="keys" style="justify-content:center"><button class="k"><i>/</i>stickers</button><button class="k"><i>/</i>gif</button><button class="k"><i>/</i>gif list</button><button class="k"><i>/</i>meme</button><button class="k"><i>/</i>hello</button><button class="k"><i>/</i>flags</button></div>
@@ -816,11 +907,13 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Draggable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/InertiaPlugin.min.js"></script>
 <script>
 (() => {
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const G = window.gsap && window.ScrollTrigger && !RM ? window.gsap : null;
-  if (G) G.registerPlugin(ScrollTrigger);
+  if (G) G.registerPlugin(ScrollTrigger, ...(window.Draggable ? [Draggable] : []), ...(window.InertiaPlugin ? [InertiaPlugin] : []));
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const A = "/assets/tg/", AV = A + "art/avatar.webp", BOT = "https://freedom-tg-bot.vercel.app/shiba/";
   const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -835,14 +928,21 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
     { n: "Thunderbolts", c1: "#ffd23f", c2: "#d68a00", m: "Loud and proud", p: '<path d="M66 30 40 68h16l-6 26 30-40H62z" fill="#fff"/>' },
   ];
   const emblem = (s, id) => `<svg class="em" viewBox="0 0 120 132" aria-hidden="true"><defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.c1}"/><stop offset="1" stop-color="${s.c2}"/></linearGradient></defs><path d="M60 4 112 22v44c0 32-24 52-52 62C32 118 8 98 8 66V22z" fill="url(#g${id})" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M60 14 102 29v37c0 26-19 43-42 51-23-8-42-25-42-51V29z" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="4 4"/>${s.p}<path d="M30 104h60l-6 12H36z" fill="#120726" opacity=".55"/></svg>`;
-  $("#badges").innerHTML = SQ.map((s, i) => `<div class="sq" style="--c1:${s.c1};--c2:${s.c2}" tabindex="0" role="button" aria-label="${s.n}: copy the squadron command"><div class="card">${emblem(s, "b" + i)}<div class="nm">${s.n}</div><div class="mt">${s.m}</div><span class="join">Join with /squadron</span></div></div>`).join("");
+  if ($("#badges")) $("#badges").innerHTML = SQ.map((s, i) => `<div class="sq" style="--c1:${s.c1};--c2:${s.c2}" tabindex="0" role="button" aria-label="${s.n}: copy the squadron command"><div class="card">${emblem(s, "b" + i)}<div class="nm">${s.n}</div><div class="mt">${s.m}</div><span class="join">Join with /squadron</span></div></div>`).join("");
   $("#stepBadge").innerHTML = emblem(SQ[0], "s0");
   $("#sunem").innerHTML = SQ.map((q, i) => emblem(q, "w" + i)).join("");
 
   /* countdown to Sunday midnight Serbia time (the bot runs it at 23:00 UTC on Sunday) */
   function nextSunday() { const n = new Date(), t = new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate(), 23, 0, 0)); t.setUTCDate(t.getUTCDate() + (7 - t.getUTCDay()) % 7); if (t <= n) t.setUTCDate(t.getUTCDate() + 7); return t; }
   const two = v => String(v).padStart(2, "0");
-  const tick = () => { const ms = nextSunday() - new Date(); $("#cd").textContent = `${Math.floor(ms / 864e5)}d ${two(Math.floor(ms / 36e5) % 24)}h ${two(Math.floor(ms / 6e4) % 60)}m ${two(Math.floor(ms / 1e3) % 60)}s`; };
+  const cdEl = $("#cd"); let cdPrev = "";
+  const tick = () => {
+    const ms = nextSunday() - new Date(), parts = [[String(Math.floor(ms / 864e5)), "d"], [two(Math.floor(ms / 36e5) % 24), "h"], [two(Math.floor(ms / 6e4) % 60), "m"], [two(Math.floor(ms / 1e3) % 60), "s"]];
+    const str = parts.map(p => p[0]).join("|");
+    if (!cdEl.children.length || str.length !== cdPrev.length) cdEl.innerHTML = parts.map(([v, u]) => `<span class="u">${[...v].map(c => `<span class="d">${c}</span>`).join("")}<i>${u}</i></span>`).join("");
+    else { const ds = cdEl.querySelectorAll(".d"), chars = str.replace(/\|/g, ""); ds.forEach((d, i) => { if (d.textContent !== chars[i]) { d.textContent = chars[i]; if (!RM) { d.classList.remove("fl"); void d.offsetWidth; d.classList.add("fl"); } } }); }
+    cdPrev = str; cdEl.setAttribute("aria-label", `${parts[0][0]} days ${parts[1][0]} hours ${parts[2][0]} minutes until the Squadron of the Week`);
+  };
   tick(); setInterval(tick, 1000);
 
   /* ---------- commands ---------- */
@@ -864,13 +964,46 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
 
   /* ---------- games and stickers ---------- */
   const GAMES = [["Air Battle", "air-battle", "airbattle"], ["Rug Runner", "rug-runner", "rugrunner"], ["Battleship War", "battleship", "battleship"], ["Texas Hold'em", "texas-holdem", "poker"], ["Freedom Ludo", "freedom-ludo", "ludo"], ["Football Manager", "football-fantasy", "fantasy"], ["Associations", "associations", "associations"], ["Freedom Bets", "freedom-bets", "bets"]];
-  $("#gtiles").innerHTML = GAMES.map(([n, img, sub]) => `<a class="gt rv" href="https://${sub}.projectfreedom.fun/" rel="noopener"><img src="/assets/pf/games/${img}.webp" alt="" loading="lazy"/><em>Play ▶</em><span>${n}</span></a>`).join("");
+  $("#gtiles").innerHTML = GAMES.map(([n, img, sub]) => `<a class="gt rv" href="https://${sub}.projectfreedom.fun/" rel="noopener"><img src="/assets/tg/games/${img}.webp" alt="" loading="lazy" decoding="async"/><em>Play ▶</em><span>${n}</span></a>`).join("");
   const STK = [["b04_3", "F**k pumpfun", 1], ["b06_3", "Boss mode"], ["f12_1", "Roger roger"], ["freedom", "Freedom"], ["b07_0", "WAGMI"], ["f10_2", "Scam alert"], ["ticker", "$FREEDOM"], ["b08_1", "Diamond hands"], ["f09_1", "Wingman, I got you"], ["b10_3", "Victory"], ["hodl", "HODL"], ["f01_1", "GM, soldier"]];
   const animated = new Set(["b04_3", "b06_3", "freedom", "b07_0", "ticker", "b08_1", "b10_3", "hodl", "b02_2"]);
   const alphaWebm = (() => { const v = document.createElement("video"); return v.canPlayType('video/webm; codecs="vp9"') !== "" && !/^((?!chrome|android).)*safari/i.test(navigator.userAgent); })();
   $("#stk").innerHTML = STK.map(([f, alt, star]) => animated.has(f) && alphaWebm && !RM
-    ? `<video class="${star ? "star" : ""}" src="${A}stk/${f}.webm" poster="${A}stk/${f}.webp" muted loop playsinline preload="none" aria-label="Sticker: ${alt}" width="256" height="256"></video>`
-    : `<img class="${star ? "star" : ""}" src="${A}stk/${f}.webp" alt="Sticker: ${alt}" width="256" height="256" loading="lazy"/>`).join("");
+    ? `<video class="stkv ${star ? "star" : ""}" data-src="${A}stk/${f}.webm" poster="${A}stk/${f}.webp" muted loop playsinline preload="none" aria-label="Sticker: ${alt}" width="256" height="256"></video>`
+    : `<img class="${star ? "star" : ""}" src="${A}stk/${f}.webp" alt="Sticker: ${alt}" width="256" height="256" loading="lazy" decoding="async"/>`).join("");
+
+  /* ---------- boarding pass: tear the stubs ---------- */
+  const stubs = $$(".stub"), repass = $("#repass");
+  const tearStub = (st, i) => {
+    if (st.dataset.torn) return; st.dataset.torn = "1";
+    const fr = st.querySelector(".front"), st2 = st.querySelector(".stamp2"), sm = st.querySelector(".under small");
+    if (G) {
+      G.timeline().to(fr, { y: "+=150", rotation: i % 2 ? 9 : -9, autoAlpha: 0, duration: .55, ease: "power3.in" })
+        .fromTo(st2, { scale: 2.4, opacity: 0 }, { scale: 1, opacity: 1, duration: .32, ease: "back.out(2.5)" }, "-=.1")
+        .to(sm, { opacity: 1, duration: .3 }, "<.1");
+    } else { fr.style.visibility = "hidden"; st2.style.opacity = 1; sm.style.opacity = 1; }
+    if (stubs.every(x => x.dataset.torn)) repass.classList.add("on");
+  };
+  stubs.forEach((st, i) => {
+    st.querySelector(".tear").addEventListener("click", () => tearStub(st, i));
+    if (G && window.Draggable && matchMedia("(pointer:fine)").matches) Draggable.create(st.querySelector(".front"), { type: "y", bounds: { minY: 0, maxY: 220 }, dragClickables: false, onRelease() { if (this.y > 60) tearStub(st, i); else G.to(this.target, { y: 0, duration: .6, ease: "elastic.out(1,.45)" }); } });
+  });
+  repass.addEventListener("click", () => { stubs.forEach(st => { delete st.dataset.torn; const fr = st.querySelector(".front"); if (G) { G.set(fr, { clearProps: "transform,opacity,visibility" }); G.set([st.querySelector(".stamp2"), st.querySelector(".under small")], { opacity: 0 }); } else { fr.style.visibility = ""; } }); repass.classList.remove("on"); });
+
+  /* ---------- squadrons: the jets fly the chosen squadron's formation ---------- */
+  const FORM = [["Finger four", [[50, 24], [37, 42], [63, 42], [76, 60]]], ["Line abreast", [[20, 50], [40, 50], [60, 50], [80, 50]]], ["Diamond", [[50, 22], [32, 48], [68, 48], [50, 74]]], ["Echelon", [[26, 26], [42, 42], [58, 58], [74, 74]]]];
+  const plot = $("#plot"), sqlist = $("#sqlist");
+  const pjs = [0, 1, 2, 3].map(i => { const d = document.createElement("div"); d.className = "pj"; d.innerHTML = `<img src="${A}art/jet${i % 2 ? 1 : 2}.webp" alt="" width="360" height="360" loading="lazy" decoding="async"/>`; plot.appendChild(d); return d; });
+  sqlist.innerHTML = SQ.map((q, i) => `<button class="sqb" type="button" style="--c1:${q.c1}" aria-pressed="${i === 0}">${emblem(q, "l" + i)}<span><b>${q.n}</b><br/><span>${FORM[i][0]}</span></span></button>`).join("");
+  const pickSq = (i, inst) => {
+    $("#squads").style.setProperty("--sqc", SQ[i].c1);
+    sqlist.querySelectorAll(".sqb").forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
+    $("#fm").innerHTML = `${SQ[i].n}<small>Formation: ${FORM[i][0]}</small>`;
+    FORM[i][1].forEach(([x, y], j) => { if (G && !inst) G.to(pjs[j], { left: x + "%", top: y + "%", duration: .9, delay: j * .06, ease: "power3.inOut" }); else { pjs[j].style.left = x + "%"; pjs[j].style.top = y + "%"; } });
+  };
+  sqlist.addEventListener("click", e => { const b = e.target.closest(".sqb"); if (b) pickSq([...sqlist.children].indexOf(b)); });
+  pickSq(0, true);
+  if (G) pjs.forEach((p, j) => G.to(p.firstChild, { y: j % 2 ? 5 : -5, duration: 1.6 + j * .2, ease: "sine.inOut", yoyo: true, repeat: -1 }));
 
   /* ---------- copy any command ---------- */
   const toast = $("#toast"); let tt;
@@ -944,19 +1077,22 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
 
   /* ---------- license rank rail: glides with the finger, settles on a rank ---------- */
   const RANKS = [["Cadet", "start"], ["Wingman", "30 h"], ["Pilot", "100 h"], ["Flight Lead", "250 h"], ["Squadron Leader", "600 h"], ["Ace", "1,200 h"], ["Top Gun", "2,500 h"], ["Sky Marshal", "5,000 h"], ["BOSS", "10,000 h"]];
-  const rail = $("#rail"), tr = rail.querySelector(".tr"), thumb = $("#rthumb"), rfill = $("#rfill"), licA = $("#licA"), licB = $("#licB");
-  const LIC = RANKS.map((_, i) => { const im = new Image(); im.src = A + "lic/" + i + ".webp"; return im.src; });
+  const rail = $("#rail"), tr = rail.querySelector(".tr"), thumb = $("#rthumb"), rfill = $("#rfill"), deck = $("#deck");
+  const cards = RANKS.map((r, i) => { const im = document.createElement("img"); im.src = A + "lic/" + i + ".webp"; im.width = 760; im.height = 451; im.alt = ""; im.decoding = "async"; im.draggable = false; deck.appendChild(im); return im; });
   RANKS.forEach((r, i) => { tr.insertAdjacentHTML("beforeend", `<span class="tk" style="left:${i / 8 * 100}%"></span>`); if (i % 2 === 0) rail.insertAdjacentHTML("beforeend", `<span class="lb${i === 0 || i === 8 ? " end" : ""}" style="left:calc(22px + (100% - 44px) * ${i / 8})">${r[0]}</span>`); });
   const ticks = tr.querySelectorAll(".tk");
-  let pos = 4, pair = "", rt = null;
+  let pos = 4, rt = null, shownN = -1;
   function paint(p) {
     pos = Math.max(0, Math.min(8, p));
     const pct = pos / 8; thumb.style.left = `calc(22px + (100% - 44px) * ${pct})`; rfill.style.width = pct * 100 + "%";
-    const lo = Math.min(7, Math.floor(pos)), f = pos - lo, pr = lo + "-" + (lo + 1);
-    if (pair !== pr) { licA.src = LIC[lo]; licB.src = LIC[lo + 1]; pair = pr; }
-    licB.style.opacity = f;
+    cards.forEach((c, i) => {
+      const d = i - pos, ad = Math.abs(d);
+      c.style.transform = `translate(${d * 6.5}%, ${ad * 1.2}%) rotate(${d * 3.5}deg) scale(${Math.max(.6, 1 - ad * .07)})`;
+      c.style.zIndex = 100 - Math.round(ad * 10);
+      c.style.opacity = ad > 2.6 ? 0 : Math.min(1, 2.6 - ad);
+    });
     const n = Math.round(pos);
-    $("#rankName").textContent = RANKS[n][0] + " · " + RANKS[n][1];
+    if (n !== shownN) { shownN = n; $("#rankName").textContent = RANKS[n][0] + " · " + RANKS[n][1]; cards.forEach((c, i) => { c.alt = i === n ? `Pilot license: ${RANKS[n][0]}` : ""; }); }
     rail.setAttribute("aria-valuenow", n + 1); rail.setAttribute("aria-valuetext", RANKS[n][0]);
     ticks.forEach((t, i) => t.classList.toggle("on", i <= pos + .001));
   }
@@ -968,11 +1104,31 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
   const end = () => { if (!drag) return; drag = false; glide(Math.round(pos), "back.out(2.2)", .5); };
   rail.addEventListener("pointerup", end); rail.addEventListener("pointercancel", end);
   rail.addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d == null) return; e.preventDefault(); glide(Math.max(0, Math.min(8, Math.round(pos) + d)), "power3.out", .4); });
+  /* swipe the deck itself: horizontal drag moves through the ranks, a tap on a side card jumps to it */
+  let dx0 = null, p0 = 0, moved = false;
+  deck.addEventListener("pointerdown", e => { dx0 = e.clientX; p0 = pos; moved = false; if (rt) rt.kill(); });
+  addEventListener("pointermove", e => { if (dx0 == null) return; const dx = e.clientX - dx0; if (Math.abs(dx) > 6) moved = true; if (moved) paint(p0 - dx / (deck.clientWidth * .22)); }, { passive: true });
+  addEventListener("pointerup", e => {
+    if (dx0 == null) return; dx0 = null;
+    if (moved) { glide(Math.round(pos), "back.out(2)", .5); return; }
+    const r = deck.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5;
+    if (Math.abs(x) > .3) glide(Math.max(0, Math.min(8, Math.round(pos) + Math.sign(x))), "power3.out", .45);
+  });
+  /* cockpit gauges */
+  const GA = [["Chat", "+1 h", "At most once a minute", 1, "#2AABEE"], ["Daily quiz", "+10 h", "For the right answer", 10, "#B794FF"], ["Win in /games", "+20 h", "Up to 100 a day", 20, "#FFC53D"], ["Wingman", "+2–5 h", "Reply to a pilot, you both get hours", 5, "#39d98a"], ["First message", "Bonus", "Grows with your daily streak", 6, "#FF3D8B"], ["Fuel tank", "7 days", "A full tank saves your streak on a missed day", 7, "#ff9b2e"]];
+  const ARC = "M26.06 93.94 A48 48 0 1 1 93.94 93.94", ALEN = 226;
+  $("#gauges").innerHTML = GA.map(([t, v, d, n, c], i) => `<div class="gauge" style="--c1:${c}"><svg viewBox="0 0 120 102" aria-hidden="true"><path class="trk" d="${ARC}"/><path class="val" d="${ARC}" stroke-dasharray="${ALEN}" stroke-dashoffset="${ALEN}" data-f="${i === 5 ? 1 : n / 20}"/>${[0, .25, .5, .75, 1].map(k => { const a = (-225 + k * 270) * Math.PI / 180; return `<line class="tick" x1="${60 + Math.cos(a) * 34}" y1="${60 + Math.sin(a) * 34}" x2="${60 + Math.cos(a) * 40}" y2="${60 + Math.sin(a) * 40}"/>`; }).join("")}<line class="ndl" x1="60" y1="60" x2="60" y2="26" transform="rotate(-135 60 60)"/><circle class="hub" cx="60" cy="60" r="6"/></svg><b>${v}</b><span>${t}</span><small>${d}</small></div>`).join("");
+  const fillGauges = () => $$(".gauge").forEach((g, i) => {
+    const v = g.querySelector(".val"), nd = g.querySelector(".ndl"), f = +v.dataset.f;
+    if (G) { G.to(v, { strokeDashoffset: ALEN * (1 - f), duration: 1.4, delay: i * .08, ease: "power3.out" }); G.fromTo(nd, { rotation: -135, svgOrigin: "60 60" }, { rotation: -135 + 270 * f, svgOrigin: "60 60", duration: 1.6, delay: i * .08, ease: "elastic.out(1,.55)" }); }
+    else { v.setAttribute("stroke-dashoffset", ALEN * (1 - f)); nd.setAttribute("transform", `rotate(${-135 + 270 * f} 60 60)`); }
+  });
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { fillGauges(); o.disconnect(); } }), { threshold: .3 }).observe($("#gauges"));
   paint(4);
 
   /* ---------- BOSS ---------- */
   const CARDS = ["bees", "biker", "bossmode", "breakthrough", "champion", "coder", "coffee", "crew", "hello", "inspector", "landing", "offduty", "party", "scout", "sir", "storm", "sunrise", "thinker", "throttle", "whale"];
-  $("#album").innerHTML = CARDS.map(c => `<img src="${A}boss/${c}.webp" width="360" height="360" alt="BOSS card: ${c}" loading="lazy"/>`).join("");
+  $("#album").innerHTML = CARDS.map(c => `<img src="${A}boss/${c}.webp" width="360" height="360" alt="BOSS card: ${c}" loading="lazy" decoding="async"/>`).join("");
   $("#catchBtn").addEventListener("click", e => { const f = $("#flip"); f.classList.toggle("done"); e.currentTarget.textContent = f.classList.contains("done") ? "✅ CAUGHT! +5 h" : "🎯 CATCH"; });
 
   /* ---------- Baby Shiba lab ---------- */
@@ -1023,16 +1179,16 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
   const sc = $("#scard");
 
   /* ---------- instant 3D tilt: GSAP quickTo follows the pointer frame by frame ---------- */
-  if (G && matchMedia("(pointer:fine)").matches) {
+  if (G && !RM && matchMedia("(pointer:fine)").matches) {
     $$(".step, .sq .card, .rule, .wk, .facts>div, .gt, #scard, .flip").forEach(el => {
       el.classList.add("tilt"); el.insertAdjacentHTML("beforeend", '<span class="glare" aria-hidden="true"></span>');
       const big = el.id === "scard" || el.classList.contains("flip"), max = big ? 12 : 9;
       G.set(el, { transformPerspective: 900 });
-      const rx = G.quickTo(el, "rotationX", { duration: .22, ease: "power2.out" }), ry = G.quickTo(el, "rotationY", { duration: .22, ease: "power2.out" }), ty = G.quickTo(el, "y", { duration: .25, ease: "power2.out" }), sc2 = G.quickTo(el, "scale", { duration: .25, ease: "power2.out" });
+      const rx = G.quickTo(el, "rotationX", { duration: .1, ease: "power1.out" }), ry = G.quickTo(el, "rotationY", { duration: .1, ease: "power1.out" });
       let r = null;
-      el.addEventListener("pointerenter", () => { r = el.getBoundingClientRect(); ty(-6); sc2(big ? 1.02 : 1.015); });
+      el.addEventListener("pointerenter", () => { r = el.getBoundingClientRect(); });
       el.addEventListener("pointermove", e => { if (!r) r = el.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; ry((x - .5) * max * 2); rx((.5 - y) * max * 2); el.style.setProperty("--gx", x * 100 + "%"); el.style.setProperty("--gy", y * 100 + "%"); });
-      el.addEventListener("pointerleave", () => { r = null; rx(0); ry(0); ty(0); sc2(1); });
+      el.addEventListener("pointerleave", () => { r = null; rx(0); ry(0); });
     });
   }
 
@@ -1041,7 +1197,13 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
 
   /* ---------- videos play only in view ---------- */
   const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && !RM) v.play().catch(() => {}); else v.pause(); }), { threshold: .2 });
-  $$("main video").forEach(v => vio.observe(v));
+  $$("main video:not(.stkv)").forEach(v => vio.observe(v));
+  /* animated stickers cost a decoder each: only the one under the pointer (or tapped) plays */
+  $$(".stkv").forEach(v => {
+    const on = () => { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }, off = () => { v.pause(); };
+    v.addEventListener("pointerenter", on); v.addEventListener("pointerleave", off);
+    v.addEventListener("click", () => (v.paused ? on() : off()));
+  });
   const once = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); once.unobserve(e.target); } }), { threshold: .3 });
   $$(".step, #hours").forEach(el => once.observe(el));
 
@@ -1061,13 +1223,6 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
     G.from(".stage", { y: 60, opacity: 0, duration: 1.2, delay: .15, ease: "power3.out" });
     G.to("#jetA", { x: () => innerWidth + 320, y: -260, ease: "none", scrollTrigger: { trigger: "main", start: "top top", end: "30% bottom", scrub: 1 } });
     G.to("#jetB", { x: () => -(innerWidth + 320), y: -320, ease: "none", scrollTrigger: { trigger: "#boss", start: "top bottom", end: "bottom top", scrub: 1 } });
-    const rj = $("#rjet"), rp = $("#routeP"), rsvg = $(".route");
-    ScrollTrigger.create({ trigger: "#steps", start: "top 85%", end: "bottom 45%", scrub: 1, onUpdate: s => {
-      const L = rp.getTotalLength(), a = rp.getPointAtLength(L * s.progress), b = rp.getPointAtLength(Math.min(L, L * s.progress + 2));
-      const r = rsvg.getBoundingClientRect(), host = $("#steps").getBoundingClientRect(), sx = r.width / 1000, sy = r.height / 60;
-      const ang = Math.atan2((b.y - a.y) * sy, (b.x - a.x) * sx) * 180 / Math.PI + 90;
-      rj.style.transform = `translate(${r.left - host.left + a.x * sx - 29}px,${r.top - host.top + a.y * sy - 29}px) rotate(${ang}deg)`; } });
-    $$(".step").forEach((s, i) => { s.querySelector(".cl").style.transitionDelay = (.3 + i * .25) + "s"; });
     ScrollTrigger.create({ trigger: "#ribbon", start: "top 85%", end: "bottom 25%", scrub: 1, onUpdate: s => sunAt(.06 + s.progress * .88) });
     addEventListener("load", () => ScrollTrigger.refresh());
   } else {
