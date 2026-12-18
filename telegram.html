@@ -539,7 +539,7 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
 .gauge{position:relative;text-align:center;padding:12px 6px 10px;border-radius:18px;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.06),rgba(0,0,0,.25));border:1px solid rgba(255,197,61,.22)}
 .gauge svg{display:block;width:100%;max-width:120px;margin:0 auto;overflow:visible}
 .gauge .trk{fill:none;stroke:rgba(255,255,255,.09);stroke-width:9;stroke-linecap:round}
-.gauge .val{fill:none;stroke:var(--c1);stroke-width:9;stroke-linecap:round;filter:drop-shadow(0 0 6px var(--c1))}
+.gauge .val{fill:none;stroke:var(--c1);stroke-width:9;stroke-linecap:round}
 .gauge .ndl{stroke:#fff;stroke-width:3;stroke-linecap:round;transform-origin:60px 60px}
 .gauge .hub{fill:#120726;stroke:var(--c1);stroke-width:3}
 .gauge .tick{stroke:rgba(255,255,255,.35);stroke-width:2}
@@ -645,7 +645,11 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
 .post .nx{display:none;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--gold);color:#1a0d00;font:800 11px var(--b);letter-spacing:.04em}
 .post.next .nx{display:inline-block}
 @media (prefers-reduced-motion:reduce){.nowchip i{animation:none}}
-@media (max-width:680px){.tgbar{padding:10px 14px}.tgbar .dots{display:none}.tgbody{padding:16px 12px 4px}.composer{padding:8px 10px 8px 12px}}
+@media (max-width:680px){.flap{gap:4px}.flap .d{width:25px;height:36px;font-size:19px;border-radius:6px}.flap .u i{margin:0 2px 3px 1px}.tgbar{padding:10px 14px}.tgbar .dots{display:none}.tgbody{padding:16px 12px 4px}.composer{padding:8px 10px 8px 12px}}
+
+/* ===== v5: command groups fold on phones ===== */
+.ghd .chev{display:none;margin-left:auto;width:20px;height:20px;color:#6c7883;transition:transform .25s}
+@media (max-width:680px){.ghd{cursor:pointer;min-height:44px}.ghd .chev{display:block}.cgrp.shut .row{display:none}.cgrp.shut .ghd{margin-bottom:0}.cgrp:not(.shut) .chev{transform:rotate(180deg)}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -997,11 +1001,21 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
     ["Info", "#i-info", "#B794FF", "#5b1fd6", [["stats", "Price, burned and circulating supply"], ["buy", "Official contract address and chart"], ["site", "All games on the site"], ["x", "Our X profile"], ["boss", "Boss Fight, coming soon"]]],
   ];
   const CMDS = GROUPS.flatMap(g => g[4]);
-  $("#cgrid").innerHTML = GROUPS.map(([t, ic, c1, c2, rows]) => `<div class="cgrp" style="--c1:${c1};--c2:${c2}"><div class="ghd"><i><svg aria-hidden="true"><use href="${ic}"/></svg></i><b>${t}</b></div>${rows.map(([c, d]) => `<div class="row" data-s="${c} ${d.toLowerCase()} ${t.toLowerCase()}">${key(c)}<p>${d}</p></div>`).join("")}</div>`).join("");
+  $("#cgrid").innerHTML = GROUPS.map(([t, ic, c1, c2, rows]) => `<div class="cgrp" style="--c1:${c1};--c2:${c2}"><div class="ghd"><i><svg aria-hidden="true"><use href="${ic}"/></svg></i><b>${t}</b><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>${rows.map(([c, d]) => `<div class="row" data-s="${c} ${d.toLowerCase()} ${t.toLowerCase()}">${key(c)}<p>${d}</p></div>`).join("")}</div>`).join("");
   $("#q").addEventListener("input", e => {
     const v = e.target.value.trim().toLowerCase().replace(/^\//, ""); let any = false;
     $$(".cgrp").forEach(g => { let n = 0; g.querySelectorAll(".row").forEach(r => { const ok = !v || r.dataset.s.includes(v); r.classList.toggle("hide", !ok); n += ok; }); g.classList.toggle("hide", !n); any = any || !!n; });
     $("#empty").style.display = any ? "none" : "block";
+    $$(".cgrp").forEach((g, i) => { g.classList.toggle("shut", !v && phone.matches && i > 0); g.querySelector(".ghd").setAttribute("aria-expanded", String(!g.classList.contains("shut"))); });
+  });
+  /* on phones the groups fold, so the list stays short */
+  const phone = matchMedia("(max-width:680px)");
+  $$(".cgrp").forEach((g, i) => {
+    const h = g.querySelector(".ghd"); h.setAttribute("role", "button"); h.tabIndex = 0;
+    const set = () => h.setAttribute("aria-expanded", String(!g.classList.contains("shut")));
+    if (phone.matches && i) g.classList.add("shut"); set();
+    const tog = () => { if (!phone.matches) return; g.classList.toggle("shut"); set(); };
+    h.addEventListener("click", tog); h.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tog(); } });
   });
 
   /* ---------- games and stickers ---------- */
@@ -1278,7 +1292,12 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
 
   /* ---------- scroll choreography ---------- */
   if (G) {
-    ScrollTrigger.batch(".rv", { start: "top 90%", onEnter: b => G.to(b, { opacity: 1, y: 0, duration: .9, ease: "power3.out", stagger: .08, overwrite: "auto" }) });
+    ScrollTrigger.batch(".rv", { start: "top 90%", onEnter: b => {
+      /* a fast jump can hand over many blocks at once: show the ones already passed at once, and keep the stagger short */
+      const vis = b.filter(e => e.getBoundingClientRect().bottom > 0), gone = b.filter(e => !vis.includes(e));
+      if (gone.length) G.set(gone, { opacity: 1, y: 0, overwrite: "auto" });
+      if (vis.length) G.to(vis, { opacity: 1, y: 0, duration: .8, ease: "power3.out", stagger: Math.min(.08, .3 / vis.length), overwrite: "auto" });
+    } });
     G.to(".sky .a1", { x: "10vw", y: "30vh", scale: 1.15, ease: "none", scrollTrigger: { trigger: "body", start: "top top", end: "bottom bottom", scrub: 1.5 } });
     G.to(".sky .a2", { x: "-12vw", y: "40vh", ease: "none", scrollTrigger: { trigger: "body", start: "top top", end: "bottom bottom", scrub: 1.5 } });
     G.to(".sky .a3", { x: "-8vw", y: "-50vh", ease: "none", scrollTrigger: { trigger: "body", start: "top top", end: "bottom bottom", scrub: 1.5 } });
