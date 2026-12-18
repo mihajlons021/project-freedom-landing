@@ -605,11 +605,47 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
 .flap .u{display:flex;gap:3px;align-items:flex-end}
 .flap .u i{font:700 12px var(--b);font-style:normal;color:var(--gold);margin:0 4px 4px 2px}
 .flap .d{display:grid;place-items:center;width:30px;height:42px;border-radius:7px;background:linear-gradient(#20143f 50%,#1a1035 50%);box-shadow:inset 0 -1px 0 rgba(255,255,255,.08),0 6px 12px -6px #000;font:800 22px var(--d);color:#fff;font-variant-numeric:tabular-nums}
-.flap .d.fl{animation:flp .32s cubic-bezier(.3,1.4,.5,1)}
+.flap .d.flp{animation:flp .32s cubic-bezier(.3,1.4,.5,1)}
 @keyframes flp{from{transform:rotateX(80deg);opacity:.2}}
 .flapl{margin-top:16px;font:700 12px var(--b);letter-spacing:.12em;color:var(--gold)}
 @media (max-width:1100px){.plotwrap{grid-template-columns:1fr}}
 @media (max-width:680px){.plot{aspect-ratio:4/3}.plot .co{display:none}}
+
+/* ===== v5: commands inside a Telegram window ===== */
+.cbox.tgwin{padding:0;overflow:hidden;background:#0e1621;border:1px solid #22303e}
+.tgbar{display:flex;align-items:center;gap:14px;padding:12px 20px;background:#17212b;border-bottom:1px solid #0b121a}
+.tgbar .bk{width:22px;height:22px;color:#6c7883;flex:none}
+.tgbar img{width:42px;height:42px;border-radius:50%;flex:none}
+.tgbar b{display:block;font:700 16px var(--b);color:#fff}
+.tgbar small{display:block;font:500 13px var(--b);color:#6c7883}
+.tgbar .dots{margin-left:auto;display:flex;gap:16px;color:#6c7883}
+.tgbar .dots svg{width:22px;height:22px}
+.tgbody{position:relative;padding:20px 22px 6px;background:radial-gradient(circle at 15% 20%,rgba(42,171,238,.08),transparent 40%),radial-gradient(circle at 85% 80%,rgba(123,47,247,.1),transparent 45%),#0e1621}
+.tgbody .cgrid{margin-top:0}
+.tgbody .menuhd{display:flex;align-items:center;gap:8px;margin:0 2px 12px;font:700 13px var(--b);color:#6ab3f3;letter-spacing:.02em}
+.composer{display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:10px 16px 10px 18px;background:#17212b;border-top:1px solid #0b121a}
+.composer .clip{width:24px;height:24px;color:#6c7883;flex:none}
+.composer .slash{font:800 20px var(--b);color:#6ab3f3}
+.composer input{flex:1;min-width:0;min-height:44px;border:0;background:transparent;color:#fff;font:500 17px var(--b);outline:none}
+.composer input::placeholder{color:#6c7883}
+.composer .send{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#2AABEE;flex:none}
+.composer .send svg{width:20px;height:20px;color:#fff}
+.tgwin .empty{margin:12px 22px 4px}
+/* ===== v5: throwable stickers ===== */
+.wall.s2.toss>*{cursor:grab;touch-action:pan-y}
+.wall.s2.toss>*:active{cursor:grabbing}
+.tossh{display:block;text-align:center;margin:-6px 0 14px;font:700 13px var(--b);color:var(--mut)}
+/* ===== v5: live clock on the daily ribbon ===== */
+.nowchip{position:relative;z-index:2;display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;padding:8px 14px;border-radius:999px;background:rgba(13,5,32,.72);border:1px solid rgba(255,255,255,.18);font:700 14px var(--b)}
+.nowchip i{width:9px;height:9px;border-radius:50%;background:#39d98a;box-shadow:0 0 0 0 #39d98a;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(57,217,138,0)}100%{box-shadow:0 0 0 0 rgba(57,217,138,0)}}
+.nowchip b{font:800 15px var(--d);color:#fff;font-variant-numeric:tabular-nums}
+.nowchip span{color:#dfe7ff}
+.post.next{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,197,61,.35),0 18px 40px -16px rgba(255,197,61,.55)}
+.post .nx{display:none;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--gold);color:#1a0d00;font:800 11px var(--b);letter-spacing:.04em}
+.post.next .nx{display:inline-block}
+@media (prefers-reduced-motion:reduce){.nowchip i{animation:none}}
+@media (max-width:680px){.tgbar{padding:10px 14px}.tgbar .dots{display:none}.tgbody{padding:16px 12px 4px}.composer{padding:8px 10px 8px 12px}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -830,27 +866,33 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
   <img class="gif" src="/assets/tg/gif/popcorn.webp" width="320" height="320" alt="Shiba GIF: Popcorn time" loading="lazy" decoding="async"/>
  </div>
  <div class="wall s2 rv" id="stk"></div>
+ <span class="tossh" id="tossh" hidden>Grab a sticker and throw it. Double-click to put them all back.</span>
  <div class="keys" style="justify-content:center"><button class="k"><i>/</i>stickers</button><button class="k"><i>/</i>gif</button><button class="k"><i>/</i>gif list</button><button class="k"><i>/</i>meme</button><button class="k"><i>/</i>hello</button><button class="k"><i>/</i>flags</button></div>
 </section>
 
 <section id="commands">
  <div class="sh rv"><span class="tag">Cheat sheet</span><h2>Every <em>command</em></h2><p>The same list you see when you type / in the group. Tap one to copy it.</p></div>
- <div class="cbox glass rv">
-  <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr" for="q">Search commands</label><input id="q" type="search" placeholder="Search, for example rank, shiba, price" autocomplete="off"/></div>
-  <div class="cgrid" id="cgrid"></div>
-  <p class="empty" id="empty">No command matches that. Try a shorter word.</p>
+ <div class="cbox glass tgwin rv">
+  <div class="tgbar"><svg class="bk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><img src="/assets/tg/art/avatar.webp" alt="" width="160" height="160"/><div><b>Project Freedom</b><small>group · bot commands</small></div><span class="dots" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span></div>
+  <div class="tgbody">
+   <div class="menuhd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Menu · tap a command to copy it</div>
+   <div class="cgrid" id="cgrid"></div>
+   <p class="empty" id="empty">No command matches that. Try a shorter word.</p>
+  </div>
+  <div class="composer"><svg class="clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5 12.5 20a5 5 0 0 1-7-7l9-9a3.3 3.3 0 0 1 4.7 4.7l-9 9a1.7 1.7 0 0 1-2.4-2.4L16 7.5"/></svg><span class="slash" aria-hidden="true">/</span><label class="sr" for="q">Filter commands</label><input id="q" type="search" placeholder="Type to filter, for example rank, shiba, price" autocomplete="off"/><span class="send" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 11.5 20.5 4l-3 16-5.5-5-3 3v-5l8-7-10 6z"/></svg></span></div>
  </div>
 </section>
 
 <section id="daily">
  <div class="sh rv"><span class="tag">The bot never sleeps</span><h2>Every day <em>in the group</em></h2><p>The bot keeps a rhythm, so there is always something new. Times are Serbia time.</p></div>
  <div class="ribbon glass rv" id="ribbon">
+  <div class="nowchip" aria-live="polite"><i aria-hidden="true"></i><span>Now in Serbia</span><b id="nowt">--:--</b><span id="nexts"></span></div>
   <div class="arc" aria-hidden="true"><svg viewBox="0 0 1000 120" preserveAspectRatio="none"><path id="arcP" d="M20 110 Q 500 -70 980 110"/></svg><div class="sun" id="sun"></div></div>
   <div class="posts">
-   <div class="post"><img src="/assets/tg/art/avatar.webp" alt=""/><div><span class="t">08:00 · morning</span><b>Good morning</b><span>A new animated scene every day.</span></div></div>
-   <div class="post"><img src="/assets/tg/art/avatar.webp" alt=""/><div><span class="t">13:00 · daytime</span><b>Tip of the day</b><span>One feature, explained in a minute.</span></div></div>
-   <div class="post"><img src="/assets/tg/art/avatar.webp" alt=""/><div><span class="t">18:00 · evening</span><b>Daily quiz</b><span>The right answer gives 10 flight hours.</span></div></div>
-   <div class="post"><img src="/assets/tg/art/avatar.webp" alt=""/><div><span class="t">00:00 · night</span><b>Night report</b><span>Supply and burn, and the day's top 10 shibas.</span></div></div>
+   <div class="post"><img src="/assets/tg/art/avatar.webp" alt=""/><div><span class="t">08:00 · morning</span><b>Good morning <span class="nx">NEXT</span></b><span>A new animated scene every day.</span></div></div>
+   <div class="post"><img src="/assets/tg/art/avatar.webp" alt=""/><div><span class="t">13:00 · daytime</span><b>Tip of the day <span class="nx">NEXT</span></b><span>One feature, explained in a minute.</span></div></div>
+   <div class="post"><img src="/assets/tg/art/avatar.webp" alt=""/><div><span class="t">18:00 · evening</span><b>Daily quiz <span class="nx">NEXT</span></b><span>The right answer gives 10 flight hours.</span></div></div>
+   <div class="post"><img src="/assets/tg/art/avatar.webp" alt=""/><div><span class="t">00:00 · night</span><b>Night report <span class="nx">NEXT</span></b><span>Supply and burn, and the day's top 10 shibas.</span></div></div>
   </div>
  </div>
  <div class="week">
@@ -940,7 +982,7 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
     const ms = nextSunday() - new Date(), parts = [[String(Math.floor(ms / 864e5)), "d"], [two(Math.floor(ms / 36e5) % 24), "h"], [two(Math.floor(ms / 6e4) % 60), "m"], [two(Math.floor(ms / 1e3) % 60), "s"]];
     const str = parts.map(p => p[0]).join("|");
     if (!cdEl.children.length || str.length !== cdPrev.length) cdEl.innerHTML = parts.map(([v, u]) => `<span class="u">${[...v].map(c => `<span class="d">${c}</span>`).join("")}<i>${u}</i></span>`).join("");
-    else { const ds = cdEl.querySelectorAll(".d"), chars = str.replace(/\|/g, ""); ds.forEach((d, i) => { if (d.textContent !== chars[i]) { d.textContent = chars[i]; if (!RM) { d.classList.remove("fl"); void d.offsetWidth; d.classList.add("fl"); } } }); }
+    else { const ds = cdEl.querySelectorAll(".d"), chars = str.replace(/\|/g, ""); ds.forEach((d, i) => { if (d.textContent !== chars[i]) { d.textContent = chars[i]; if (!RM) { d.classList.remove("flp"); void d.offsetWidth; d.classList.add("flp"); } } }); }
     cdPrev = str; cdEl.setAttribute("aria-label", `${parts[0][0]} days ${parts[1][0]} hours ${parts[2][0]} minutes until the Squadron of the Week`);
   };
   tick(); setInterval(tick, 1000);
@@ -971,6 +1013,28 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
   $("#stk").innerHTML = STK.map(([f, alt, star]) => animated.has(f) && alphaWebm && !RM
     ? `<video class="stkv ${star ? "star" : ""}" data-src="${A}stk/${f}.webm" poster="${A}stk/${f}.webp" muted loop playsinline preload="none" aria-label="Sticker: ${alt}" width="256" height="256"></video>`
     : `<img class="${star ? "star" : ""}" src="${A}stk/${f}.webp" alt="Sticker: ${alt}" width="256" height="256" loading="lazy" decoding="async"/>`).join("");
+
+  /* ---------- stickers: grab and throw (desktop) ---------- */
+  if (G && window.Draggable && matchMedia("(pointer:fine)").matches) {
+    const wall = $("#stk"); wall.classList.add("toss"); $("#tossh").hidden = false; let zt = 10;
+    const ds = Draggable.create([...wall.children], { type: "x,y", bounds: "#create", inertia: !!window.InertiaPlugin, edgeResistance: .65, zIndexBoost: false,
+      onPress() { this.target.style.zIndex = ++zt; G.to(this.target, { scale: 1.12, rotation: G.utils.random(-14, 14), duration: .25, ease: "back.out(3)" }); },
+      onRelease() { G.to(this.target, { scale: 1, duration: .35, ease: "back.out(2)" }); } });
+    wall.addEventListener("dblclick", () => G.to([...wall.children], { x: 0, y: 0, rotation: 0, duration: .7, stagger: .03, ease: "elastic.out(1,.6)", onComplete: () => ds.forEach(d => d.update()) }));
+  }
+
+  /* ---------- daily: real Serbia time and the next post ---------- */
+  const SLOTS = [[8, 0], [13, 1], [18, 2], [24, 3]];
+  const tick2 = () => {
+    const f = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Belgrade", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+    const h = +f.find(x => x.type === "hour").value % 24, m = +f.find(x => x.type === "minute").value, now = h * 60 + m;
+    const [nh, ni] = SLOTS.find(([sh]) => sh * 60 > now) || SLOTS[0];
+    let left = nh * 60 - now; if (left <= 0) left += 1440;
+    $("#nowt").textContent = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+    const posts = $$(".post"); posts.forEach((x, i) => x.classList.toggle("next", i === ni));
+    $("#nexts").textContent = `Next: ${posts[ni].querySelector("b").firstChild.textContent.trim()} in ${Math.floor(left / 60)} h ${left % 60} min`;
+  };
+  tick2(); setInterval(tick2, 30000);
 
   /* ---------- boarding pass: tear the stubs ---------- */
   const stubs = $$(".stub"), repass = $("#repass");
