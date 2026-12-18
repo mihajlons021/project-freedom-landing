@@ -4,16 +4,16 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Telegram Guide · Project Freedom</title>
-<meta name="description" content="Everything you can do in the Project Freedom Telegram group: BOSS Air Force ranks, squadrons, Catch the BOSS, Baby Shiba, games, memes, stickers and daily posts."/>
+<meta name="description" content="Everything you can do in the Project Freedom Telegram group: pilot ranks, squadrons, BOSS cards, your own Baby Shiba, games, memes and daily posts, with the command for each."/>
 <link rel="canonical" href="https://www.projectfreedom.fun/telegram"/>
-<meta name="theme-color" content="#05050e"/>
+<meta name="theme-color" content="#061224"/>
 <link rel="icon" href="/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" href="/favicon.png"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Project Freedom"/>
 <meta property="og:title" content="Telegram Guide · Project Freedom"/>
-<meta property="og:description" content="Ranks, squadrons, Baby Shiba, games, memes and more: everything in our Telegram group, in one place."/>
+<meta property="og:description" content="Ranks, squadrons, BOSS cards, Baby Shiba, games, memes: everything in our Telegram, in one place."/>
 <meta property="og:url" content="https://www.projectfreedom.fun/telegram"/>
 <meta property="og:image" content="https://www.projectfreedom.fun/og-image.jpg"/>
 <meta name="twitter:card" content="summary_large_image"/>
@@ -21,170 +21,347 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet"/>
 <style>
-:root{--pu:#9b30ff;--pu2:#c58bff;--gn:#7CFF2E;--gd:#ffd23f;--bg:#05030a;--card:rgba(17,12,30,.8);--line:rgba(155,48,255,.28);--tx:#eeeeff;--mut:rgba(214,214,240,.72)}
+:root{
+ --tg:#2AABEE;--tg2:#1D93D2;--cy:#3BF0FF;--vi:#8B5CFF;--pk:#FF4FD8;--gn:#7CFF2E;--gd:#FFD23F;
+ --bg:#050b18;--bg2:#081429;--card:rgba(12,24,48,.72);--line:rgba(42,171,238,.22);--tx:#EAF6FF;--mut:rgba(214,232,250,.72)
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:128px}
-body{font-family:'Rajdhani',sans-serif;font-weight:600;color:var(--tx);background:var(--bg);overflow-x:hidden;line-height:1.45;font-size:17px}
-body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
- background:radial-gradient(900px 600px at 85% -10%,rgba(155,48,255,.22),transparent 60%),radial-gradient(800px 500px at -10% 30%,rgba(124,255,46,.10),transparent 60%),radial-gradient(700px 500px at 60% 110%,rgba(155,48,255,.14),transparent 60%)}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{font:600 17px/1.45 'Rajdhani',sans-serif;color:var(--tx);background:var(--bg);overflow-x:hidden}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--gn);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-header{position:sticky;top:0;z-index:30;background:rgba(4,4,12,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.hbar{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
-.logo{text-decoration:none;font:700 13px 'Chakra Petch',sans-serif;letter-spacing:.3em;color:#fff;white-space:nowrap;display:flex;align-items:center;gap:10px}.logo img{width:30px;height:30px;border-radius:50%}
-.hbtns{display:flex;gap:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font:700 13px 'Chakra Petch',sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border:1px solid var(--line);color:var(--tx);background:rgba(155,48,255,.08);transition:transform .15s,background .15s,box-shadow .15s;white-space:nowrap}
-.btn:hover{background:rgba(155,48,255,.18)}
-.btn.main{background:var(--gn);border-color:transparent;color:#06070a}
-.btn.main:hover{transform:translateY(-1px);box-shadow:0 0 30px rgba(124,255,46,.45)}
-.btn.gn{color:#fff;background:transparent;box-shadow:inset 0 0 0 2px var(--pu)}
-.btn.gn:hover{background:rgba(155,48,255,.18)}
+/* ---------- living background ---------- */
+.sky{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(1200px 800px at 50% -20%,#0c2a52 0,var(--bg) 60%)}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:drift 22s ease-in-out infinite alternate}
+.blob.b1{width:620px;height:620px;left:-160px;top:-120px;background:var(--tg)}
+.blob.b2{width:520px;height:520px;right:-140px;top:20%;background:var(--vi);animation-duration:27s}
+.blob.b3{width:460px;height:460px;left:30%;bottom:-200px;background:#00c2ff;opacity:.35;animation-duration:31s}
+@keyframes drift{to{transform:translate(80px,60px) scale(1.15)}}
+.grid-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(42,171,238,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(42,171,238,.07) 1px,transparent 1px);background-size:56px 56px;-webkit-mask:radial-gradient(ellipse at 50% 0,#000 0,transparent 75%);mask:radial-gradient(ellipse at 50% 0,#000 0,transparent 75%)}
+.plane{position:fixed;z-index:-1;width:34px;height:34px;color:rgba(59,240,255,.35);animation:fly linear infinite;pointer-events:none}
+.plane.p1{top:18%;animation-duration:26s}.plane.p2{top:52%;animation-duration:34s;animation-delay:-12s;width:24px}.plane.p3{top:78%;animation-duration:40s;animation-delay:-25s;width:44px}
+@keyframes fly{from{transform:translate(-80px,40px) rotate(-8deg)}to{transform:translate(calc(100vw + 80px),-120px) rotate(-8deg)}}
 
-.hero{padding:64px 0 28px;text-align:center}
-.eye{font:700 13px 'Chakra Petch',sans-serif;letter-spacing:.5em;color:var(--gn);margin-bottom:14px}
-h1{font:400 clamp(3rem,10vw,7.2rem)/.92 'Anton',sans-serif;text-transform:uppercase;letter-spacing:.01em;color:#ececec}
-h1 span{color:var(--gn);text-shadow:0 0 34px rgba(124,255,46,.35)}
-.lead{max-width:680px;margin:16px auto 0;color:var(--mut);font-size:1.15rem}
-.hero .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
-.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
-.stat{min-width:120px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
-.stat b{display:block;font:400 2rem/1 'Anton',sans-serif;color:var(--gn)}
-.stat span{font-size:.92rem;color:var(--mut)}
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:40;background:rgba(5,11,24,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 13px 'Chakra Petch',sans-serif;letter-spacing:.28em;white-space:nowrap}
+.logo img{width:32px;height:32px;border-radius:50%;box-shadow:0 0 0 2px var(--tg)}
+.logo em{font-style:normal;color:var(--tg);letter-spacing:.2em}
+.hbtns{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border-radius:14px;font:700 13px 'Chakra Petch',sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--tx);border:1px solid var(--line);background:rgba(42,171,238,.08);transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap}
+.btn:hover{background:rgba(42,171,238,.18);transform:translateY(-2px)}
+.btn.tg{background:linear-gradient(135deg,#37BBFE,#1D93D2);border:0;color:#fff;box-shadow:0 10px 30px -8px rgba(42,171,238,.8)}
+.btn.tg:hover{box-shadow:0 14px 40px -6px rgba(42,171,238,1)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.big{min-height:56px;padding:0 26px;font-size:14px}
 
-.tools{position:sticky;top:60px;z-index:20;background:rgba(4,4,12,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:56px 0 30px}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:999px;background:rgba(42,171,238,.12);border:1px solid rgba(42,171,238,.4);font:700 12px 'Chakra Petch',sans-serif;letter-spacing:.2em;color:#bfe9ff}
+.badge i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--tg)}
+.badge i svg{width:16px;height:16px;color:#fff}
+h1{margin:18px 0 14px;font:400 clamp(3.2rem,8.4vw,7rem)/.9 'Anton',sans-serif;text-transform:uppercase;letter-spacing:.005em}
+h1 .gr{display:block;background:linear-gradient(90deg,#37BBFE,var(--cy),#9a7bff,#37BBFE);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+.lead{font-size:1.2rem;color:var(--mut);max-width:560px}
+.hcta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.mini{display:flex;flex-wrap:wrap;gap:22px;margin-top:30px}
+.mini div b{display:block;font:400 2.3rem/1 'Anton',sans-serif;background:linear-gradient(180deg,#fff,#8fdcff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mini div span{font-size:.9rem;color:var(--mut);letter-spacing:.04em}
+
+/* phone with a live chat */
+.phone{position:relative;justify-self:center;width:min(380px,100%);aspect-ratio:9/17.5;border-radius:44px;padding:12px;background:linear-gradient(160deg,#20324f,#0b1427);box-shadow:0 40px 120px -20px rgba(42,171,238,.55),inset 0 0 0 2px rgba(255,255,255,.08);animation:hover 6s ease-in-out infinite}
+@keyframes hover{50%{transform:translateY(-12px)}}
+.screen{position:relative;height:100%;border-radius:34px;overflow:hidden;background:#0e1621 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M10 20l6-6M50 60l8 2M60 18c4 2 4 6 0 8M20 58c3-3 6-3 8 0' stroke='%23ffffff' stroke-opacity='.05' stroke-width='2' fill='none'/%3E%3C/svg%3E");display:flex;flex-direction:column}
+.chead{display:flex;align-items:center;gap:10px;padding:16px 14px 12px;background:#17212b;border-bottom:1px solid rgba(0,0,0,.4)}
+.chead img{width:40px;height:40px;border-radius:50%}
+.chead b{display:block;font:700 15px 'Chakra Petch',sans-serif}
+.chead span{font-size:13px;color:#6ab3f3}
+.chat{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:12px;overflow:hidden}
+.msg{max-width:84%;padding:8px 11px 6px;border-radius:16px;font:500 14.5px/1.35 'Rajdhani',sans-serif;opacity:0;transform:translateY(14px) scale(.96);transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1.3)}
+.msg.in{opacity:1;transform:none}
+.msg.me{align-self:flex-end;background:#2b5278;border-bottom-right-radius:5px;font:700 15px 'Chakra Petch',sans-serif;color:#d9f1ff}
+.msg.bot{align-self:flex-start;background:#182533;border-bottom-left-radius:5px}
+.msg.bot .who{display:block;font:700 12.5px 'Chakra Petch',sans-serif;color:#6ab3f3;margin-bottom:2px}
+.msg img{display:block;width:100%;height:150px;object-fit:cover;object-position:50% 28%;border-radius:10px;margin:4px 0 6px}
+.msg .kb{display:block;margin-top:6px;padding:7px;border-radius:9px;text-align:center;background:rgba(106,179,243,.18);color:#bfe3ff;font:700 13px 'Chakra Petch',sans-serif}
+.typing{align-self:flex-start;display:none;gap:4px;padding:10px 12px;border-radius:14px;background:#182533}
+.typing.on{display:flex}
+.typing i{width:7px;height:7px;border-radius:50%;background:#6ab3f3;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-4px);opacity:.4}}
+.cinput{display:flex;align-items:center;gap:8px;margin:0 10px 12px;padding:10px 14px;border-radius:22px;background:#17212b;color:#7f91a4;font-size:14px}
+.cinput b{color:#d9f1ff;font:700 15px 'Chakra Petch',sans-serif}
+.cinput i{margin-left:auto;width:30px;height:30px;border-radius:50%;background:var(--tg);display:grid;place-items:center}
+.cinput i svg{width:15px;height:15px;color:#fff}
+
+/* ---------- command marquee ---------- */
+.marquee{position:relative;overflow:hidden;padding:16px 0;margin:22px 0 0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:12px;width:max-content;animation:slide 50s linear infinite}
+.track.rev{animation-direction:reverse;margin-top:12px;animation-duration:60s}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- THE command pill ---------- */
+.cmd{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 14px;border:0;border-radius:12px;cursor:pointer;
+ font:700 16px 'Chakra Petch',monospace;letter-spacing:.02em;color:#03121f;
+ background:linear-gradient(135deg,#5BD2FF,var(--cy));box-shadow:0 0 0 1px rgba(255,255,255,.35) inset,0 8px 24px -8px rgba(59,240,255,.9);transition:transform .18s,box-shadow .18s,filter .18s;white-space:nowrap}
+.cmd::before{content:"";width:0;height:0}
+.cmd .sl{color:var(--pk);font-weight:700;margin-right:-6px;text-shadow:0 0 1px rgba(0,0,0,.2)}
+.cmd .what{font:600 14px 'Rajdhani',sans-serif;color:rgba(3,18,31,.72)}
+.cmd svg{width:15px;height:15px;opacity:.55}
+.cmd:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 0 0 1px rgba(255,255,255,.6) inset,0 12px 34px -6px rgba(59,240,255,1);filter:saturate(1.2)}
+.cmd.ok{background:linear-gradient(135deg,var(--gn),#c8ff6a)}
+.cmds{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+
+/* ---------- sticky section nav ---------- */
+.tools{position:sticky;top:62px;z-index:30;background:rgba(5,11,24,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-block:1px solid var(--line);margin-top:26px}
 .tbar{display:flex;gap:10px;align-items:center;padding:10px 0}
-.search{flex:0 0 260px;position:relative}
-.search input{width:100%;min-height:44px;padding:0 14px 0 40px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--tx);font:600 1rem 'Rajdhani',sans-serif}
-.search input::placeholder{color:rgba(214,214,240,.5)}
-.search svg{position:absolute;left:12px;top:50%;translate:0 -50%;opacity:.6}
+.search{flex:0 0 270px;position:relative}
+.search input{width:100%;min-height:46px;padding:0 14px 0 42px;border-radius:14px;border:1px solid rgba(42,171,238,.4);background:rgba(42,171,238,.08);color:var(--tx);font:600 16px 'Rajdhani',sans-serif}
+.search input::placeholder{color:rgba(200,230,255,.55)}
+.search svg{position:absolute;left:14px;top:50%;translate:0 -50%;width:18px;color:var(--tg)}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-weight:700;text-decoration:none;color:var(--mut);white-space:nowrap;transition:color .15s,background .15s}
-.chip:hover,.chip.on{color:#fff;background:rgba(155,48,255,.2)}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 15px;border-radius:999px;font-weight:700;text-decoration:none;color:var(--mut);border:1px solid transparent;transition:all .2s}
+.chip:hover{color:#fff;background:rgba(42,171,238,.12)}
+.chip.on{color:#03121f;background:linear-gradient(135deg,#5BD2FF,var(--cy))}
 
-section{padding:46px 0 10px}
-.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
-h2{font:400 clamp(2rem,5vw,3.2rem)/1 'Anton',sans-serif;text-transform:uppercase;letter-spacing:.01em}
-h2 small{display:block;font:700 12px 'Chakra Petch',sans-serif;letter-spacing:.4em;color:var(--gn);margin-bottom:8px}
-.sh p{color:var(--mut);max-width:520px}
+/* ---------- sections ---------- */
+section{padding:84px 0 0}
+.sh{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:end;margin-bottom:28px}
+.num{grid-row:span 2;font:400 clamp(4rem,9vw,7rem)/.8 'Anton',sans-serif;color:transparent;-webkit-text-stroke:2px rgba(42,171,238,.55)}
+.kick{font:700 12px 'Chakra Petch',sans-serif;letter-spacing:.42em;color:var(--cy)}
+h2{font:400 clamp(2.1rem,5.2vw,3.6rem)/1 'Anton',sans-serif;text-transform:uppercase}
+.sub{grid-column:2;color:var(--mut);max-width:640px;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
 .grid>*{min-width:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.card{min-width:0;position:relative;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:20px;transition:border-color .2s,transform .2s}
-.card:hover{border-color:rgba(155,48,255,.5)}
-.card .ic{font-size:1.7rem;line-height:1;margin-bottom:10px}
-.card h3{font:700 1.2rem 'Chakra Petch',sans-serif;letter-spacing:.02em;margin-bottom:8px}
+.card{position:relative;min-width:0;padding:24px;border-radius:24px;background:var(--card);border:1px solid var(--line);overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+.card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(135deg,transparent 30%,rgba(59,240,255,.7),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 60px -24px rgba(42,171,238,.6)}
+.card:hover::after{opacity:1}
+.ic{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;font-size:28px;margin-bottom:14px;background:linear-gradient(135deg,rgba(42,171,238,.35),rgba(139,92,255,.35));box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.card h3{font:700 1.3rem 'Chakra Petch',sans-serif;margin-bottom:8px}
 .card p,.card li{color:var(--mut)}
-.card ul{list-style:none;display:grid;gap:6px;margin-top:8px}
-.card li{padding-left:18px;position:relative}
-.card li::before{content:'';position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--gn)}
-.card.wide{grid-column:1/-1}
-.cmds{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.cmd{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:9px;border:1px solid rgba(124,255,46,.35);background:rgba(124,255,46,.08);color:var(--gn);font:700 15px 'Chakra Petch',monospace;cursor:pointer;transition:background .15s}
-.cmd:hover{background:rgba(124,255,46,.18)}
-.cmd .what{color:var(--mut);font-weight:600}
-.cmd.ok{background:var(--gn);color:#06070a}
-.cmd.ok .what{color:#06070a}
-.tag{display:inline-block;font:700 11px 'Chakra Petch',sans-serif;letter-spacing:.2em;padding:5px 9px;border-radius:6px;background:rgba(251,191,36,.14);color:var(--gd);margin-bottom:10px}
-.tag.new{background:rgba(124,255,46,.15);color:var(--gn)}
-.tag.soon{background:rgba(255,255,255,.08);color:var(--mut)}
+.card ul{list-style:none;display:grid;gap:8px;margin-top:6px}
+.card li{position:relative;padding-left:22px}
+.card li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:3px;background:linear-gradient(135deg,var(--tg),var(--cy));transform:rotate(45deg)}
+.card li b,.card p b{color:#fff}
+.tag{display:inline-block;margin-bottom:12px;padding:5px 10px;border-radius:8px;font:700 11px 'Chakra Petch',sans-serif;letter-spacing:.2em}
+.tag.new{background:var(--pk);color:#fff;box-shadow:0 0 24px rgba(255,79,216,.6);animation:pulse 2s infinite}
+.tag.soon{background:rgba(255,255,255,.1);color:var(--mut)}
+@keyframes pulse{50%{box-shadow:0 0 6px rgba(255,79,216,.3)}}
+.span2{grid-column:span 2}
+.full{grid-column:1/-1}
+.g4{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.bsplit{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:center}
+.bsplit>*{min-width:0}
 
-.ranks{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;margin-top:14px}
-.rank{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
-.rank i{font-style:normal;font-size:1.3rem}
-.rank b{display:block;font-weight:700;line-height:1.1}
-.rank span{font-size:.88rem;color:var(--mut)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.step{position:relative;padding:24px 20px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.step::before{counter-increment:s;content:"0" counter(s);display:block;font:400 2.6rem/1 'Anton',sans-serif;background:linear-gradient(135deg,var(--tg),var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}
+.step h3{font:700 1.15rem 'Chakra Petch',sans-serif;margin-bottom:6px}
+.step p{color:var(--mut)}
+.step .cmds{margin-top:12px}
 
-.stages{display:flex;gap:6px;margin-top:16px;overflow-x:auto;padding-bottom:4px}
-.stage{flex:1 0 108px;text-align:center;padding:10px 6px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
-.stage img{width:84px;height:116px;object-fit:contain;display:block;margin:0 auto 6px}
-.stage b{display:block;font-weight:700;line-height:1.1}
-.stage span{font-size:.85rem;color:var(--mut)}
-.shiba{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center}
-.shiba .pic{border-radius:16px;overflow:hidden;border:1px solid var(--line);max-width:340px;justify-self:center}
-.shiba .pic img{display:block;width:100%;height:auto}
+/* ranks ladder */
+.ladder{display:grid;gap:7px;margin-top:6px}
+.rk{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:10px}
+.rk i{font-style:normal;font-size:20px;text-align:center}
+.rk .bar{position:relative;height:30px;border-radius:9px;background:rgba(255,255,255,.05);overflow:hidden}
+.rk .bar span{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:9px;background:linear-gradient(90deg,var(--tg),var(--cy));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.rk .bar b{position:relative;z-index:1;display:block;padding:4px 10px;font:700 14px 'Chakra Petch',sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.rk em{font-style:normal;font:700 13px 'Chakra Petch',sans-serif;color:var(--mut);min-width:64px;text-align:right}
+.lic{display:block;border-radius:18px;width:100%;box-shadow:0 30px 60px -20px rgba(0,0,0,.8);transform:perspective(900px) rotateY(-10deg) rotateX(4deg);transition:transform .6s}
+.lic:hover{transform:perspective(900px) rotateY(0) rotateX(0)}
 
-.steps{counter-reset:s;display:grid;gap:10px;margin-top:12px}
-.steps li{list-style:none;counter-increment:s;padding-left:44px;position:relative;color:var(--mut)}
-.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 14px 'Chakra Petch',sans-serif;background:rgba(155,48,255,.35);color:#fff}
+/* squadrons */
+.sq{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.sq div{padding:16px 10px;border-radius:16px;text-align:center;font:700 15px 'Chakra Petch',sans-serif}
+.sq div span{display:block;font-size:30px;margin-bottom:4px}
+.sq .f{background:linear-gradient(160deg,#ff9a3c33,#ff5a3c22);border:1px solid #ff9a3c66}
+.sq .v{background:linear-gradient(160deg,#36e07a33,#1aa35b22);border:1px solid #36e07a66}
+.sq .p{background:linear-gradient(160deg,#b28cff33,#6a3cff22);border:1px solid #b28cff66}
+.sq .t{background:linear-gradient(160deg,#ffe14d33,#ffb81c22);border:1px solid #ffe14d66}
 
-.day{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:6px}
-.slot{padding:14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
-.slot b{display:block;font:700 12px 'Chakra Petch',sans-serif;letter-spacing:.2em;color:var(--gd);margin-bottom:4px}
+/* BOSS card fan */
+.fan{position:relative;height:340px;display:grid;place-items:center}
+.fan img{position:absolute;width:190px;border-radius:18px;box-shadow:0 24px 50px -12px rgba(0,0,0,.8);transition:transform .7s cubic-bezier(.2,.9,.3,1.2)}
+.fan img:nth-child(1){transform:rotate(-4deg)}
+.fan img:nth-child(2){transform:rotate(-2deg)}
+.fan img:nth-child(3){transform:rotate(0)}
+.fan img:nth-child(4){transform:rotate(2deg)}
+.fan img:nth-child(5){transform:rotate(4deg)}
+.fan.open img:nth-child(1){transform:translateX(-210px) rotate(-14deg) translateY(30px)}
+.fan.open img:nth-child(2){transform:translateX(-105px) rotate(-7deg) translateY(8px)}
+.fan.open img:nth-child(3){transform:translateY(-10px) scale(1.06);z-index:2}
+.fan.open img:nth-child(4){transform:translateX(105px) rotate(7deg) translateY(8px)}
+.fan.open img:nth-child(5){transform:translateX(210px) rotate(14deg) translateY(30px)}
 
-.note{margin:34px 0 0;padding:16px 18px;border-radius:14px;border:1px dashed rgba(251,191,36,.4);background:rgba(251,191,36,.06);color:#fde7a6}
+/* shiba */
+.growth{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;margin-top:22px;padding:22px 10px 0;border-radius:22px;background:linear-gradient(180deg,transparent,rgba(42,171,238,.12));overflow-x:auto}
+.stage{flex:1 0 110px;text-align:center;opacity:0;transform:translateY(30px) scale(.8);transition:opacity .5s,transform .6s cubic-bezier(.2,.9,.3,1.4)}
+.growth.in .stage{opacity:1;transform:none}
+.stage img{display:block;margin:0 auto 8px;object-fit:contain;filter:drop-shadow(0 12px 18px rgba(0,0,0,.5))}
+.stage:nth-child(1) img{height:96px}.stage:nth-child(2) img{height:112px}.stage:nth-child(3) img{height:128px}.stage:nth-child(4) img{height:144px}.stage:nth-child(5) img{height:160px}.stage:nth-child(6) img{height:178px}
+.stage b{display:block;font:700 15px 'Chakra Petch',sans-serif}
+.stage span{display:inline-block;margin:4px 0 14px;padding:2px 9px;border-radius:999px;font:700 12px 'Chakra Petch',sans-serif;background:rgba(59,240,255,.15);color:var(--cy)}
+.stage:last-child b{color:var(--gd)}
+.split{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:center}
+.split>*{min-width:0}
+.olist{counter-reset:o;display:grid;gap:12px;list-style:none}
+.olist li{counter-increment:o;position:relative;padding-left:46px;color:var(--mut)}
+.olist li::before{transform:none;content:counter(o);position:absolute;left:0;top:-3px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 15px 'Chakra Petch',sans-serif;color:#03121f;background:linear-gradient(135deg,#5BD2FF,var(--cy))}
+.olist li b{color:#fff}
+.shcard{display:block;width:100%;max-width:340px;margin:0 auto;border-radius:20px;box-shadow:0 30px 70px -20px rgba(42,171,238,.6);animation:hover 7s ease-in-out infinite}
+
+/* daily timeline */
+.day{display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:center}
+.day>*{min-width:0}
+.tl{position:relative;display:grid;gap:12px;padding-left:28px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--gd),var(--tg),var(--vi),#1b2a52)}
+.slot{position:relative;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.slot::before{content:"";position:absolute;left:-25px;top:18px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--cy)}
+.slot b{display:block;font:700 12px 'Chakra Petch',sans-serif;letter-spacing:.24em;color:var(--cy);margin-bottom:3px}
+.vid{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px -20px rgba(0,0,0,.8)}
+.vid video{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#000}
+.vid figcaption{position:absolute;right:12px;top:12px;padding:6px 10px;border-radius:10px;background:rgba(5,11,24,.75);font:700 12px 'Chakra Petch',sans-serif;letter-spacing:.12em}
+
+.note{margin-top:26px;padding:16px 20px;border-radius:16px;background:linear-gradient(90deg,rgba(255,210,63,.14),rgba(255,210,63,.04));border:1px solid rgba(255,210,63,.4);color:#ffe9a6;font-weight:700}
 .empty{display:none;text-align:center;color:var(--mut);padding:40px 0}
 .hide{display:none!important}
 
-.final{margin:56px 0 0;padding:34px 22px;text-align:center;border-radius:22px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(124,58,237,.28),rgba(124,255,46,.10))}
-.final h2{margin-bottom:10px}
-.final p{color:var(--mut);margin-bottom:20px}
-.final .cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-footer{padding:36px 0 46px;text-align:center;color:rgba(214,214,240,.5);font-size:.95rem}
-footer a{color:var(--mut)}
+.final{position:relative;margin:96px 0 0;padding:56px 24px;text-align:center;border-radius:32px;overflow:hidden;background:linear-gradient(135deg,#1580c4,#2AABEE 45%,#7d5cff)}
+.final::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 24 24'%3E%3Cpath d='M21.5 3.6 2.9 10.8c-1.3.5-1.2 1.3-.2 1.6l4.8 1.5 1.8 5.6c.2.7.4.9.9.9s.7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.1c.3-1.3-.5-1.9-1.4-1.5z' fill='%23ffffff' fill-opacity='.07'/%3E%3C/svg%3E");background-size:120px}
+.final h2{position:relative;font-size:clamp(2.4rem,6vw,4.6rem)}
+.final p{position:relative;color:rgba(255,255,255,.9);font-size:1.15rem;margin:10px 0 24px}
+.final .hcta{position:relative;justify-content:center;margin:0}
+.final .btn.tg{background:#fff;color:#1580c4;box-shadow:0 16px 40px -10px rgba(0,0,0,.5)}
+.final .btn:not(.tg){border-color:rgba(255,255,255,.6);color:#fff;background:rgba(255,255,255,.12)}
+footer{padding:40px 0 50px;text-align:center;color:rgba(214,232,250,.55)}
+footer a{color:var(--mut);margin:0 8px}
 
-@media (max-width:760px){
- body{font-size:16px}
- .hbtns .btn:not(.main){display:none}
- .hbtns .lg{display:none}
- .logo{letter-spacing:.18em;font-size:12px}
- .tbar{flex-direction:column;align-items:stretch;gap:8px}
- .search{flex:none}
- html{scroll-padding-top:176px}
- .shiba{grid-template-columns:1fr}
- .grid{grid-template-columns:1fr}
- .hero{padding:40px 0 20px}
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+#toast{position:fixed;left:50%;bottom:24px;z-index:60;translate:-50% 20px;padding:12px 18px;border-radius:14px;background:#0d2240;border:1px solid var(--tg);font:700 15px 'Chakra Petch',sans-serif;opacity:0;pointer-events:none;transition:all .25s}
+#toast.on{opacity:1;translate:-50% 0}
+
+@media (max-width:980px){
+ .hero{grid-template-columns:1fr;text-align:center;padding-top:36px}
+ .hero .lead{margin:0 auto}.hcta,.mini{justify-content:center}
+ .phone{width:min(330px,88vw)}
+ .steps{grid-template-columns:1fr 1fr}
+ .split,.day,.bsplit{grid-template-columns:1fr}
+ .span2{grid-column:auto}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (max-width:640px){
+ body{font-size:16px}
+ .hbtns .btn:not(.tg){display:none}.hbtns .lg{display:none}
+ .logo{font-size:11px;letter-spacing:.16em}.logo em{display:none}
+ .tbar{flex-direction:column;align-items:stretch;gap:8px}.search{flex:none}
+ html{scroll-padding-top:180px}
+ .steps{grid-template-columns:1fr}
+ .sq{grid-template-columns:1fr 1fr}
+ .sh{grid-template-columns:1fr}.num{grid-row:auto;font-size:3.4rem}.sub{grid-column:1}
+ .fan{height:280px}.fan img{width:140px}
+ .fan.open img:nth-child(1){transform:translateX(-100px) rotate(-14deg) translateY(26px)}
+ .fan.open img:nth-child(2){transform:translateX(-50px) rotate(-7deg) translateY(8px)}
+ .fan.open img:nth-child(4){transform:translateX(50px) rotate(7deg) translateY(8px)}
+ .fan.open img:nth-child(5){transform:translateX(100px) rotate(14deg) translateY(26px)}
+ .card{padding:20px}
+ .shcard{max-width:240px}
+ h1{font-size:clamp(2.9rem,14vw,4rem)}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .rv,.stage,.msg{opacity:1!important;transform:none!important}
+}
 </style>
 </head>
 <body>
+<div class="sky" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="grid-bg" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pl" viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 3.6 2.9 10.8c-1.3.5-1.2 1.3-.2 1.6l4.8 1.5 1.8 5.6c.2.7.4.9.9.9s.7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.1c.3-1.3-.5-1.9-1.4-1.5zM17 7.6l-8.3 7.5-.3 3.4-1.6-4.9 9.5-6c.4-.3.8 0 .7 0z"/></symbol>
+<symbol id="cp" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M9 9h10v10H9zM5 15V5h10"/></symbol></svg>
+<svg class="plane p1" aria-hidden="true"><use href="#pl"/></svg><svg class="plane p2" aria-hidden="true"><use href="#pl"/></svg><svg class="plane p3" aria-hidden="true"><use href="#pl"/></svg>
+
 <header>
  <div class="wrap hbar">
-  <a class="logo" href="/" aria-label="Project Freedom home"><img src="/assets/pf/skull.webp" alt="" width="30" height="30"/>PROJECT FREEDOM</a>
+  <a class="logo" href="/" aria-label="Project Freedom home"><img src="/assets/pf/skull.webp" alt="" width="32" height="32"/>PROJECT FREEDOM <em>· TELEGRAM</em></a>
   <div class="hbtns">
    <a class="btn" href="/">Home</a>
    <a class="btn" href="/#gamesgrid">Games</a>
-   <a class="btn main" href="https://t.me/DGNprojectfreedom" rel="noopener">Join<span class="lg"> the group</span></a>
+   <a class="btn tg" href="https://t.me/DGNprojectfreedom" rel="noopener"><svg><use href="#pl"/></svg>Join<span class="lg"> the group</span></a>
   </div>
  </div>
 </header>
 
 <main>
-<div class="wrap hero">
- <div class="eye">TELEGRAM GUIDE</div>
- <h1>Everything in<br><span>our Telegram</span></h1>
- <p class="lead">Ranks, squadrons, collectible cards, your own Baby Shiba, games, memes and a daily rhythm. Here is all of it in one place, with the command for each.</p>
- <div class="cta">
-  <a class="btn main" href="https://t.me/DGNprojectfreedom" rel="noopener">Join the group</a>
-  <a class="btn" href="https://t.me/ProjectFreedomRaidBot?start=shiba" rel="noopener">Open the bot</a>
+<div class="wrap">
+ <div class="hero">
+  <div>
+   <span class="badge"><i><svg><use href="#pl"/></svg></i>THE OFFICIAL TELEGRAM GUIDE</span>
+   <h1>Your crew lives on <span class="gr">Telegram</span></h1>
+   <p class="lead">Ranks and flight hours, four squadrons, BOSS cards to catch, your own Baby Shiba, games, memes and a daily rhythm. Everything is right here, with the command for each.</p>
+   <div class="hcta">
+    <a class="btn tg big" href="https://t.me/DGNprojectfreedom" rel="noopener"><svg><use href="#pl"/></svg>Join @DGNprojectfreedom</a>
+    <a class="btn big" href="https://t.me/ProjectFreedomRaidBot?start=shiba" rel="noopener">🤖 Open the bot</a>
+   </div>
+   <div class="mini" aria-label="At a glance">
+    <div><b>9</b><span>pilot ranks</span></div>
+    <div><b>4</b><span>squadrons</span></div>
+    <div><b>26</b><span>badges</span></div>
+    <div><b>20</b><span>BOSS cards</span></div>
+    <div><b>6</b><span>shiba stages</span></div>
+   </div>
+  </div>
+
+  <div class="phone" aria-label="A preview of the group chat">
+   <div class="screen">
+    <div class="chead"><img src="/assets/pf/skull.webp" alt=""/><div><b>Project Freedom</b><span>bot is typing…</span></div></div>
+    <div class="chat" id="chat" aria-hidden="true">
+     <div class="msg me" data-t="0">/shiba</div>
+     <div class="msg bot" data-t="1"><span class="who">Project Freedom Bot</span><img src="/assets/tg/card.webp" alt="" width="640" height="640"/>🐕 <b>Ana's shiba Luna</b><br>🪖 Soldier · 🔥 9-day streak</div>
+     <div class="msg bot" data-t="1"><span class="who">Project Freedom Bot</span>🎯 <b>A mystery BOSS flies by!</b> First to catch it keeps the card.<span class="kb">🎯 CATCH</span></div>
+     <div class="msg me" data-t="0">/rank</div>
+     <div class="msg bot" data-t="1"><span class="who">Project Freedom Bot</span>⭐ <b>Squadron Leader</b><br>642 flight hours · 🔥 12-day streak</div>
+    </div>
+    <div class="typing" id="typing"><i></i><i></i><i></i></div>
+    <div class="cinput"><b id="typed">/</b><i><svg><use href="#pl"/></svg></i></div>
+   </div>
+  </div>
  </div>
- <div class="stats" aria-label="At a glance">
-  <div class="stat"><b>9</b><span>pilot ranks</span></div>
-  <div class="stat"><b>4</b><span>squadrons</span></div>
-  <div class="stat"><b>26</b><span>badges</span></div>
-  <div class="stat"><b>20</b><span>BOSS cards</span></div>
-  <div class="stat"><b>6</b><span>shiba stages</span></div>
- </div>
+</div>
+
+<div class="marquee" aria-hidden="true">
+ <div class="track" id="t1"></div>
+ <div class="track rev" id="t2"></div>
 </div>
 
 <div class="tools">
  <div class="wrap tbar">
-  <label class="search"><span class="hide">Search</span>
-   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-   <input id="q" type="search" placeholder="Search a feature or /command" autocomplete="off" aria-label="Search the guide"/>
+  <label class="search"><span class="sr">Search the guide</span>
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+   <input id="q" type="search" placeholder="Search a feature or /command" autocomplete="off"/>
   </label>
   <nav class="chips" aria-label="Sections">
-   <a class="chip" href="#start">Start</a>
-   <a class="chip" href="#airforce">Air Force</a>
-   <a class="chip" href="#boss">BOSS</a>
-   <a class="chip" href="#shiba">Baby Shiba</a>
-   <a class="chip" href="#games">Games</a>
-   <a class="chip" href="#create">Create</a>
-   <a class="chip" href="#info">Info</a>
-   <a class="chip" href="#daily">Every day</a>
-   <a class="chip" href="#safe">Stay safe</a>
+   <a class="chip" href="#start">🚀 Start</a>
+   <a class="chip" href="#airforce">✈️ Air Force</a>
+   <a class="chip" href="#boss">🎯 BOSS</a>
+   <a class="chip" href="#shiba">🐶 Baby Shiba</a>
+   <a class="chip" href="#games">🎮 Games</a>
+   <a class="chip" href="#create">🎨 Create</a>
+   <a class="chip" href="#info">📊 Info</a>
+   <a class="chip" href="#daily">☀️ Every day</a>
+   <a class="chip" href="#safe">🛡️ Stay safe</a>
   </nav>
  </div>
 </div>
@@ -192,93 +369,95 @@ footer a{color:var(--mut)}
 <div class="wrap">
 
 <section id="start" data-s>
- <div class="sh"><h2><small>FIRST STEPS</small>New here? Start like this</h2></div>
- <div class="grid">
-  <div class="card" data-k="join hello flag guide start">
-   <div class="ic">👋</div><h3>Your first minute</h3>
-   <ol class="steps">
-    <li>Join the group and say hi. Your first message starts your pilot career.</li>
-    <li>Type <b>/hello</b> and pick your country. The shiba waves your flag and it goes on the Squad Board.</li>
-    <li>Type <b>/squadron</b> and join a team.</li>
-    <li>Type <b>/shiba</b> and adopt your own Baby Shiba.</li>
-   </ol>
-   <div class="cmds"><button class="cmd">/hello</button><button class="cmd">/squadron</button><button class="cmd">/shiba</button></div>
-  </div>
-  <div class="card" data-k="guide help commands all saturday">
-   <div class="ic">📘</div><h3>The official guide in the chat</h3>
-   <p>Type /guide any time to get the full guide in the group. Every Saturday the bot posts every command in one message.</p>
-   <div class="cmds"><button class="cmd">/guide</button></div>
-  </div>
-  <div class="card" data-k="new what's new buy alerts supply drops lounge">
-   <span class="tag new">NEW</span>
-   <div class="ic">🪂</div><h3>Buy alerts and supply drops</h3>
-   <p>Our own bot posts new $FREEDOM buys, each with a link to the chain. After every buy our soldiers get food, ammunition, missiles or a full air strike, as a short animation.</p>
+ <div class="sh rv"><div class="num">01</div><div class="kick">FIRST STEPS</div><h2>New here? Start like this</h2></div>
+ <div class="steps" data-k="join hello flag squadron shiba start first">
+  <div class="step rv"><h3>Say hi 👋</h3><p>Join the group and write your first message. Your pilot career starts right there.</p></div>
+  <div class="step rv"><h3>Wave your flag 🏳️</h3><p>Pick your country. The shiba waves your flag and it goes on the Squad Board.</p><div class="cmds"><button class="cmd">/hello</button></div></div>
+  <div class="step rv"><h3>Pick a team 🏁</h3><p>Join one of four squadrons. Your hours count for your team.</p><div class="cmds"><button class="cmd">/squadron</button></div></div>
+  <div class="step rv"><h3>Adopt a shiba 🐶</h3><p>Get your own Baby Shiba and raise it into a Warrior.</p><div class="cmds"><button class="cmd">/shiba</button></div></div>
+ </div>
+ <div class="grid" style="margin-top:16px">
+  <div class="card rv" data-k="guide help commands all saturday"><div class="ic">📘</div><h3>The whole guide in the chat</h3><p>Type /guide any time. Every Saturday the bot posts every command in one message.</p><div class="cmds"><button class="cmd">/guide</button></div></div>
+  <div class="card rv span2" data-k="new buy alerts supply drops air strike">
+   <span class="tag new">NEW</span><div class="ic">🪂</div><h3>Buy alerts and supply drops</h3>
+   <p>Our own bot posts every new $FREEDOM buy with a link to the chain. After each buy our soldiers get food, ammunition, missiles or a full air strike, as a short animation.</p>
   </div>
  </div>
 </section>
 
 <section id="airforce" data-s>
- <div class="sh"><h2><small>BOSS AIR FORCE</small>Fly, rank up, collect</h2><p>Chat, play and help others to log flight hours. Hours give you a rank, a pilot license and badges.</p></div>
+ <div class="sh rv"><div class="num">02</div><div class="kick">BOSS AIR FORCE</div><h2>Fly. Rank up. Collect.</h2><p class="sub">Chat, play and help others to log flight hours. Hours give you a rank, a pilot license and badges.</p></div>
  <div class="grid">
-  <div class="card" data-k="hours flight earn chat streak quiz wingman reply fuel tank">
+  <div class="card rv" data-k="hours flight earn chat streak quiz wingman reply fuel tank">
    <div class="ic">⏱️</div><h3>How you earn flight hours</h3>
    <ul>
-    <li>Chat: 1 hour, at most once a minute</li>
-    <li>First message of the day: a bonus that grows with your streak</li>
-    <li>Right answer in the daily quiz: 10 hours</li>
-    <li>/games in the group: 20 hours for a win, 10 for a new best run (up to 100 a day)</li>
-    <li>Wingman: reply to another pilot and you both get 2 hours, or 5 if they joined today</li>
-    <li>Missed a day? A fuel tank saves your streak. Every 7 days in a row earns one.</li>
+    <li><b>Chat:</b> 1 hour, at most once a minute</li>
+    <li><b>First message of the day:</b> a bonus that grows with your streak</li>
+    <li><b>Daily quiz:</b> 10 hours for the right answer</li>
+    <li><b>/games:</b> 20 hours for a win, 10 for a new best run (up to 100 a day)</li>
+    <li><b>Wingman:</b> reply to another pilot and you both get 2 hours, or 5 if they joined today</li>
+    <li><b>Fuel tank:</b> saves your streak if you miss a day. Every 7 days in a row earns one</li>
    </ul>
   </div>
-  <div class="card" data-k="rank ranks cadet wingman pilot ace top gun sky marshal boss">
-   <div class="ic">🎖️</div><h3>9 ranks</h3>
-   <div class="ranks">
-    <div class="rank"><i>🪖</i><div><b>Cadet</b><span>start</span></div></div>
-    <div class="rank"><i>🛩</i><div><b>Wingman</b><span>30 h</span></div></div>
-    <div class="rank"><i>✈️</i><div><b>Pilot</b><span>100 h</span></div></div>
-    <div class="rank"><i>🎯</i><div><b>Flight Lead</b><span>250 h</span></div></div>
-    <div class="rank"><i>⭐</i><div><b>Squadron Leader</b><span>600 h</span></div></div>
-    <div class="rank"><i>🔥</i><div><b>Ace</b><span>1,200 h</span></div></div>
-    <div class="rank"><i>🏆</i><div><b>Top Gun</b><span>2,500 h</span></div></div>
-    <div class="rank"><i>👑</i><div><b>Sky Marshal</b><span>5,000 h</span></div></div>
-    <div class="rank"><i>💀</i><div><b>BOSS</b><span>10,000 h</span></div></div>
+  <div class="card rv" data-k="rank ranks cadet wingman pilot flight lead squadron leader ace top gun sky marshal boss">
+   <div class="ic">🎖️</div><h3>9 ranks to climb</h3>
+   <div class="ladder" id="ladder">
+    <div class="rk"><i>🪖</i><div class="bar"><span data-w="6"></span><b>Cadet</b></div><em>start</em></div>
+    <div class="rk"><i>🛩</i><div class="bar"><span data-w="18"></span><b>Wingman</b></div><em>30 h</em></div>
+    <div class="rk"><i>✈️</i><div class="bar"><span data-w="29"></span><b>Pilot</b></div><em>100 h</em></div>
+    <div class="rk"><i>🎯</i><div class="bar"><span data-w="40"></span><b>Flight Lead</b></div><em>250 h</em></div>
+    <div class="rk"><i>⭐</i><div class="bar"><span data-w="51"></span><b>Squadron Leader</b></div><em>600 h</em></div>
+    <div class="rk"><i>🔥</i><div class="bar"><span data-w="62"></span><b>Ace</b></div><em>1,200 h</em></div>
+    <div class="rk"><i>🏆</i><div class="bar"><span data-w="74"></span><b>Top Gun</b></div><em>2,500 h</em></div>
+    <div class="rk"><i>👑</i><div class="bar"><span data-w="86"></span><b>Sky Marshal</b></div><em>5,000 h</em></div>
+    <div class="rk"><i>💀</i><div class="bar"><span data-w="100"></span><b>BOSS</b></div><em>10,000 h</em></div>
    </div>
   </div>
-  <div class="card" data-k="rank license hangar badges pilots top leaderboard">
+  <div class="card rv" data-k="rank license hangar badges pilots top leaderboard profile">
    <div class="ic">🪪</div><h3>Your pilot profile</h3>
-   <ul>
-    <li><b>/rank</b>: your rank, hours and streak</li>
-    <li><b>/license</b>: your pilot license card</li>
-    <li><b>/hangar</b>: your badges, 26 to collect, 5 of them secret</li>
-    <li><b>/pilots</b>: top pilots, all time and this week</li>
-    <li>Reply to someone with /rank or /license to see theirs</li>
+   <img class="lic" src="/assets/tg/license.webp" width="720" height="428" loading="lazy" alt="A pilot license card: Squadron Leader, rank 5 of 9"/>
+   <ul style="margin-top:14px">
+    <li><b>/license:</b> your pilot license card</li>
+    <li><b>/rank:</b> rank, hours and streak</li>
+    <li><b>/hangar:</b> 26 badges, 5 of them secret</li>
+    <li><b>/pilots:</b> top pilots, all time and this week</li>
    </ul>
    <div class="cmds"><button class="cmd">/rank</button><button class="cmd">/license</button><button class="cmd">/hangar</button><button class="cmd">/pilots</button></div>
   </div>
-  <div class="card" data-k="squadron squadrons team falcons vipers phantoms thunderbolts week">
+  <div class="card rv full" data-k="squadron squadrons team falcons vipers phantoms thunderbolts week">
    <div class="ic">🏁</div><h3>Squadrons</h3>
-   <p>Join one of four teams: 🦅 Falcons, 🐍 Vipers, 👻 Phantoms or ⚡ Thunderbolts. Your hours count for your team. The Squadron of the Week is announced every Sunday at midnight (Serbia time).</p>
+   <p>Join a team. Your flight hours count for it, and the <b>Squadron of the Week</b> is announced every Sunday at midnight (Serbia time).</p>
+   <div class="sq"><div class="f"><span>🦅</span>Falcons</div><div class="v"><span>🐍</span>Vipers</div><div class="p"><span>👻</span>Phantoms</div><div class="t"><span>⚡</span>Thunderbolts</div></div>
    <div class="cmds"><button class="cmd">/squadron</button></div>
   </div>
  </div>
 </section>
 
 <section id="boss" data-s>
- <div class="sh"><h2><small>BOSS EVENTS</small>Catch him if you can</h2></div>
+ <div class="sh rv"><div class="num">03</div><div class="kick">BOSS EVENTS</div><h2>Catch him if you can</h2></div>
  <div class="grid">
-  <div class="card" data-k="catch boss card album collect mystery">
-   <div class="ic">🎯</div><h3>Catch the BOSS</h3>
-   <p>When the chat is active, a mystery BOSS flies by. The first to tap CATCH keeps the card and gets 5 hours, up to 3 cards a day. There are 20 cards to collect.</p>
-   <div class="cmds"><button class="cmd">/album</button></div>
+  <div class="card rv full" data-k="catch boss card album collect mystery">
+   <div class="bsplit">
+    <div>
+     <div class="ic">🎯</div><h3>Catch the BOSS</h3>
+     <p>When the chat is active, a mystery BOSS flies by. The <b>first to tap CATCH</b> keeps the card and gets 5 flight hours, up to 3 cards a day. <b>20 cards</b> to collect, from common to golden.</p>
+     <div class="cmds"><button class="cmd">/album <span class="what">your collection</span></button></div>
+    </div>
+    <div class="fan" id="fan">
+     <img src="/assets/tg/boss-bees.webp" alt="" width="420" height="420" loading="lazy"/>
+     <img src="/assets/tg/boss-biker.webp" alt="" width="420" height="420" loading="lazy"/>
+     <img src="/assets/tg/boss-bossmode.webp" alt="BOSS card: Boss Mode" width="420" height="420" loading="lazy"/>
+     <img src="/assets/tg/boss-breakthrough.webp" alt="" width="420" height="420" loading="lazy"/>
+     <img src="/assets/tg/boss-champion.webp" alt="" width="420" height="420" loading="lazy"/>
+    </div>
+   </div>
   </div>
-  <div class="card" data-k="world tour boss country event">
+  <div class="card rv" data-k="world tour boss country event">
    <div class="ic">🌍</div><h3>BOSS World Tour</h3>
    <p>Special events where the BOSS travels the world with the group. Taking part also helps your Baby Shiba grow.</p>
   </div>
-  <div class="card" data-k="boss fight scammer coming soon">
-   <span class="tag soon">COMING SOON</span>
-   <div class="ic">👹</div><h3>Boss Fight</h3>
+  <div class="card rv" data-k="boss fight scammer coming soon">
+   <span class="tag soon">COMING SOON</span><div class="ic">👹</div><h3>Boss Fight</h3>
    <p>The whole group against a scammer boss.</p>
    <div class="cmds"><button class="cmd">/boss</button></div>
   </div>
@@ -286,191 +465,192 @@ footer a{color:var(--mut)}
 </section>
 
 <section id="shiba" data-s>
- <div class="sh"><h2><small>BABY SHIBA</small>Raise your own shiba</h2><p>A small game that lives in your private chat with the bot. Feed it, train it and watch it grow into a Shiba Warrior.</p></div>
- <div class="grid">
-  <div class="card wide" data-k="shiba adopt feed train fur uniform extra name grow stage warrior walk shibatop">
-   <span class="tag new">NEW</span>
-   <div class="shiba">
-    <div>
-     <ol class="steps">
-      <li><b>Adopt:</b> type /shiba, then pick the fur (red, cream, black), the uniform (camo, black, desert, navy, gold), an extra (bandana, goggles, beret, dog tags) and a name.</li>
-      <li><b>Feed it once a day:</b> +10, and every day in a row adds +1 more (up to +10).</li>
-      <li><b>Train once a day:</b> +2 to +5.</li>
-      <li><b>Grow faster:</b> the daily quiz, games, chatting in the group, /walk with a friend and BOSS events all add growth.</li>
-      <li><b>Show it off:</b> type /shiba in the group. Every time your shiba grows up, the whole group sees it, and the day's top 10 is posted every night.</li>
-     </ol>
-     <div class="cmds"><button class="cmd">/shiba</button><button class="cmd">/walk <span class="what">reply to a friend</span></button><button class="cmd">/shibatop</button></div>
-    </div>
-    <div class="pic"><img src="/assets/tg/card.webp" width="640" height="640" loading="lazy" alt="A Baby Shiba card: a cream shiba in a navy uniform at the Soldier stage"/></div>
+ <div class="sh rv"><div class="num">04</div><div class="kick">BABY SHIBA · NEW</div><h2>Raise your own shiba</h2><p class="sub">A little game that lives in your private chat with the bot. Feed it, train it and watch it grow into a Shiba Warrior.</p></div>
+ <div class="card rv" data-k="shiba adopt feed train fur uniform extra name grow stage warrior walk shibatop">
+  <div class="split">
+   <div>
+    <ol class="olist">
+     <li><b>Adopt:</b> pick the fur (red, cream, black), the uniform (camo, black, desert, navy, gold), an extra (bandana, goggles, beret, dog tags) and a name.</li>
+     <li><b>Feed it once a day:</b> +10, and every day in a row adds +1 more, up to +10.</li>
+     <li><b>Train once a day:</b> +2 to +5.</li>
+     <li><b>Grow faster:</b> the daily quiz, games, chatting, /walk with a friend and BOSS events all help.</li>
+     <li><b>Show it off:</b> every time your shiba grows up, the whole group sees it. The day's top 10 is posted every night.</li>
+    </ol>
+    <div class="cmds"><button class="cmd">/shiba</button><button class="cmd">/walk <span class="what">reply to a friend</span></button><button class="cmd">/shibatop</button></div>
    </div>
-   <div class="stages" aria-label="The six stages">
-    <div class="stage"><img src="/assets/tg/baby.webp" alt="" loading="lazy"/><b>Baby</b><span>start</span></div>
-    <div class="stage"><img src="/assets/tg/puppy.webp" alt="" loading="lazy"/><b>Puppy</b><span>50</span></div>
-    <div class="stage"><img src="/assets/tg/recruit.webp" alt="" loading="lazy"/><b>Recruit</b><span>130</span></div>
-    <div class="stage"><img src="/assets/tg/cadet.webp" alt="" loading="lazy"/><b>Cadet</b><span>240</span></div>
-    <div class="stage"><img src="/assets/tg/soldier.webp" alt="" loading="lazy"/><b>Soldier</b><span>380</span></div>
-    <div class="stage"><img src="/assets/tg/warrior.webp" alt="" loading="lazy"/><b>Shiba Warrior</b><span>560</span></div>
-   </div>
+   <img class="shcard" src="/assets/tg/card.webp" width="640" height="640" loading="lazy" alt="A Baby Shiba card: a cream shiba in a navy uniform at the Soldier stage"/>
+  </div>
+  <div class="growth" id="growth" aria-label="The six stages">
+   <div class="stage"><img src="/assets/tg/baby.webp" alt="" loading="lazy"/><b>Baby</b><span>start</span></div>
+   <div class="stage"><img src="/assets/tg/puppy.webp" alt="" loading="lazy"/><b>Puppy</b><span>50</span></div>
+   <div class="stage"><img src="/assets/tg/recruit.webp" alt="" loading="lazy"/><b>Recruit</b><span>130</span></div>
+   <div class="stage"><img src="/assets/tg/cadet.webp" alt="" loading="lazy"/><b>Cadet</b><span>240</span></div>
+   <div class="stage"><img src="/assets/tg/soldier.webp" alt="" loading="lazy"/><b>Soldier</b><span>380</span></div>
+   <div class="stage"><img src="/assets/tg/warrior.webp" alt="" loading="lazy"/><b>Shiba Warrior</b><span>560</span></div>
   </div>
  </div>
 </section>
 
 <section id="games" data-s>
- <div class="sh"><h2><small>GAMES</small>Play right in Telegram</h2></div>
+ <div class="sh rv"><div class="num">05</div><div class="kick">GAMES</div><h2>Play right in the chat</h2></div>
  <div class="grid">
-  <div class="card" data-k="games play telegram rug runner battleship ludo associations wins table">
-   <div class="ic">🎮</div><h3>/games</h3>
-   <ol class="steps">
-    <li>Type /games in the group</li>
-    <li>Tap ▶ Play under Rug Runner, Battleship, Ludo or Associations</li>
-    <li>Your wins and best scores go on the table in the chat, and give you flight hours</li>
-   </ol>
+  <div class="card rv" data-k="games play telegram rug runner battleship ludo associations wins table">
+   <div class="ic">🎮</div><h3>Games in Telegram</h3>
+   <p>Type /games and tap ▶ Play under <b>Rug Runner</b>, <b>Battleship</b>, <b>Ludo</b> or <b>Associations</b>. Wins and best scores go on the table in the chat and give you flight hours.</p>
    <div class="cmds"><button class="cmd">/games</button><button class="cmd">/top <span class="what">Rug Runner top 10</span></button></div>
   </div>
-  <div class="card" data-k="fun dice darts bowling duel challenge">
+  <div class="card rv" data-k="fun dice darts bowling duel challenge">
    <div class="ic">🎲</div><h3>Quick fun</h3>
    <p>Dice, darts, bowling and more. Reply to someone with /duel to challenge them.</p>
    <div class="cmds"><button class="cmd">/fun</button><button class="cmd">/duel <span class="what">reply to someone</span></button></div>
   </div>
-  <div class="card" data-k="site eight games air battle poker football bets browser">
+  <div class="card rv" data-k="site eight games air battle poker football bets browser">
    <div class="ic">🌐</div><h3>Eight games on the site</h3>
    <p>Air Battle, Rug Runner, Battleship War, Texas Hold'em, Freedom Ludo, Football Manager, Associations and Freedom Bets. Free to play, no wallet needed.</p>
-   <div class="cmds"><a class="btn gn" href="/#gamesgrid">See all games</a></div>
+   <div class="cmds"><a class="btn" href="/#gamesgrid">See all games →</a></div>
   </div>
  </div>
 </section>
 
 <section id="create" data-s>
- <div class="sh"><h2><small>CREATE AND SHARE</small>Memes, flags, stickers</h2></div>
- <div class="grid">
-  <div class="card" data-k="meme maker photo text send">
-   <div class="ic">🖼️</div><h3>Meme Maker</h3>
-   <p>Pick a picture or your own photo, add text, tap Send to a chat.</p>
-   <div class="cmds"><button class="cmd">/meme</button></div>
-  </div>
-  <div class="card" data-k="hello flag country flags squad board">
-   <div class="ic">🏳️</div><h3>Wave your flag</h3>
-   <p>The shiba waves your country's flag. Type /hello Japan, or pick it from the list. Your first /hello in the group puts your flag on the Squad Board.</p>
-   <div class="cmds"><button class="cmd">/hello</button><button class="cmd">/flags</button></div>
-  </div>
-  <div class="card" data-k="stickers gif shiba packs">
-   <div class="ic">😺</div><h3>Stickers and GIFs</h3>
-   <p>Our 5 official sticker packs and a library of shiba GIFs.</p>
-   <div class="cmds"><button class="cmd">/stickers</button><button class="cmd">/gif</button><button class="cmd">/gif list</button></div>
-  </div>
-  <div class="card" data-k="films lounge cinema movies">
-   <div class="ic">🎬</div><h3>Freedom Lounge</h3>
-   <p>All our films in one private cinema.</p>
-   <div class="cmds"><a class="btn gn" href="/lounge">Open the Lounge</a></div>
-  </div>
+ <div class="sh rv"><div class="num">06</div><div class="kick">CREATE AND SHARE</div><h2>Memes, flags, stickers</h2></div>
+ <div class="grid g4">
+  <div class="card rv" data-k="meme maker photo text send"><div class="ic">🖼️</div><h3>Meme Maker</h3><p>Pick a picture or your own photo, add text, tap Send to a chat.</p><div class="cmds"><button class="cmd">/meme</button></div></div>
+  <div class="card rv" data-k="hello flag country flags squad board"><div class="ic">🏳️</div><h3>Wave your flag</h3><p>Type /hello Japan, or pick your country from the list. Your first /hello puts your flag on the Squad Board.</p><div class="cmds"><button class="cmd">/hello</button><button class="cmd">/flags</button></div></div>
+  <div class="card rv" data-k="stickers gif shiba packs"><div class="ic">😺</div><h3>Stickers and GIFs</h3><p>Five official sticker packs and a library of shiba GIFs.</p><div class="cmds"><button class="cmd">/stickers</button><button class="cmd">/gif</button><button class="cmd">/gif list</button></div></div>
+  <div class="card rv" data-k="films lounge cinema movies"><div class="ic">🎬</div><h3>Freedom Lounge</h3><p>All our films in one private cinema.</p><div class="cmds"><a class="btn" href="/lounge">Open the Lounge →</a></div></div>
  </div>
 </section>
 
 <section id="info" data-s>
- <div class="sh"><h2><small>INFO</small>The facts, one command away</h2></div>
+ <div class="sh rv"><div class="num">07</div><div class="kick">INFO</div><h2>The facts, one command away</h2></div>
  <div class="grid">
-  <div class="card" data-k="stats price burned supply buy contract chart">
-   <div class="ic">📊</div><h3>Token info</h3>
-   <ul>
-    <li><b>/stats</b>: price, burned and circulating supply</li>
-    <li><b>/buy</b>: official contract address and chart</li>
-   </ul>
-   <div class="cmds"><button class="cmd">/stats</button><button class="cmd">/buy</button></div>
-  </div>
-  <div class="card" data-k="links site x admins official">
-   <div class="ic">🔗</div><h3>Official links</h3>
-   <ul>
-    <li><b>/links</b>: all official links</li>
-    <li><b>/site</b>: all games · <b>/x</b>: our X profile</li>
-    <li><b>/admins</b>: the real admins</li>
-   </ul>
-   <div class="cmds"><button class="cmd">/links</button><button class="cmd">/admins</button></div>
-  </div>
+  <div class="card rv" data-k="stats price burned supply buy contract chart"><div class="ic">📊</div><h3>Token info</h3><ul><li><b>/stats:</b> price, burned and circulating supply</li><li><b>/buy:</b> official contract address and chart</li></ul><div class="cmds"><button class="cmd">/stats</button><button class="cmd">/buy</button></div></div>
+  <div class="card rv" data-k="links site x admins official"><div class="ic">🔗</div><h3>Official links</h3><ul><li><b>/links:</b> all official links</li><li><b>/site:</b> all games · <b>/x:</b> our X profile</li><li><b>/admins:</b> the real admins</li></ul><div class="cmds"><button class="cmd">/links</button><button class="cmd">/site</button><button class="cmd">/x</button><button class="cmd">/admins</button></div></div>
  </div>
 </section>
 
 <section id="daily" data-s>
- <div class="sh"><h2><small>EVERY DAY</small>The group's rhythm</h2></div>
- <div class="card wide" data-k="daily good morning tip quiz report weekly recap sunday saturday">
-  <div class="day">
-   <div class="slot"><b>MORNING</b>☀️ Good morning post, a different animated scene every day</div>
-   <div class="slot"><b>DAYTIME</b>💡 Tip of the day</div>
-   <div class="slot"><b>EVENING</b>🧠 The daily quiz, worth 10 flight hours</div>
-   <div class="slot"><b>NIGHT</b>🔥 Supply and burn report, plus the day's top 10 shibas</div>
-   <div class="slot"><b>SATURDAY</b>📋 Every command in one post</div>
-   <div class="slot"><b>SUNDAY</b>📈 Weekly recap and the Squadron of the Week</div>
+ <div class="sh rv"><div class="num">08</div><div class="kick">EVERY DAY</div><h2>The group's rhythm</h2></div>
+ <div class="day" data-k="daily good morning tip quiz report weekly recap sunday saturday">
+  <div class="tl">
+   <div class="slot rv"><b>MORNING</b>☀️ Good morning: a different animated scene every day</div>
+   <div class="slot rv"><b>DAYTIME</b>💡 Tip of the day</div>
+   <div class="slot rv"><b>EVENING</b>🧠 The daily quiz, worth 10 flight hours</div>
+   <div class="slot rv"><b>NIGHT</b>🔥 Supply and burn report, plus the day's top 10 shibas</div>
+   <div class="slot rv"><b>SATURDAY</b>📋 Every command in one post</div>
+   <div class="slot rv"><b>SUNDAY</b>📈 Weekly recap and the Squadron of the Week</div>
   </div>
+  <figure class="vid rv"><video src="/assets/tg/morning.mp4" poster="/assets/tg/morning.jpg" muted loop playsinline preload="none" width="864" height="1080"></video><figcaption>☀️ A GOOD MORNING POST</figcaption></figure>
  </div>
 </section>
 
 <section id="safe" data-s>
- <div class="sh"><h2><small>STAY SAFE</small>House rules</h2></div>
+ <div class="sh rv"><div class="num">09</div><div class="kick">STAY SAFE</div><h2>House rules</h2></div>
  <div class="grid">
-  <div class="card" data-k="safe scam dm seed phrase admins">
-   <div class="ic">🛡️</div><h3>Stay safe</h3>
-   <ul>
-    <li>Admins never DM you first. See the real ones with /admins</li>
-    <li>Nobody from the team will ever ask for your seed phrase</li>
-    <li>Trust only the links in /links</li>
-   </ul>
-  </div>
-  <div class="card" data-k="rules respect spam contract address price promises">
-   <div class="ic">🤝</div><h3>House rules</h3>
-   <ul>
-    <li>Respect everyone, no spam</li>
-    <li>No other contract addresses: the bot removes them</li>
-    <li>No price promises</li>
-    <li>Something looks like a scam? Tell an admin, don't click</li>
-   </ul>
-  </div>
+  <div class="card rv" data-k="safe scam dm seed phrase admins"><div class="ic">🛡️</div><h3>Stay safe</h3><ul><li>Admins never DM you first. Check the real ones with /admins</li><li>Nobody from the team will ever ask for your seed phrase</li><li>Trust only the links in /links</li></ul></div>
+  <div class="card rv" data-k="rules respect spam contract address price promises"><div class="ic">🤝</div><h3>House rules</h3><ul><li>Respect everyone, no spam</li><li>No other contract addresses: the bot removes them</li><li>No price promises</li><li>Something looks like a scam? Tell an admin, don't click</li></ul></div>
  </div>
- <p class="note">Flight hours, ranks, badges, BOSS cards and Baby Shibas are just for fun: no tokens, no prizes.</p>
+ <p class="note rv">⚠️ Flight hours, ranks, badges, BOSS cards and Baby Shibas are just for fun: no tokens, no prizes.</p>
 </section>
 
 <p class="empty" id="empty">Nothing found. Try another word, or <a href="https://t.me/DGNprojectfreedom" rel="noopener">ask in the group</a>.</p>
 
-<div class="final">
+<div class="final rv">
  <h2>See you in the group, pilot</h2>
- <p>Everything above happens in our Telegram. Jump in and type /guide.</p>
- <div class="cta">
-  <a class="btn main" href="https://t.me/DGNprojectfreedom" rel="noopener">Join the group</a>
-  <a class="btn" href="https://t.me/ProjectFreedomRaidBot?start=shiba" rel="noopener">Adopt a Baby Shiba</a>
+ <p>Everything on this page happens in our Telegram. Jump in and type /guide.</p>
+ <div class="hcta">
+  <a class="btn tg big" href="https://t.me/DGNprojectfreedom" rel="noopener"><svg><use href="#pl"/></svg>Join the group</a>
+  <a class="btn big" href="https://t.me/ProjectFreedomRaidBot?start=shiba" rel="noopener">🐶 Adopt a Baby Shiba</a>
  </div>
 </div>
 </div>
 </main>
 
-<footer>
- <a href="/">projectfreedom.fun</a> · <a href="https://x.com/DGNProject" rel="noopener">X</a> · <a href="https://t.me/DGNprojectfreedom" rel="noopener">Telegram</a>
-</footer>
+<footer><a href="/">projectfreedom.fun</a>·<a href="https://x.com/DGNProject" rel="noopener">X</a>·<a href="https://t.me/DGNprojectfreedom" rel="noopener">Telegram</a></footer>
+<div id="toast" role="status" aria-live="polite"></div>
 
-<div id="toast" role="status" aria-live="polite" style="position:fixed;left:50%;bottom:22px;translate:-50% 0;padding:10px 16px;border-radius:10px;background:#111827;border:1px solid var(--line);font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s"></div>
 <script>
 (() => {
-  const toast = document.getElementById("toast");
-  let tm;
-  const say = t => { toast.textContent = t; toast.style.opacity = 1; clearTimeout(tm); tm = setTimeout(() => toast.style.opacity = 0, 1600); };
-  document.querySelectorAll("button.cmd").forEach(b => {
-    b.title = "Copy";
-    b.addEventListener("click", async () => {
-      const c = b.firstChild.textContent.trim();
-      try { await navigator.clipboard.writeText(c); b.classList.add("ok"); setTimeout(() => b.classList.remove("ok"), 900); say(c + " copied. Paste it in the group."); }
-      catch { say("Type " + c + " in the group"); }
-    });
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+  // command pills: a pink slash, a copy icon, tap to copy
+  const toast = $("#toast"); let tm;
+  const say = t => { toast.textContent = t; toast.classList.add("on"); clearTimeout(tm); tm = setTimeout(() => toast.classList.remove("on"), 1700); };
+  const dress = b => {
+    const t = b.firstChild.textContent.trim();
+    b.dataset.c = t;
+    b.firstChild.textContent = "";
+    b.insertAdjacentHTML("afterbegin", `<span class="sl">/</span>${t.slice(1)} `);
+    b.insertAdjacentHTML("beforeend", `<svg aria-hidden="true"><use href="#cp"/></svg>`);
+    b.setAttribute("aria-label", "Copy " + t);
+  };
+  $$("button.cmd").forEach(dress);
+  document.addEventListener("click", async e => {
+    const b = e.target.closest("button.cmd"); if (!b) return;
+    try { await navigator.clipboard.writeText(b.dataset.c); say("✅ " + b.dataset.c + " copied. Paste it in the group!"); }
+    catch { say("Type " + b.dataset.c + " in the group"); }
+    b.classList.add("ok"); setTimeout(() => b.classList.remove("ok"), 900);
   });
-  const q = document.getElementById("q"), cards = [...document.querySelectorAll("[data-k]")], secs = [...document.querySelectorAll("[data-s]")], empty = document.getElementById("empty");
+
+  // marquee of every command
+  const all = [...new Set($$("main button.cmd").map(b => b.dataset.c))];
+  const pill = c => `<button class="cmd" tabindex="-1">${c}</button>`;
+  const half = Math.ceil(all.length / 2);
+  [["#t1", all.slice(0, half)], ["#t2", all.slice(half)]].forEach(([id, l]) => { const el = $(id); el.innerHTML = (l.map(pill).join("")).repeat(4); el.querySelectorAll("button.cmd").forEach(dress); });
+
+  // reveal on scroll, ladder bars, card fan, shiba growth, video play
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) { if (e.target.tagName === "VIDEO") e.target.pause(); return; }
+    const t = e.target;
+    if (t.tagName === "VIDEO") { t.play().catch(() => {}); return; }
+    t.classList.add("in");
+    if (t.id === "ladder") t.querySelectorAll(".bar span").forEach((s, i) => setTimeout(() => s.style.width = s.dataset.w + "%", i * 90));
+    if (t.id === "fan") setTimeout(() => t.classList.add("open"), 250);
+    if (t.id === "growth") t.querySelectorAll(".stage").forEach((s, i) => s.style.transitionDelay = i * 0.12 + "s");
+    io.unobserve(t);
+  }), { threshold: .18 });
+  $$(".rv").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 0.08 + "s"; io.observe(el); });
+  ["#ladder", "#fan", "#growth"].forEach(s => io.observe($(s)));
+  const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && !RM) v.play().catch(() => {}); else v.pause(); }), { threshold: .4 });
+  $$("video").forEach(v => vio.observe(v));
+
+  // the live chat in the phone
+  const msgs = $$("#chat .msg"), typing = $("#typing"), typed = $("#typed"), chat = $("#chat");
+  if (RM) { msgs.forEach(m => m.classList.add("in")); }
+  else {
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const typeOut = async txt => { for (let i = 1; i <= txt.length; i++) { typed.textContent = txt.slice(0, i); await wait(90); } await wait(350); typed.textContent = "/"; };
+    (async function loop() {
+      for (;;) {
+        msgs.forEach(m => { m.classList.remove("in"); m.style.display = "none"; });
+        for (const m of msgs) {
+          if (m.dataset.t === "0") await typeOut(m.textContent.trim());
+          else { typing.classList.add("on"); chat.append(typing); await wait(900); typing.classList.remove("on"); }
+          m.style.display = ""; chat.append(m); void m.offsetWidth; m.classList.add("in");
+          const extra = chat.querySelectorAll(".msg.in"); if (extra.length > 3) extra[0].style.display = "none";
+          await wait(m.dataset.t === "0" ? 500 : 2200);
+        }
+        await wait(1800);
+      }
+    })();
+  }
+
+  // search
+  const q = $("#q"), cards = $$("[data-k]"), secs = $$("[data-s]"), empty = $("#empty");
   q.addEventListener("input", () => {
     const v = q.value.trim().toLowerCase().replace(/^\//, "");
     let any = false;
-    cards.forEach(c => { const hit = !v || (c.dataset.k + " " + c.textContent).toLowerCase().includes(v); c.classList.toggle("hide", !hit); any ||= hit; });
+    cards.forEach(c => { const hit = !v || (c.dataset.k + " " + c.textContent).toLowerCase().includes(v); c.classList.toggle("hide", !hit); if (hit) { any = true; c.querySelectorAll(".rv").forEach(x => x.classList.add("in")); c.classList.add("in"); } });
     secs.forEach(s => s.classList.toggle("hide", !!v && !s.querySelector("[data-k]:not(.hide)")));
     empty.style.display = any ? "none" : "block";
   });
-  const chips = [...document.querySelectorAll(".chip")];
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) chips.forEach(c => c.classList.toggle("on", c.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-40% 0px -55% 0px" });
-    secs.forEach(s => io.observe(s));
-  }
+
+  // active chip follows the scroll
+  const chips = $$(".chip");
+  const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) chips.forEach(c => c.classList.toggle("on", c.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-35% 0px -60% 0px" });
+  secs.forEach(s => so.observe(s));
 })();
 </script>
 </body>
