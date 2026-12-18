@@ -533,7 +533,7 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
 .deck{position:relative;aspect-ratio:1280/760;margin:4px 11% 58px;touch-action:pan-y;cursor:grab}
 .deck:active{cursor:grabbing}
 .deck img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:12px;transform-origin:50% 180%;will-change:transform;box-shadow:0 24px 40px -22px #000;user-select:none;-webkit-user-drag:none}
-.deck .foil{position:absolute;inset:0;z-index:200;border-radius:12px;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.24) 45%,rgba(183,148,255,.2) 50%,transparent 60%);background-size:250% 100%;animation:foil 4.5s ease-in-out infinite;mix-blend-mode:screen}
+.deck .foil{position:absolute;inset:0;z-index:200;border-radius:12px;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.14) 45%,rgba(183,148,255,.1) 50%,transparent 60%);background-size:250% 100%;animation:foil 4.5s ease-in-out infinite}
 /* ===== v5: cockpit gauges ===== */
 .gauges{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px;margin-top:6px}
 .gauge{position:relative;text-align:center;padding:12px 6px 10px;border-radius:18px;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.06),rgba(0,0,0,.25));border:1px solid rgba(255,197,61,.22)}
@@ -596,7 +596,7 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
 .sqlist{display:grid;gap:10px}
 .sqb{display:grid;grid-template-columns:54px 1fr;align-items:center;gap:12px;min-height:66px;padding:6px 14px 6px 8px;border-radius:16px;cursor:pointer;text-align:left;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);transition:background .2s,border-color .2s}
 .sqb svg.em{width:50px;height:55px;filter:none}
-.sqb b{font:800 15px var(--d)}
+.sqb b{font:800 16px var(--d);color:#fff}
 .sqb span{font:600 13px var(--b);color:var(--mut)}
 .sqb[aria-pressed=true]{background:color-mix(in srgb,var(--c1) 18%,transparent);border-color:var(--c1)}
 .sqb:hover{border-color:color-mix(in srgb,var(--c1) 70%,transparent)}
@@ -645,11 +645,34 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
 .post .nx{display:none;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--gold);color:#1a0d00;font:800 11px var(--b);letter-spacing:.04em}
 .post.next .nx{display:inline-block}
 @media (prefers-reduced-motion:reduce){.nowchip i{animation:none}}
-@media (max-width:680px){.flap{gap:4px}.flap .d{width:25px;height:36px;font-size:19px;border-radius:6px}.flap .u i{margin:0 2px 3px 1px}.tgbar{padding:10px 14px}.tgbar .dots{display:none}.tgbody{padding:16px 12px 4px}.composer{padding:8px 10px 8px 12px}}
+@media (max-width:680px){.tagdemo{top:-16px;left:auto;right:10px}.flap{gap:4px}.flap .d{width:25px;height:36px;font-size:19px;border-radius:6px}.flap .u i{margin:0 2px 3px 1px}.tgbar{padding:10px 14px}.tgbar .dots{display:none}.tgbody{padding:16px 12px 4px}.composer{padding:8px 10px 8px 12px}}
 
 /* ===== v5: command groups fold on phones ===== */
 .ghd .chev{display:none;margin-left:auto;width:20px;height:20px;color:#6c7883;transition:transform .25s}
 @media (max-width:680px){.ghd{cursor:pointer;min-height:44px}.ghd .chev{display:block}.cgrp.shut .row{display:none}.cgrp.shut .ghd{margin-bottom:0}.cgrp:not(.shut) .chev{transform:rotate(180deg)}}
+
+/* ===== v5: three header styles instead of one ===== */
+.sh.v2{max-width:880px;margin-inline:auto;text-align:center}
+.sh.v2 .tag{display:none}
+.sh.v2 p{margin-inline:auto}
+.sh.v2 h2 em{background:none;color:var(--gold);text-decoration:underline wavy var(--hot) 5px;text-underline-offset:12px;text-decoration-skip-ink:none}
+.sh.v3{max-width:none;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px 56px;align-items:end}
+.sh.v3 .tag{grid-column:1/-1;justify-self:start}
+.sh.v3 p{margin:0 0 8px;padding-left:22px;border-left:3px solid var(--tg)}
+.sh.v3 h2 em{background:none;color:transparent;-webkit-text-stroke:2px var(--tg2)}
+@media (max-width:860px){.sh.v3{grid-template-columns:1fr}.sh.v3 p{margin-top:6px}}
+/* ===== v5: the daily posts hang on the sun's arc ===== */
+@media (min-width:1101px){
+ .posts{margin-top:34px}
+ .post{position:relative}
+ .post::before{content:"";position:absolute;left:50%;top:-30px;width:2px;height:30px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.55))}
+ .post::after{content:"";position:absolute;left:calc(50% - 6px);top:-38px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 14px #fff}
+ .post:nth-child(2),.post:nth-child(3){transform:translateY(-46px)}
+}
+/* ===== v5: stickers keep their hover while throwable ===== */
+.wall.s2.toss>*{transition:none}
+.wall.s2.toss>*:hover{transform:none}
+.plot:not(.on) .sw{animation-play-state:paused}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -756,7 +779,7 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
 </section>
 
 <section id="airforce">
- <div class="sh rv"><span class="tag">BOSS Air Force</span><h2>From cadet <em>to BOSS</em></h2><p>Chat, play and help other pilots to log flight hours. Hours give you a rank, and every rank has its own pilot license.</p></div>
+ <div class="sh v3 rv"><span class="tag">BOSS Air Force</span><h2>From cadet <em>to BOSS</em></h2><p>Chat, play and help other pilots to log flight hours. Hours give you a rank, and every rank has its own pilot license.</p></div>
  <div class="bento">
   <div class="glass pad c7 rv">
    <div class="deck" id="deck" role="img" aria-label="Pilot license cards for all 9 ranks, fanned out"><span class="foil" aria-hidden="true"></span></div>
@@ -795,7 +818,7 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
 </section>
 
 <section id="boss">
- <div class="sh rv"><span class="tag">When the chat is busy</span><h2>Catch <em>the BOSS</em></h2><p>A mystery BOSS flies by. The first pilot to tap CATCH keeps the card and gets 5 flight hours, up to 3 cards a day.</p></div>
+ <div class="sh v2 rv"><span class="tag">When the chat is busy</span><h2>Catch <em>the BOSS</em></h2><p>A mystery BOSS flies by. The first pilot to tap CATCH keeps the card and gets 5 flight hours, up to 3 cards a day.</p></div>
  <div class="rays rv">
   <div class="catch">
    <div>
@@ -838,7 +861,7 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
 </section>
 
 <section id="games">
- <div class="sh rv"><span class="tag">Free to play</span><h2>Games <em>and fun</em></h2><p>Play in the chat or on the site. Wins and best runs go on the table and give you flight hours.</p></div>
+ <div class="sh v3 rv"><span class="tag">Free to play</span><h2>Games <em>and fun</em></h2><p>Play in the chat or on the site. Wins and best runs go on the table and give you flight hours.</p></div>
  <div class="gwrap">
   <div class="screen4 rv"><video src="/assets/tg/site.mp4" poster="/assets/tg/site.jpg" muted loop playsinline preload="none" width="540" height="676"></video></div>
   <div>
@@ -860,7 +883,7 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
 </section>
 
 <section id="create">
- <div class="sh rv"><span class="tag">Say it with a shiba</span><h2>Stickers, GIFs, <em>memes</em></h2><p>Five official sticker packs, a shelf of shiba GIFs, a meme maker and your flag waved by the shiba.</p></div>
+ <div class="sh v2 rv"><span class="tag">Say it with a shiba</span><h2>Stickers, GIFs, <em>memes</em></h2><p>Five official sticker packs, a shelf of shiba GIFs, a meme maker and your flag waved by the shiba.</p></div>
  <div class="wall rv">
   <img class="gif" src="/assets/tg/gif/comfy.webp" width="320" height="320" alt="Shiba GIF: Comfy HODL" loading="lazy" decoding="async"/>
   <img class="gif" src="/assets/tg/gif/deck.webp" width="320" height="320" alt="Shiba GIF: All hands on deck" loading="lazy" decoding="async"/>
@@ -888,7 +911,7 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
 </section>
 
 <section id="daily">
- <div class="sh rv"><span class="tag">The bot never sleeps</span><h2>Every day <em>in the group</em></h2><p>The bot keeps a rhythm, so there is always something new. Times are Serbia time.</p></div>
+ <div class="sh v3 rv"><span class="tag">The bot never sleeps</span><h2>Every day <em>in the group</em></h2><p>The bot keeps a rhythm, so there is always something new. Times are Serbia time.</p></div>
  <div class="ribbon glass rv" id="ribbon">
   <div class="nowchip" aria-live="polite"><i aria-hidden="true"></i><span>Now in Serbia</span><b id="nowt">--:--</b><span id="nexts"></span></div>
   <div class="arc" aria-hidden="true"><svg viewBox="0 0 1000 120" preserveAspectRatio="none"><path id="arcP" d="M20 110 Q 500 -70 980 110"/></svg><div class="sun" id="sun"></div></div>
@@ -1034,6 +1057,10 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
     const ds = Draggable.create([...wall.children], { type: "x,y", bounds: "#create", inertia: !!window.InertiaPlugin, edgeResistance: .65, zIndexBoost: false,
       onPress() { this.target.style.zIndex = ++zt; G.to(this.target, { scale: 1.12, rotation: G.utils.random(-14, 14), duration: .25, ease: "back.out(3)" }); },
       onRelease() { G.to(this.target, { scale: 1, duration: .35, ease: "back.out(2)" }); } });
+    [...wall.children].forEach(el => {
+      el.addEventListener("pointerenter", () => { if (!ds.some(d => d.isDragging)) G.to(el, { scale: 1.14, rotation: "+=5", duration: .3, ease: "back.out(3)", overwrite: "auto" }); });
+      el.addEventListener("pointerleave", () => { if (!ds.some(d => d.isDragging)) G.to(el, { scale: 1, rotation: "-=5", duration: .3, ease: "power2.out", overwrite: "auto" }); });
+    });
     wall.addEventListener("dblclick", () => G.to([...wall.children], { x: 0, y: 0, rotation: 0, duration: .7, stagger: .03, ease: "elastic.out(1,.6)", onComplete: () => ds.forEach(d => d.update()) }));
   }
 
@@ -1072,7 +1099,7 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
   const FORM = [["Finger four", [[50, 24], [37, 42], [63, 42], [76, 60]]], ["Line abreast", [[20, 50], [40, 50], [60, 50], [80, 50]]], ["Diamond", [[50, 22], [32, 48], [68, 48], [50, 74]]], ["Echelon", [[26, 26], [42, 42], [58, 58], [74, 74]]]];
   const plot = $("#plot"), sqlist = $("#sqlist");
   const pjs = [0, 1, 2, 3].map(i => { const d = document.createElement("div"); d.className = "pj"; d.innerHTML = `<img src="${A}art/jet${i % 2 ? 1 : 2}.webp" alt="" width="360" height="360" loading="lazy" decoding="async"/>`; plot.appendChild(d); return d; });
-  sqlist.innerHTML = SQ.map((q, i) => `<button class="sqb" type="button" style="--c1:${q.c1}" aria-pressed="${i === 0}">${emblem(q, "l" + i)}<span><b>${q.n}</b><br/><span>${FORM[i][0]}</span></span></button>`).join("");
+  sqlist.innerHTML = SQ.map((q, i) => `<button class="sqb" type="button" style="--c1:${q.c1}" aria-pressed="${i === 0}">${emblem(q, "l" + i)}<span><b>${q.n}</b></span></button>`).join("");
   const pickSq = (i, inst) => {
     $("#squads").style.setProperty("--sqc", SQ[i].c1);
     sqlist.querySelectorAll(".sqb").forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
@@ -1081,7 +1108,8 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
   };
   sqlist.addEventListener("click", e => { const b = e.target.closest(".sqb"); if (b) pickSq([...sqlist.children].indexOf(b)); });
   pickSq(0, true);
-  if (G) pjs.forEach((p, j) => G.to(p.firstChild, { y: j % 2 ? 5 : -5, duration: 1.6 + j * .2, ease: "sine.inOut", yoyo: true, repeat: -1 }));
+  const bob = G ? pjs.map((p, j) => G.to(p.firstChild, { y: j % 2 ? 5 : -5, duration: 1.6 + j * .2, ease: "sine.inOut", yoyo: true, repeat: -1, paused: true })) : [];
+  new IntersectionObserver(es => es.forEach(e => { plot.classList.toggle("on", e.isIntersecting); bob.forEach(t => e.isIntersecting ? t.play() : t.pause()); })).observe(plot);
 
   /* ---------- copy any command ---------- */
   const toast = $("#toast"); let tt;
@@ -1184,9 +1212,10 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
   rail.addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d == null) return; e.preventDefault(); glide(Math.max(0, Math.min(8, Math.round(pos) + d)), "power3.out", .4); });
   /* swipe the deck itself: horizontal drag moves through the ranks, a tap on a side card jumps to it */
   let dx0 = null, p0 = 0, moved = false;
-  deck.addEventListener("pointerdown", e => { dx0 = e.clientX; p0 = pos; moved = false; if (rt) rt.kill(); });
-  addEventListener("pointermove", e => { if (dx0 == null) return; const dx = e.clientX - dx0; if (Math.abs(dx) > 6) moved = true; if (moved) paint(p0 - dx / (deck.clientWidth * .22)); }, { passive: true });
-  addEventListener("pointerup", e => {
+  deck.addEventListener("pointerdown", e => { dx0 = e.clientX; p0 = pos; moved = false; if (rt) rt.kill(); try { deck.setPointerCapture(e.pointerId); } catch (_) {} });
+  deck.addEventListener("pointermove", e => { if (dx0 == null) return; const dx = e.clientX - dx0; if (Math.abs(dx) > 6) moved = true; if (moved) paint(p0 - dx / (deck.clientWidth * .22)); }, { passive: true });
+  deck.addEventListener("pointercancel", () => { if (dx0 == null) return; dx0 = null; glide(Math.round(pos), "power3.out", .35); });
+  deck.addEventListener("pointerup", e => {
     if (dx0 == null) return; dx0 = null;
     if (moved) { glide(Math.round(pos), "back.out(2)", .5); return; }
     const r = deck.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5;
